@@ -69,7 +69,7 @@ public final class LensHud implements LayeredDraw.Layer {
             double cy = h / 2.0 - sy / (z * tan) * (h / 2.0);
             double dist = Math.sqrt(d.lengthSqr());
             double pxPerUnit = (h / 2.0) / (z * tan);
-            double size = Math.min(e.getBbWidth(), e.getBbHeight()) * pxPerUnit;
+            double size = Math.min(e.getBbWidth(), e.getBbHeight()) * pxPerUnit * 1.6;
             if (LensClient.undead(e)) {
                 float alpha = (float) Math.max(0.0, 0.5 - dist / 60.0);
                 float angle = (e.tickCount % 360) + partial;

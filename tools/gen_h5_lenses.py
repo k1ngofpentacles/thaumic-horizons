@@ -73,7 +73,7 @@ def evanescent():
         for x in range(16):
             edge = x in (0, 15) or y in (0, 15)
             if edge:
-                px.append((150, 205, 255, 150))
+                px.append((150, 205, 255, 85))
             else:
                 px.append((175, 220, 255, 26 + int(14 * noise(x, y, 2))))
     return px

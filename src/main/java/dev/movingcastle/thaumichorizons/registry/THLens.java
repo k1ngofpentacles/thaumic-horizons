@@ -67,7 +67,7 @@ public final class THLens {
             MENUS.register("lens_case", () -> IMenuTypeExtension.create(LensCaseMenu::new));
 
     public static final DeferredBlock<EvanescentBlock> EVANESCENT = BLOCKS.register("evanescent", () -> new EvanescentBlock(
-            BlockBehaviour.Properties.of().noOcclusion().strength(1.0F).sound(SoundType.GLASS).noLootTable()
+            BlockBehaviour.Properties.of().noOcclusion().lightLevel(s -> 6).strength(1.0F).sound(SoundType.GLASS).noLootTable()
                     .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false)));
 
     public static final DeferredHolder<EntityType<?>, EntityType<GreatwoodBoat>> GREATWOOD_BOAT = ENTITIES.register("greatwood_boat",

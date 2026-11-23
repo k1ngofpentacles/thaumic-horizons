@@ -1,4 +1,4 @@
-"""H5 cycle 2 lang: the lenses, the Lens Case, the Evanescent block, the boats and the V key. Read-modify-write of en_us.json after the other
+"""H5 cycle 2 lang: the lenses, the Lens Case, the Evanescent block, the boats and the B key. Read-modify-write of en_us.json after the other
 lang scripts (via gen_all.py). Original text through o(); port-only strings are literals. Run from the module root."""
 import json
 NS = 'thaumichorizons'
@@ -12,7 +12,7 @@ def o(k): return old[k]
 L = json.load(open(PATH, encoding='utf-8'))
 
 ENTRIES = {
-    'lens_fire': ('lensFire', 'Lenses live in the goggles you wear (in the head slot or a Curios slot). Hold V for the lens wheel and move the mouse toward a lens, release to choose it; Shift + V takes the lens out. Loose lenses in your inventory and the lenses in a Lens Case, in your inventory or on your belt, are all on the wheel. The Illumine lens gives night vision out of water without showing the potion icon, and never removes a real night vision potion.'),
+    'lens_fire': ('lensFire', 'Lenses live in the goggles you wear (in the head slot or a Curios slot). Hold B for the lens wheel and move the mouse toward a lens, release to choose it; Shift + B takes the lens out. Loose lenses in your inventory and the lenses in a Lens Case, in your inventory or on your belt, are all on the wheel. The Illumine lens gives night vision out of water without showing the potion icon, and never removes a real night vision potion.'),
     'lens_water': ('lensWater', 'The Echo lens gives night vision only while your eyes are under water, and clears the blue water tint from the screen. A real night vision potion is left alone.'),
     'lens_earth': ('lensEarth', 'Look at a block: the nine blocks around it on that face turn clear, so you can look one block deeper. Blocks with tile entities or light, and blocks that are not whole cubes, stay solid. The real blocks are not changed, and you can still mine the block you look at.'),
     'lens_air': ('lensAir', 'First person only. Living creatures within 24 blocks show as ripples, undead as a red vortex, even through walls.'),
@@ -34,7 +34,7 @@ L[f'item.{NS}.lens_scholar'] = o('item.LensOrderEntropy.name')
 L[f'item.{NS}.lens_case'] = o('item.lensCase.name')
 L[f'item.{NS}.greatwood_boat'] = o('item.boatGreatwood.name')
 L[f'item.{NS}.thaumium_boat'] = o('item.boatThaumium.name')
-L[f'item.{NS}.lens.hint'] = 'Worn in goggles: hold V to choose a lens.'
+L[f'item.{NS}.lens.hint'] = 'Worn in goggles: hold B to choose a lens.'
 L[f'item.{NS}.lens.worn'] = 'Lens: %s'
 L[f'item.{NS}.lens_case.count'] = 'Lenses: %s / %s'
 L[f'block.{NS}.evanescent'] = o('tile.ThaumicHorizons_evanescent.name')

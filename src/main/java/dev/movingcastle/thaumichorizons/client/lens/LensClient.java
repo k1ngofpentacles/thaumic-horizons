@@ -55,7 +55,7 @@ import org.lwjgl.glfw.GLFW;
  * water and fire screen overlays, and the registrations. The worn lens is read once per tick ({@link #lens}); frames only read it.
  */
 public final class LensClient {
-    public static final KeyMapping CHANGE_LENS = new KeyMapping("key.thaumichorizons.change_lens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V,
+    public static final KeyMapping CHANGE_LENS = new KeyMapping("key.thaumichorizons.change_lens", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B,
             "key.categories.thaumichorizons");
     /** Ticks the Scholar's lens takes to scan something new (the original counted about 250 frames, roughly four seconds). */
     public static final int SCAN_TICKS = 80;
@@ -65,6 +65,8 @@ public final class LensClient {
     @Nullable
     public static LensType lens;
     public static boolean wheelOpen;
+    /** Render harness only: keeps the wheel open without the key held. */
+    public static boolean forced;
     public static List<LensType> options = new ArrayList<>();
     public static int hover = -1;
 
@@ -175,6 +177,8 @@ public final class LensClient {
         if (wheelOpen) {
             if (mc.screen != null) {
                 closeWheel(mc, false);
+            } else if (forced) {
+                return;
             } else if (!CHANGE_LENS.isDown()) {
                 closeWheel(mc, true);
             } else {
