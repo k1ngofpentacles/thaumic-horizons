@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.amphibious.title",
+  "parents": [
+    "thaumichorizons:human_infusion"
+  ],
+  "column": 19,
+  "row": 1,
+  "icons": [
+    "thaumichorizons:self_amphibious"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.amphibious.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.amphibious.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_self_amphibious"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

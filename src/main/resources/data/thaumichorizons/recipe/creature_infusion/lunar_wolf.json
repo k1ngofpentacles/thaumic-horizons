@@ -1,0 +1,41 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:wolf",
+    "output": "thaumichorizons:lunar_wolf"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:salis_mundus"
+    },
+    {
+      "item": "thaumaturge:mirrored_glass"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 4
+    }
+  ],
+  "instability": 4,
+  "requires": {
+    "entry": "thaumichorizons:dog_infusion",
+    "stage": 1
+  }
+}

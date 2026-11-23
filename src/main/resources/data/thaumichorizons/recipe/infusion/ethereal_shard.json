@@ -1,0 +1,43 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "tag": "c:balanced_shards"
+  },
+  "components": [
+    {
+      "tag": "thaumaturge:nitors"
+    },
+    {
+      "tag": "thaumaturge:nitors"
+    },
+    {
+      "tag": "thaumaturge:nitors"
+    },
+    {
+      "tag": "thaumaturge:nitors"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 32
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumichorizons:ethereal_shard",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:ethereal_shard"
+  }
+}

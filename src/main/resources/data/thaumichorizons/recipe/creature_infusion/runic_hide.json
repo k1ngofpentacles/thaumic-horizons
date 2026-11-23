@@ -1,0 +1,44 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "trait": "thaumichorizons:runic_hide",
+  "components": [
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "tag": "thaumaturge:nitors"
+    },
+    {
+      "item": "thaumaturge:scribing_tools"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    }
+  ],
+  "instability": 7,
+  "requires": {
+    "entry": "thaumichorizons:runic_creature",
+    "stage": 1
+  }
+}

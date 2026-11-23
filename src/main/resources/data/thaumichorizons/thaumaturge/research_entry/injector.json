@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.injector.title",
+  "parents": [
+    "thaumichorizons:blast_phial",
+    "~thaumaturge:base_infusion"
+  ],
+  "column": 8,
+  "row": 3,
+  "icons": [
+    "thaumichorizons:injector"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.injector.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.injector.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/injector"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

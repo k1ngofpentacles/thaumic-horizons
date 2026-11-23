@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:crossbow"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:plank_greatwood"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:aer"
+        }
+      }
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 8
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumichorizons:injector",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:injector"
+  }
+}

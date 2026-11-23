@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 8
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:infusion_diamondflesh"
+  }
+}

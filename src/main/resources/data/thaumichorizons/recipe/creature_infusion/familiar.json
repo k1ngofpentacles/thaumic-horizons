@@ -1,0 +1,40 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:cat",
+    "output": "thaumichorizons:familiar"
+  },
+  "components": [
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "minecraft:black_wool"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "minecraft:gold_nugget"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    }
+  ],
+  "instability": 4,
+  "requires": {
+    "entry": "thaumichorizons:cat_infusion",
+    "stage": 1
+  }
+}

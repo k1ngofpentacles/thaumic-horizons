@@ -1,0 +1,45 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.node_monitor.title",
+  "parents": [
+    "thaumaturge:infusion"
+  ],
+  "column": 1,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:node_monitor"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.node_monitor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.node_monitor.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/node_monitor"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

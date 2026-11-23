@@ -1,0 +1,26 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumichorizons:chocolate_bucket"
+    },
+    {
+      "item": "minecraft:wheat"
+    }
+  ],
+  "vis": 1,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:cow_infusion",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:chocolate_ice_cream"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:pig",
+    "output": "thaumichorizons:ore_boar"
+  },
+  "components": [
+    {
+      "item": "minecraft:furnace"
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:ignis"
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:perditio"
+        }
+      }
+    },
+    {
+      "type": "neoforge:components",
+      "items": "thaumaturge:essentia_crystal",
+      "components": {
+        "thaumaturge:crystal_aspect": {
+          "aspect": "thaumaturge:terra"
+        }
+      }
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 8
+    }
+  ],
+  "instability": 4,
+  "requires": {
+    "entry": "thaumichorizons:pig_infusion",
+    "stage": 1
+  }
+}

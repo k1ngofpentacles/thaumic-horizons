@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,powered=false": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=down,powered=true": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=east,powered=false": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=east,powered=true": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=north,powered=false": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=north,powered=true": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=south,powered=false": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=south,powered=true": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=up,powered=false": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=up,powered=true": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=west,powered=false": {
+      "model": "thaumichorizons:block/node_monitor"
+    },
+    "facing=west,powered=true": {
+      "model": "thaumichorizons:block/node_monitor"
+    }
+  }
+}

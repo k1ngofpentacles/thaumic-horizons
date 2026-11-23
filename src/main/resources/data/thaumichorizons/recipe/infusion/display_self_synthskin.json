@@ -1,0 +1,47 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "tag": "minecraft:saplings"
+    },
+    {
+      "item": "minecraft:poppy"
+    },
+    {
+      "item": "minecraft:vine"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:synth_skin",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:self_synthskin"
+  }
+}

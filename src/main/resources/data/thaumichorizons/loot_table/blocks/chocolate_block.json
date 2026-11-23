@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "thaumichorizons:blocks/chocolate_block",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumichorizons:chocolate_block"
+        }
+      ]
+    }
+  ]
+}

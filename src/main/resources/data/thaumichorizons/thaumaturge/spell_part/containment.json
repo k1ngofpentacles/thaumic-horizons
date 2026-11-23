@@ -1,0 +1,37 @@
+{
+  "aspect": "thaumaturge:vinculum",
+  "behavior": {
+    "type": "thaumichorizons:containment"
+  },
+  "color": 4482815,
+  "complexity": 6,
+  "vis": 1.6,
+  "icon": "thaumichorizons:textures/foci/containment.png",
+  "research": {
+    "entry": "thaumichorizons:focus_containment"
+  },
+  "settings": [
+    {
+      "key": "potency",
+      "min": 0,
+      "max": 3,
+      "name": "spell.thaumichorizons.setting.potency",
+      "default": 0,
+      "complexity": 3.0,
+      "vis": 1.0
+    },
+    {
+      "key": "slow",
+      "min": 0,
+      "max": 2,
+      "name": "spell.thaumichorizons.setting.slow",
+      "default": 0,
+      "complexity": 2.0,
+      "labels": [
+        "spell.thaumichorizons.value.containment.slow.off",
+        "spell.thaumichorizons.value.containment.slow.i",
+        "spell.thaumichorizons.value.containment.slow.ii"
+      ]
+    }
+  ]
+}

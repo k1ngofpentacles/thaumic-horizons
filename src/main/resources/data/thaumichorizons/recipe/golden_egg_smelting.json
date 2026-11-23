@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "thaumichorizons:golden_egg"
+  },
+  "result": {
+    "id": "minecraft:gold_nugget"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

@@ -1,0 +1,54 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:piston"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    {
+      "item": "thaumaturge:alchemical_construct"
+    },
+    {
+      "item": "thaumaturge:plank_greatwood"
+    },
+    {
+      "item": "thaumaturge:ingot_thaumium"
+    },
+    {
+      "item": "thaumaturge:centrifuge"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 32
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:essentia_dynamo",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:essentia_dynamo"
+  }
+}

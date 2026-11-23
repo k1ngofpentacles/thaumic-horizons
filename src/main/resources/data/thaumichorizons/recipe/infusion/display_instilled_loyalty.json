@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "minecraft:saddle"
+    },
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:infusion_instilled_loyalty"
+  }
+}

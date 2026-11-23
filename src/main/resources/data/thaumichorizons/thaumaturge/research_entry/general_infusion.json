@@ -1,0 +1,46 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.general_infusion.title",
+  "parents": [
+    "thaumichorizons:infusion_vat"
+  ],
+  "column": 12,
+  "row": -3,
+  "icons": [
+    "thaumichorizons:infusion_enderheart"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.general_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.general_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_quicksilver_limbs",
+        "thaumichorizons:infusion/display_thaumium_claws",
+        "thaumichorizons:infusion/display_awakened_blood",
+        "thaumichorizons:infusion/display_diamondflesh",
+        "thaumichorizons:infusion/display_enderheart",
+        "thaumichorizons:infusion/display_shockskin"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

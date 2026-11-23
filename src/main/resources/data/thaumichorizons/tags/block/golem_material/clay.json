@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:clay",
+    "#minecraft:terracotta",
+    "minecraft:mud_bricks",
+    "minecraft:packed_mud"
+  ]
+}

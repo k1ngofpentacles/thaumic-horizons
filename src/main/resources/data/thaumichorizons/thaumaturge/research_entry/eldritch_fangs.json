@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.eldritch_fangs.title",
+  "parents": [
+    "thaumichorizons:general_infusion",
+    "~thaumaturge:cap_void"
+  ],
+  "column": 15,
+  "row": -2,
+  "icons": [
+    "thaumichorizons:infusion_eldritch_fangs"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.eldritch_fangs.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.eldritch_fangs.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_eldritch_fangs"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

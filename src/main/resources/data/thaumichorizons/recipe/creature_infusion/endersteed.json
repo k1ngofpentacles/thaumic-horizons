@@ -1,0 +1,40 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:horse",
+    "output": "thaumichorizons:endersteed"
+  },
+  "components": [
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "minecraft:egg"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 24
+    }
+  ],
+  "instability": 6,
+  "requires": {
+    "entry": "thaumichorizons:horse_infusion",
+    "stage": 1
+  }
+}

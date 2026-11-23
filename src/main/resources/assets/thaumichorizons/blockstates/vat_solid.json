@@ -1,0 +1,220 @@
+{
+  "variants": {
+    "low=true,role=connector,slot=c": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=false,role=connector,slot=c": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=true,role=connector,slot=n": {
+      "model": "thaumichorizons:block/vat_connector_n"
+    },
+    "low=false,role=connector,slot=n": {
+      "model": "thaumichorizons:block/vat_connector_n"
+    },
+    "low=true,role=connector,slot=ne": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=false,role=connector,slot=ne": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=true,role=connector,slot=e": {
+      "model": "thaumichorizons:block/vat_connector_e"
+    },
+    "low=false,role=connector,slot=e": {
+      "model": "thaumichorizons:block/vat_connector_e"
+    },
+    "low=true,role=connector,slot=se": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=false,role=connector,slot=se": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=true,role=connector,slot=s": {
+      "model": "thaumichorizons:block/vat_connector_s"
+    },
+    "low=false,role=connector,slot=s": {
+      "model": "thaumichorizons:block/vat_connector_s"
+    },
+    "low=true,role=connector,slot=sw": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=false,role=connector,slot=sw": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=true,role=connector,slot=w": {
+      "model": "thaumichorizons:block/vat_connector_w"
+    },
+    "low=false,role=connector,slot=w": {
+      "model": "thaumichorizons:block/vat_connector_w"
+    },
+    "low=true,role=connector,slot=nw": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=false,role=connector,slot=nw": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=true,role=shell,slot=c": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=false,role=shell,slot=c": {
+      "model": "thaumichorizons:block/vat_shell"
+    },
+    "low=true,role=shell,slot=n": {
+      "model": "thaumichorizons:block/vat_lid_edge_n"
+    },
+    "low=false,role=shell,slot=n": {
+      "model": "thaumichorizons:block/vat_lid_edge_n"
+    },
+    "low=true,role=shell,slot=ne": {
+      "model": "thaumichorizons:block/vat_base_corner_ne"
+    },
+    "low=false,role=shell,slot=ne": {
+      "model": "thaumichorizons:block/vat_lid_corner_ne"
+    },
+    "low=true,role=shell,slot=e": {
+      "model": "thaumichorizons:block/vat_lid_edge_e"
+    },
+    "low=false,role=shell,slot=e": {
+      "model": "thaumichorizons:block/vat_lid_edge_e"
+    },
+    "low=true,role=shell,slot=se": {
+      "model": "thaumichorizons:block/vat_base_corner_se"
+    },
+    "low=false,role=shell,slot=se": {
+      "model": "thaumichorizons:block/vat_lid_corner_se"
+    },
+    "low=true,role=shell,slot=s": {
+      "model": "thaumichorizons:block/vat_lid_edge_s"
+    },
+    "low=false,role=shell,slot=s": {
+      "model": "thaumichorizons:block/vat_lid_edge_s"
+    },
+    "low=true,role=shell,slot=sw": {
+      "model": "thaumichorizons:block/vat_base_corner_sw"
+    },
+    "low=false,role=shell,slot=sw": {
+      "model": "thaumichorizons:block/vat_lid_corner_sw"
+    },
+    "low=true,role=shell,slot=w": {
+      "model": "thaumichorizons:block/vat_lid_edge_w"
+    },
+    "low=false,role=shell,slot=w": {
+      "model": "thaumichorizons:block/vat_lid_edge_w"
+    },
+    "low=true,role=shell,slot=nw": {
+      "model": "thaumichorizons:block/vat_base_corner_nw"
+    },
+    "low=false,role=shell,slot=nw": {
+      "model": "thaumichorizons:block/vat_lid_corner_nw"
+    },
+    "low=true,role=base_centre,slot=c": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=c": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=n": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=n": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=ne": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=ne": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=e": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=e": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=se": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=se": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=s": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=s": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=sw": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=sw": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=w": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=w": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=base_centre,slot=nw": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=false,role=base_centre,slot=nw": {
+      "model": "thaumichorizons:block/vat_base_centre"
+    },
+    "low=true,role=controller,slot=c": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=c": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=n": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=n": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=ne": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=ne": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=e": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=e": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=se": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=se": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=s": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=s": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=sw": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=sw": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=w": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=w": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=true,role=controller,slot=nw": {
+      "model": "thaumichorizons:block/vat_controller"
+    },
+    "low=false,role=controller,slot=nw": {
+      "model": "thaumichorizons:block/vat_controller"
+    }
+  }
+}

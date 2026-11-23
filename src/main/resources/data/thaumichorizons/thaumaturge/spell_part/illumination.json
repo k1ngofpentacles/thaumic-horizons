@@ -1,0 +1,53 @@
+{
+  "aspect": "thaumaturge:lux",
+  "behavior": {
+    "type": "thaumichorizons:illumination"
+  },
+  "color": 14603796,
+  "complexity": 2,
+  "vis": 0.2,
+  "icon": "thaumichorizons:textures/foci/illumination.png",
+  "research": {
+    "entry": "thaumichorizons:focus_illumination"
+  },
+  "settings": [
+    {
+      "key": "colour",
+      "min": 0,
+      "max": 15,
+      "name": "spell.thaumichorizons.setting.colour",
+      "default": 11,
+      "complexity": 0.0,
+      "labels": [
+        "spell.thaumichorizons.value.illumination.colour.black",
+        "spell.thaumichorizons.value.illumination.colour.red",
+        "spell.thaumichorizons.value.illumination.colour.green",
+        "spell.thaumichorizons.value.illumination.colour.brown",
+        "spell.thaumichorizons.value.illumination.colour.blue",
+        "spell.thaumichorizons.value.illumination.colour.purple",
+        "spell.thaumichorizons.value.illumination.colour.cyan",
+        "spell.thaumichorizons.value.illumination.colour.silver",
+        "spell.thaumichorizons.value.illumination.colour.gray",
+        "spell.thaumichorizons.value.illumination.colour.pink",
+        "spell.thaumichorizons.value.illumination.colour.lime",
+        "spell.thaumichorizons.value.illumination.colour.yellow",
+        "spell.thaumichorizons.value.illumination.colour.light_blue",
+        "spell.thaumichorizons.value.illumination.colour.magenta",
+        "spell.thaumichorizons.value.illumination.colour.orange",
+        "spell.thaumichorizons.value.illumination.colour.white"
+      ]
+    },
+    {
+      "key": "solar",
+      "min": 0,
+      "max": 1,
+      "name": "spell.thaumichorizons.setting.solar",
+      "default": 0,
+      "complexity": 3.0,
+      "labels": [
+        "spell.thaumichorizons.value.illumination.solar.off",
+        "spell.thaumichorizons.value.illumination.solar.on"
+      ]
+    }
+  ]
+}

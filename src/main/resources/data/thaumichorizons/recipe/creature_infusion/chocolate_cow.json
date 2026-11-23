@@ -1,0 +1,36 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:cow",
+    "output": "thaumichorizons:chocolate_cow"
+  },
+  "components": [
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:cocoa_beans"
+    },
+    {
+      "item": "minecraft:sugar"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:cow_infusion",
+    "stage": 1
+  }
+}

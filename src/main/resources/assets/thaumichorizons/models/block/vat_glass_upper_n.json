@@ -1,0 +1,49 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "water": "thaumichorizons:block/vat_water",
+    "particle": "thaumichorizons:block/vat_glass_top",
+    "g": "thaumichorizons:block/vat_glass_top",
+    "gl": "thaumichorizons:block/vat_glass_top_left",
+    "gr": "thaumichorizons:block/vat_glass_top_right"
+  },
+  "render_type": "minecraft:translucent",
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#g"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        4
+      ],
+      "to": [
+        16,
+        16,
+        4
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#water"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:sheep",
+    "output": "thaumichorizons:self_shearing_sheep"
+  },
+  "components": [
+    {
+      "item": "minecraft:shears"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 4
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:sheep_infusion",
+    "stage": 1
+  }
+}

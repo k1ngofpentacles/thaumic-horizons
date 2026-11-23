@@ -1,0 +1,31 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "trait": "thaumichorizons:thaumium_claws",
+  "components": [
+    {
+      "item": "thaumaturge:thaumium_sword"
+    },
+    {
+      "item": "thaumaturge:thaumium_sword"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 8
+    }
+  ],
+  "instability": 3,
+  "requires": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:sapling_silverwood"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:shimmerleaf"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumichorizons:silver_heart",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:self_silverwood_heart"
+  }
+}

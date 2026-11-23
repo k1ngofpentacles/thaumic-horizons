@@ -1,0 +1,37 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "minecraft:shears"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumichorizons:chicken_infusion",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:scholar_chicken_spawn_egg"
+  }
+}

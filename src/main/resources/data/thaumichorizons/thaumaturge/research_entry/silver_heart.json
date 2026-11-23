@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.silver_heart.title",
+  "parents": [
+    "thaumichorizons:human_infusion"
+  ],
+  "column": 19,
+  "row": -1,
+  "icons": [
+    "thaumichorizons:self_silverwood_heart"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.silver_heart.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.silver_heart.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_self_silverwood_heart"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

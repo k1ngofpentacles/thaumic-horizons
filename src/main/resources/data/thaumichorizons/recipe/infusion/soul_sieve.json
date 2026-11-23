@@ -1,0 +1,49 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:hopper"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "item": "minecraft:piston"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 8
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:soul_extractor",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:soul_sieve"
+  }
+}

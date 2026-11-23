@@ -1,0 +1,56 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.warped_tumor.title",
+  "parents": [
+    "thaumichorizons:human_infusion"
+  ],
+  "column": 19,
+  "row": 4,
+  "icons": [
+    "thaumichorizons:self_warped_tumor"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.warped_tumor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.warped_tumor.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_self_warped_tumor"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

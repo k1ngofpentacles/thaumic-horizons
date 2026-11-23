@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:redstone_block",
+    "minecraft:redstone_lamp",
+    "minecraft:observer",
+    "minecraft:target",
+    "minecraft:piston",
+    "minecraft:sticky_piston"
+  ]
+}

@@ -1,0 +1,44 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPL-3.0-or-later"
+issueTrackerURL = "https://github.com/k1ngofpentacles/thaumic-horizons/issues"
+
+[[mods]]
+modId = "thaumichorizons"
+version = "${file.jarVersion}"
+displayName = "Thaumic Horizons"
+displayURL = "https://github.com/k1ngofpentacles/thaumic-horizons"
+authors = "Kentington (original), k1ngofpentacles (port)"
+credits = "Port of Kentington's Thaumic Horizons (LGPL), maintained for GTNH by its contributors. Built for Thaumaturge by Leclowndu93150 and contributors; not affiliated with or endorsed by any of them."
+description = '''
+Thaumic Horizons 1.9.0 ported to Thaumaturge.
+'''
+
+[[dependencies.thaumichorizons]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.thaumichorizons]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.thaumichorizons]]
+modId = "thaumaturge"
+type = "required"
+versionRange = "[1.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Baubles in the original; Curios here (the Mirrored Amulet is a necklace curio, so it is required from H2).
+[[dependencies.thaumichorizons]]
+modId = "curios"
+type = "required"
+versionRange = "[9.5,)"
+ordering = "AFTER"
+side = "BOTH"

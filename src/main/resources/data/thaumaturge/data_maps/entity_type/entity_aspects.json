@@ -1,0 +1,248 @@
+{
+  "values": {
+    "thaumichorizons:chromatic_sheep": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 5
+      }
+    ],
+    "thaumichorizons:self_shearing_sheep": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:instrumentum",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 5
+      }
+    ],
+    "thaumichorizons:chocolate_cow": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:scholar_chicken": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:tenebrae",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 5
+      }
+    ],
+    "thaumichorizons:gold_chicken": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:ore_boar": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 10
+      }
+    ],
+    "thaumichorizons:taintfeeder": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 5
+      }
+    ],
+    "thaumichorizons:sheeder": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 10
+      }
+    ],
+    "thaumichorizons:guardian_panther": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 10
+      }
+    ],
+    "thaumichorizons:familiar": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:gravekeeper": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:seawolf": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:lunar_wolf": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:nether_hound": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:endersteed": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      }
+    ],
+    "thaumichorizons:nightmare": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 10
+      }
+    ]
+  }
+}

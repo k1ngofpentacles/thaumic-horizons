@@ -1,0 +1,51 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:vishroom"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "item": "thaumaturge:vishroom"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 16
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumichorizons:eldritch_fangs",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:infusion_eldritch_fangs"
+  }
+}

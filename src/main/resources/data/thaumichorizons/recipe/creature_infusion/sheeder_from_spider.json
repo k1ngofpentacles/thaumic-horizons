@@ -1,0 +1,40 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:spider",
+    "output": "thaumichorizons:sheeder"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 16
+    }
+  ],
+  "instability": 5,
+  "requires": {
+    "entry": "thaumichorizons:sheeder_infusion",
+    "stage": 1
+  }
+}

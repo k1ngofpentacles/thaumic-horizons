@@ -1,0 +1,28 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 3
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:pumpkin_seeds"
+  },
+  "research": {
+    "entry": "thaumichorizons:alcheponics",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:pumpkin"
+  }
+}

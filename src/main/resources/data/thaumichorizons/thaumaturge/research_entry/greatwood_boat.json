@@ -1,0 +1,45 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.greatwood_boat.title",
+  "parents": [
+    "thaumaturge:base_infusion"
+  ],
+  "column": 5,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:greatwood_boat"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.greatwood_boat.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.greatwood_boat.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/greatwood_boat"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

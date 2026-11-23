@@ -1,0 +1,39 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 8
+    }
+  ],
+  "instability": 1,
+  "research": {
+    "entry": "thaumichorizons:horse_infusion",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:skeleton_horse_spawn_egg"
+  }
+}

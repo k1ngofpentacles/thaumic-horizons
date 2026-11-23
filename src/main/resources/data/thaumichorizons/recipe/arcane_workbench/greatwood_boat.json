@@ -1,0 +1,35 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "G G",
+    "GGG"
+  ],
+  "key": {
+    "G": {
+      "tag": "thaumaturge:greatwood_logs"
+    }
+  },
+  "vis": 15,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:greatwood_boat",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:greatwood_boat"
+  }
+}

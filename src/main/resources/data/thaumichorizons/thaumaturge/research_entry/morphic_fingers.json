@@ -1,0 +1,52 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.morphic_fingers.title",
+  "parents": [
+    "thaumichorizons:human_infusion"
+  ],
+  "column": 19,
+  "row": 2,
+  "icons": [
+    "thaumichorizons:self_morphic"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.morphic_fingers.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.morphic_fingers.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_self_morphic"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:sheep",
+    "output": "thaumichorizons:sheeder"
+  },
+  "components": [
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alkimia",
+      "amount": 4
+    }
+  ],
+  "instability": 5,
+  "requires": {
+    "entry": "thaumichorizons:sheeder_infusion",
+    "stage": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "aspect": "thaumaturge:motus",
+  "behavior": {
+    "type": "thaumichorizons:animation"
+  },
+  "color": 15029248,
+  "complexity": 8,
+  "vis": 0.5,
+  "icon": "thaumichorizons:textures/foci/animation.png",
+  "research": {
+    "entry": "thaumichorizons:focus_animation"
+  },
+  "settings": [
+    {
+      "key": "extend",
+      "min": 0,
+      "max": 3,
+      "name": "spell.thaumichorizons.setting.extend",
+      "default": 0,
+      "complexity": 2.0
+    },
+    {
+      "key": "berserk",
+      "min": 0,
+      "max": 1,
+      "name": "spell.thaumichorizons.setting.berserk",
+      "default": 0,
+      "complexity": 3.0,
+      "labels": [
+        "spell.thaumichorizons.value.animation.berserk.off",
+        "spell.thaumichorizons.value.animation.berserk.on"
+      ]
+    },
+    {
+      "key": "detonation",
+      "min": 0,
+      "max": 1,
+      "name": "spell.thaumichorizons.setting.detonation",
+      "default": 0,
+      "complexity": 3.0,
+      "labels": [
+        "spell.thaumichorizons.value.animation.detonation.off",
+        "spell.thaumichorizons.value.animation.detonation.on"
+      ]
+    }
+  ]
+}

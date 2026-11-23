@@ -1,0 +1,62 @@
+{
+  "aspect": "thaumaturge:ignis",
+  "behavior": {
+    "type": "thaumichorizons:liquefaction"
+  },
+  "color": 16729156,
+  "complexity": 4,
+  "vis": 0.5,
+  "icon": "thaumichorizons:textures/foci/liquefaction.png",
+  "research": {
+    "entry": "thaumichorizons:focus_liquefaction"
+  },
+  "settings": [
+    {
+      "key": "potency",
+      "min": 0,
+      "max": 3,
+      "name": "spell.thaumichorizons.setting.potency",
+      "default": 0,
+      "complexity": 3.0,
+      "vis": 0.5
+    },
+    {
+      "key": "nuggets",
+      "min": 0,
+      "max": 3,
+      "name": "spell.thaumichorizons.setting.nuggets",
+      "default": 0,
+      "complexity": 2.0,
+      "labels": [
+        "spell.thaumichorizons.value.liquefaction.nuggets.off",
+        "spell.thaumichorizons.value.liquefaction.nuggets.i",
+        "spell.thaumichorizons.value.liquefaction.nuggets.ii",
+        "spell.thaumichorizons.value.liquefaction.nuggets.iii"
+      ]
+    },
+    {
+      "key": "purity",
+      "min": 0,
+      "max": 1,
+      "name": "spell.thaumichorizons.setting.purity",
+      "default": 0,
+      "complexity": 3.0,
+      "labels": [
+        "spell.thaumichorizons.value.liquefaction.purity.off",
+        "spell.thaumichorizons.value.liquefaction.purity.on"
+      ]
+    },
+    {
+      "key": "enlarge",
+      "min": 0,
+      "max": 1,
+      "name": "spell.thaumichorizons.setting.enlarge",
+      "default": 0,
+      "complexity": 4.0,
+      "labels": [
+        "spell.thaumichorizons.value.liquefaction.enlarge.off",
+        "spell.thaumichorizons.value.liquefaction.enlarge.on"
+      ]
+    }
+  ]
+}

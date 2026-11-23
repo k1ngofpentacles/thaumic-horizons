@@ -1,0 +1,43 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.flesh_leather.title",
+  "parents": [
+    "thaumichorizons:meat_growth"
+  ],
+  "column": 6,
+  "row": -1,
+  "icons": [
+    "minecraft:leather"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.flesh_leather.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.flesh_leather.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/flesh_leather_beef",
+        "thaumichorizons:crucible/flesh_leather_porkchop",
+        "thaumichorizons:crucible/flesh_leather_rotten_flesh"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 4
+    }
+  ],
+  "complexity": 1
+}

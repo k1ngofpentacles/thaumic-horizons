@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.sheep_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 10,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_sheep"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.sheep_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.sheep_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_chromatic_sheep",
+        "thaumichorizons:infusion/display_self_shearing_sheep"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

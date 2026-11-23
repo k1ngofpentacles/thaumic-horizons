@@ -1,0 +1,33 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "tag": "thaumichorizons:portability_jar"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:infusion_portability"
+  }
+}

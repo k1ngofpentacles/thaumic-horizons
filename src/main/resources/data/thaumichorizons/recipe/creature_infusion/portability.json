@@ -1,0 +1,27 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "trait": "thaumichorizons:portability",
+  "components": [
+    {
+      "tag": "thaumichorizons:portability_jar"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 16
+    }
+  ],
+  "instability": 6,
+  "requires": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "LGL",
+    "LBL",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "tag": "c:leathers"
+    },
+    "G": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "thaumaturge:girdle_mundane"
+    }
+  },
+  "vis": 30,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:lens_case",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:lens_case"
+  }
+}

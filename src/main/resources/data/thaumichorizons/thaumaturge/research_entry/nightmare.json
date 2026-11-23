@@ -1,0 +1,38 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.nightmare.title",
+  "parents": [
+    "thaumichorizons:clone_villager"
+  ],
+  "column": 13,
+  "row": 4,
+  "icons": [
+    "minecraft:skeleton_skull"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.nightmare.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.nightmare.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round"
+  ]
+}

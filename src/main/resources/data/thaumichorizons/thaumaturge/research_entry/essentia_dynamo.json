@@ -1,0 +1,54 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.essentia_dynamo.title",
+  "parents": [
+    "thaumichorizons:vis_dynamo",
+    "~thaumaturge:infusion",
+    "~thaumaturge:vis_relay"
+  ],
+  "column": 3,
+  "row": 4,
+  "icons": [
+    "thaumichorizons:essentia_dynamo"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.essentia_dynamo.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.essentia_dynamo.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/essentia_dynamo"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

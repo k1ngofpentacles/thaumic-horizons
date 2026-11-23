@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Run every generator (run from the module root: python tools/gen_all.py). Skeleton: the research category and lang.
+
+Add new gen_hN_data.py generators below; they `from genlib import *`.
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from genlib import *
+
+w(f'data/{NS}/thaumaturge/research_category/horizons.json', {
+    'background': f'{NS}:textures/researchback.png',
+    'overlay_background': f'{T}:textures/gui/gui_research_back_over.png',
+    'icon': f'{NS}:textures/misc/vat.png',
+    'index': 21,
+    'required_research': f'{T}:base_auromancy',
+    'formula': [
+        {'aspect': f'{T}:victus', 'amount': 20},
+        {'aspect': f'{T}:humanus', 'amount': 10},
+        {'aspect': f'{T}:praecantatio', 'amount': 10},
+        {'aspect': f'{T}:instrumentum', 'amount': 5},
+    ],
+})
+
+import subprocess
+HERE = os.path.dirname(os.path.abspath(__file__))
+for name in ['gen_h1_data.py', 'gen_h1_blood.py', 'gen_h1_jar.py', 'gen_h2_souls.py', 'gen_h1_vat.py', 'gen_h1_vat_look.py', 'gen_h1_ritual.py', 'gen_h4_self.py', 'gen_h3_species.py', 'gen_h5_tools.py', 'gen_h5_lenses.py', 'gen_h6_machines.py', 'gen_lang.py', 'lang_h1_blood.py', 'lang_h1_jar.py', 'lang_h2_souls.py', 'gen_h2_golem.py', 'lang_h2_golem.py', 'lang_h4_self.py', 'lang_h5_tools.py', 'lang_h5_lenses.py', 'lang_h6_machines.py']:
+    print('==', name, flush=True)
+    rc = subprocess.run([sys.executable, '-I', os.path.join(HERE, name)]).returncode
+    if rc != 0:
+        sys.exit(f'{name} failed with exit code {rc}')
+print('horizons generators done')

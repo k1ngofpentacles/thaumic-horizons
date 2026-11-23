@@ -1,0 +1,46 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.vis_dynamo.title",
+  "parents": [
+    "thaumaturge:infusion",
+    "~thaumaturge:vis_relay"
+  ],
+  "column": 3,
+  "row": 2,
+  "icons": [
+    "thaumichorizons:vis_dynamo"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.vis_dynamo.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.vis_dynamo.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/vis_dynamo"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,50 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 12
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 8
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:glowstone"
+  },
+  "research": {
+    "entry": "thaumichorizons:focus_illumination",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "instant",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumaturge:touch",
+              "children": [
+                {
+                  "part": "thaumichorizons:illumination",
+                  "settings": {
+                    "colour": 11
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "minecraft:custom_name": "{\"translate\": \"thaumichorizons.focus.preset\", \"with\": [{\"translate\": \"research.thaumichorizons.focus_illumination.title\"}]}"
+    }
+  }
+}

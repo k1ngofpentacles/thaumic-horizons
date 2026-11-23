@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thaumaturge:block/plank_greatwood",
+    "up": "thaumaturge:block/plank_greatwood",
+    "down": "thaumaturge:block/plank_greatwood",
+    "north": "thaumaturge:block/plank_greatwood",
+    "south": "thaumaturge:block/plank_greatwood",
+    "east": "thaumaturge:block/plank_greatwood",
+    "west": "thaumaturge:block/plank_greatwood"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "minecraft:block/water_still",
+    "up": "minecraft:block/water_still",
+    "down": "minecraft:block/water_still",
+    "north": "minecraft:block/water_still",
+    "south": "minecraft:block/water_still",
+    "east": "minecraft:block/water_still",
+    "west": "minecraft:block/water_still"
+  }
+}

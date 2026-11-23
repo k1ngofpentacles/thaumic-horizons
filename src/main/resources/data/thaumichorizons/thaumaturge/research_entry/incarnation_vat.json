@@ -1,0 +1,52 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.incarnation_vat.title",
+  "parents": [
+    "thaumichorizons:healing_vat"
+  ],
+  "column": 10,
+  "row": 1,
+  "icons": [
+    "minecraft:brewing_stand"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.incarnation_vat.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.incarnation_vat.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/nutrients"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

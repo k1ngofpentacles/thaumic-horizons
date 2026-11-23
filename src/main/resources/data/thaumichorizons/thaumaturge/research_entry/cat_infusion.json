@@ -1,0 +1,53 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.cat_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 13,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_cat"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.cat_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.cat_infusion.stage_1"
+    },
+    {
+      "text": "research.thaumichorizons.cat_infusion.stage_2",
+      "recipes": [
+        "thaumichorizons:infusion/display_guardian_panther",
+        "thaumichorizons:infusion/display_familiar",
+        "thaumichorizons:infusion/display_gravekeeper"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

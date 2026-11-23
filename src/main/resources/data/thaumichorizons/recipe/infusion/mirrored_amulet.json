@@ -1,0 +1,40 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primordial_pearl"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:amulet_mundane"
+    },
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "thaumaturge:mirror"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 32
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:mirror_amulet",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:mirrored_amulet"
+  }
+}

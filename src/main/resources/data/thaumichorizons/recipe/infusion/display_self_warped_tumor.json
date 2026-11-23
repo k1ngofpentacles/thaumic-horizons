@@ -1,0 +1,57 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:flesh_block"
+    },
+    {
+      "item": "thaumaturge:bath_salts"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:obsidian_totem"
+    },
+    {
+      "item": "minecraft:nether_star"
+    },
+    {
+      "item": "thaumaturge:sanity_soap"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 64
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    }
+  ],
+  "instability": 5,
+  "research": {
+    "entry": "thaumichorizons:warped_tumor",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:self_warped_tumor"
+  }
+}

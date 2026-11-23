@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "thaumichorizons:blood_syringe",
+    {
+      "id": "thaumichorizons:blast_phial_blood",
+      "required": false
+    }
+  ]
+}

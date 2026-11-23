@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "thaumichorizons:soul_jar",
+      "required": false
+    }
+  ]
+}

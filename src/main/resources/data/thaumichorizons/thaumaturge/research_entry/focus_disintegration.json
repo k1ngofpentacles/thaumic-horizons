@@ -1,0 +1,50 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.focus_disintegration.title",
+  "parents": [
+    "thaumichorizons:focus_liquefaction",
+    "thaumichorizons:alchemite",
+    "~thaumaturge:liquid_death"
+  ],
+  "column": 3,
+  "row": 8,
+  "icons": [
+    "focus:thaumichorizons:disintegration"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.focus_disintegration.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.focus_disintegration.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/focus_disintegration"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

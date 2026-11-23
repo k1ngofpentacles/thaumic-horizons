@@ -1,0 +1,248 @@
+{
+  "values": {
+    "thaumichorizons:nutrients": [
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:egg_incubated": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:warded_syringe": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      }
+    ],
+    "thaumichorizons:blood_syringe": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 1
+      }
+    ],
+    "thaumichorizons:injection": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 1
+      }
+    ],
+    "thaumichorizons:blood_sample": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 1
+      }
+    ],
+    "thaumichorizons:seroconverter": [
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:humanus",
+        "amount": 5
+      }
+    ],
+    "thaumichorizons:soul_jar": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:mirrored_amulet": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 6
+      }
+    ],
+    "thaumichorizons:injector": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 5
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 3
+      }
+    ],
+    "thaumichorizons:alchemite": [
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:balanced_shard": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 1
+      },
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:vis_dynamo": [
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:essentia_dynamo": [
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:node_monitor": [
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:ethereal_shard": [
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
+    ]
+  }
+}

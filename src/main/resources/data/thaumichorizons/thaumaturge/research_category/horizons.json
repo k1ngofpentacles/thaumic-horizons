@@ -1,0 +1,25 @@
+{
+  "background": "thaumichorizons:textures/researchback.png",
+  "overlay_background": "thaumaturge:textures/gui/gui_research_back_over.png",
+  "icon": "thaumichorizons:textures/misc/vat.png",
+  "index": 21,
+  "required_research": "thaumaturge:base_auromancy",
+  "formula": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 5
+    }
+  ]
+}

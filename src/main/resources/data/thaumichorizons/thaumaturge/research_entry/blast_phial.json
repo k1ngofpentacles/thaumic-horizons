@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.blast_phial.title",
+  "parents": [
+    "thaumichorizons:essentia_injection"
+  ],
+  "column": 6,
+  "row": 3,
+  "icons": [
+    "thaumichorizons:blast_phial_blood"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.blast_phial.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.blast_phial.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/blast_phial"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

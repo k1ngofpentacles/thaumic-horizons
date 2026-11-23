@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:sugar"
+  },
+  "research": {
+    "entry": "thaumichorizons:incarnation_vat",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:nutrients"
+  }
+}

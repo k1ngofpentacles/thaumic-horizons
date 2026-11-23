@@ -1,0 +1,40 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "trait": "thaumichorizons:quicksilver_limbs",
+  "components": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_swiftness"
+        }
+      }
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:volatus",
+      "amount": 4
+    }
+  ],
+  "instability": 3,
+  "requires": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  }
+}

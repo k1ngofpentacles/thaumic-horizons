@@ -1,0 +1,57 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.pig_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 12,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_pig"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.pig_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.pig_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_ore_boar",
+        "thaumichorizons:infusion/display_taintfeeder"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

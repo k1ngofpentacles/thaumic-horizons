@@ -1,0 +1,39 @@
+{
+  "type": "thaumichorizons:self_infusion",
+  "infusion": 3,
+  "components": [
+    {
+      "item": "minecraft:golden_apple"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "item": "minecraft:glistering_melon_slice"
+    },
+    {
+      "item": "thaumaturge:brain"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 96
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 32
+    }
+  ],
+  "instability": 5,
+  "requires": {
+    "entry": "thaumichorizons:self_infusion",
+    "stage": 1
+  }
+}

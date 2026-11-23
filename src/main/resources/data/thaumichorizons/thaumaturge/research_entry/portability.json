@@ -1,0 +1,44 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.portability.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 15,
+  "row": -4,
+  "icons": [
+    "thaumichorizons:infusion_portability"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.portability.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.portability.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_portability"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

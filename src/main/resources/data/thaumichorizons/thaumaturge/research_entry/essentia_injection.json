@@ -1,0 +1,53 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.essentia_injection.title",
+  "parents": [
+    "thaumichorizons:meat_growth",
+    "~thaumaturge:thaumatorium",
+    "~thaumaturge:infusion"
+  ],
+  "column": 6,
+  "row": 1,
+  "icons": [
+    "thaumichorizons:blood_syringe"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.essentia_injection.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 1
+    },
+    {
+      "text": "research.thaumichorizons.essentia_injection.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/warded_syringe",
+        "thaumichorizons:infusion/seroconverter"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

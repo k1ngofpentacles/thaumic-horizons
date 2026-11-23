@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.soul_assembler.title",
+  "parents": [
+    "thaumichorizons:soul_knowledge"
+  ],
+  "column": 9,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:soulforge"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.soul_assembler.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumichorizons.soul_assembler.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/soulforge"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

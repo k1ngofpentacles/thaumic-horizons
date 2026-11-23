@@ -1,0 +1,53 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.focus_animation.title",
+  "parents": [
+    "thaumaturge:primordial_pearl",
+    "thaumichorizons:golem_powder"
+  ],
+  "column": 12,
+  "row": -1,
+  "icons": [
+    "focus:thaumichorizons:animation"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.focus_animation.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.focus_animation.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/focus_animation"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

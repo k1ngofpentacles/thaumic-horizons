@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    },
+    {
+      "item": "thaumichorizons:chocolate_bar"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:chocolate_block"
+  }
+}

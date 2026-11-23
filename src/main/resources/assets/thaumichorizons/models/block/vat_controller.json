@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thaumaturge:block/plank_greatwood",
+    "up": "thaumichorizons:block/vat_lid_top",
+    "down": "thaumichorizons:block/vat_inner_centre",
+    "north": "thaumaturge:block/plank_greatwood",
+    "south": "thaumaturge:block/plank_greatwood",
+    "east": "thaumaturge:block/plank_greatwood",
+    "west": "thaumaturge:block/plank_greatwood"
+  }
+}

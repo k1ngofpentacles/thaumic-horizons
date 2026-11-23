@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.focus_liquefaction.title",
+  "parents": [
+    "thaumichorizons:focus_illumination",
+    "~thaumaturge:focus_break"
+  ],
+  "column": 1,
+  "row": 8,
+  "icons": [
+    "focus:thaumichorizons:liquefaction"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.focus_liquefaction.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.focus_liquefaction.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/focus_liquefaction"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

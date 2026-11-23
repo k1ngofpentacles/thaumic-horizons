@@ -1,0 +1,50 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.cow_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 9,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_cow"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.cow_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.cow_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_chocolate_cow",
+        "thaumichorizons:infusion/display_mooshroom",
+        "thaumichorizons:arcane_workbench/chocolate_ice_cream"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

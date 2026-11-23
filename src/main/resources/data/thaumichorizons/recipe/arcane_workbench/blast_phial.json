@@ -1,0 +1,46 @@
+{
+  "type": "thaumaturge:arcane_workbench_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumaturge:phial"
+    },
+    {
+      "item": "thaumaturge:phial"
+    },
+    {
+      "item": "thaumaturge:phial"
+    },
+    {
+      "item": "thaumaturge:phial"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "thaumichorizons:blood_syringe"
+    }
+  ],
+  "vis": 3,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:blast_phial",
+    "stage": 1
+  },
+  "result": {
+    "count": 4,
+    "id": "thaumichorizons:blast_phial_blood"
+  }
+}

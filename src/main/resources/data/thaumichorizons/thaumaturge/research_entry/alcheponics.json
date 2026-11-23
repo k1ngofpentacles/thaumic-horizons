@@ -1,0 +1,45 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.alcheponics.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 0,
+  "row": 0,
+  "icons": [
+    "minecraft:wheat"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.alcheponics.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.alcheponics.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/alcheponics_wheat",
+        "thaumichorizons:crucible/alcheponics_carrot",
+        "thaumichorizons:crucible/alcheponics_potato",
+        "thaumichorizons:crucible/alcheponics_melon",
+        "thaumichorizons:crucible/alcheponics_pumpkin"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 2
+    }
+  ],
+  "complexity": 1
+}

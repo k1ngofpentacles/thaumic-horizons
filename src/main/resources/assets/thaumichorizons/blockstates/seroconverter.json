@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "has_syringe=false": {
+      "model": "thaumichorizons:block/seroconverter"
+    },
+    "has_syringe=true": {
+      "model": "thaumichorizons:block/seroconverter_syringe"
+    }
+  }
+}

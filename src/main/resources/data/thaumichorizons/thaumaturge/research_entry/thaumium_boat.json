@@ -1,0 +1,46 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.thaumium_boat.title",
+  "parents": [
+    "thaumichorizons:greatwood_boat",
+    "~thaumaturge:metallurgy"
+  ],
+  "column": 7,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:thaumium_boat"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.thaumium_boat.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.thaumium_boat.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/thaumium_boat"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

@@ -1,0 +1,36 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:horse",
+    "output": "minecraft:skeleton_horse"
+  },
+  "components": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:bone"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 8
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:horse_infusion",
+    "stage": 1
+  }
+}

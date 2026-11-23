@@ -1,0 +1,58 @@
+{
+  "variants": {
+    "slot=c,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_s"
+    },
+    "slot=c,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_s"
+    },
+    "slot=n,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_n"
+    },
+    "slot=n,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_n"
+    },
+    "slot=ne,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_ne"
+    },
+    "slot=ne,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_ne"
+    },
+    "slot=e,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_e"
+    },
+    "slot=e,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_e"
+    },
+    "slot=se,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_se"
+    },
+    "slot=se,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_se"
+    },
+    "slot=s,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_s"
+    },
+    "slot=s,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_s"
+    },
+    "slot=sw,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_sw"
+    },
+    "slot=sw,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_sw"
+    },
+    "slot=w,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_w"
+    },
+    "slot=w,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_w"
+    },
+    "slot=nw,upper=true": {
+      "model": "thaumichorizons:block/vat_glass_upper_nw"
+    },
+    "slot=nw,upper=false": {
+      "model": "thaumichorizons:block/vat_glass_lower_nw"
+    }
+  }
+}

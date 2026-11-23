@@ -1,0 +1,55 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.soul_extractor.title",
+  "parents": [
+    "thaumaturge:jar_brain",
+    "thaumaturge:infusion",
+    "~thaumaturge:scanned/item/minecraft/soul_sand"
+  ],
+  "column": 5,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:soul_sieve"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.soul_extractor.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 3
+    },
+    {
+      "text": "research.thaumichorizons.soul_extractor.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/soul_sieve"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

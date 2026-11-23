@@ -1,0 +1,34 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:chicken",
+    "output": "thaumichorizons:scholar_chicken"
+  },
+  "components": [
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "minecraft:shears"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:chicken_infusion",
+    "stage": 1
+  }
+}

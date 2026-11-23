@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.soul_knowledge.title",
+  "parents": [
+    "thaumichorizons:soul_extractor"
+  ],
+  "column": 7,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:inspiratron"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.soul_knowledge.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 2
+    },
+    {
+      "text": "research.thaumichorizons.soul_knowledge.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/inspiratron"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

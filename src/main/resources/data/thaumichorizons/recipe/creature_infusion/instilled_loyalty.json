@@ -1,0 +1,34 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "trait": "thaumichorizons:instilled_loyalty",
+  "components": [
+    {
+      "item": "minecraft:saddle"
+    },
+    {
+      "item": "thaumaturge:brain"
+    },
+    {
+      "item": "minecraft:golden_apple"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 3
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 3
+    }
+  ],
+  "instability": 6,
+  "requires": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 3
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:beef"
+  },
+  "research": {
+    "entry": "thaumichorizons:meat_growth",
+    "stage": 1
+  },
+  "result": {
+    "count": 2,
+    "id": "minecraft:beef"
+  }
+}

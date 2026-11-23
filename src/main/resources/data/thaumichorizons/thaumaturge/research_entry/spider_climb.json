@@ -1,0 +1,52 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.spider_climb.title",
+  "parents": [
+    "thaumichorizons:human_infusion"
+  ],
+  "column": 19,
+  "row": 3,
+  "icons": [
+    "thaumichorizons:self_spider_climb"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.spider_climb.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.spider_climb.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_self_spider_climb"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

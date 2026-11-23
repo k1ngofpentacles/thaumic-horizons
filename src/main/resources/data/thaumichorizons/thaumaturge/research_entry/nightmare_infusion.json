@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.nightmare_infusion.title",
+  "parents": [
+    "thaumichorizons:horse_infusion",
+    "thaumaturge:levitator"
+  ],
+  "column": 17,
+  "row": -7,
+  "icons": [
+    "thaumichorizons:species_horse"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.nightmare_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.nightmare_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_nightmare"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.sheeder_infusion.title",
+  "parents": [
+    "thaumichorizons:sheep_infusion"
+  ],
+  "column": 10,
+  "row": -7,
+  "icons": [
+    "thaumichorizons:species_sheep"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.sheeder_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.sheeder_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_sheeder_from_sheep",
+        "thaumichorizons:infusion/display_sheeder_from_spider"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

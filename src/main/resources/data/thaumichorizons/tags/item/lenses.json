@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "thaumichorizons:lens_illumine",
+    "thaumichorizons:lens_echo",
+    "thaumichorizons:lens_evanescent",
+    "thaumichorizons:lens_kirlian",
+    "thaumichorizons:lens_scholar"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.infusion_vat.title",
+  "parents": [
+    "thaumichorizons:healing_vat",
+    "thaumichorizons:focus_containment",
+    "~thaumaturge:infusion"
+  ],
+  "column": 10,
+  "row": -1,
+  "icons": [
+    "thaumichorizons:vat_matrix"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.infusion_vat.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.infusion_vat.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/modified_matrix"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ],
+  "addenda": [
+    {
+      "text": "research.thaumichorizons.infusion_vat.addendum_0",
+      "required_research": [
+        "thaumichorizons:incarnation_vat"
+      ]
+    }
+  ]
+}

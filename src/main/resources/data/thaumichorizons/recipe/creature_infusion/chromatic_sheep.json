@@ -1,0 +1,33 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:sheep",
+    "output": "thaumichorizons:chromatic_sheep"
+  },
+  "components": [
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:yellow_dye"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 4
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:sheep_infusion",
+    "stage": 1
+  }
+}

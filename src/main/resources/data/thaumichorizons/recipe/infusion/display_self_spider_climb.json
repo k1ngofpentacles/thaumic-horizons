@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:vat_dummy"
+  },
+  "components": [
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:ladder"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "thaumaturge:fabric"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "minecraft:ladder"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 32
+    }
+  ],
+  "instability": 3,
+  "research": {
+    "entry": "thaumichorizons:spider_climb",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:self_spider_climb"
+  }
+}

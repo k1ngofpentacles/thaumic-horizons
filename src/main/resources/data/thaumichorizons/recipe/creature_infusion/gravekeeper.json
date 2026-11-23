@@ -1,0 +1,40 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:cat",
+    "output": "thaumichorizons:gravekeeper"
+  },
+  "components": [
+    {
+      "item": "minecraft:bone"
+    },
+    {
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:mortuus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 24
+    }
+  ],
+  "instability": 6,
+  "requires": {
+    "entry": "thaumichorizons:cat_infusion",
+    "stage": 1
+  }
+}

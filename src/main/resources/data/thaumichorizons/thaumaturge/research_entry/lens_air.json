@@ -1,0 +1,52 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.lens_air.title",
+  "parents": [
+    "thaumichorizons:lens_fire"
+  ],
+  "column": -1,
+  "row": -4,
+  "icons": [
+    "thaumichorizons:lens_kirlian"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.lens_air.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.lens_air.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/lens_kirlian"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:exanimis",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

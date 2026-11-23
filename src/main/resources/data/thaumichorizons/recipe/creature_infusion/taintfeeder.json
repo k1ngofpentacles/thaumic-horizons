@@ -1,0 +1,44 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:pig",
+    "output": "thaumichorizons:taintfeeder"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:ethereal_bloom"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    },
+    {
+      "item": "thaumaturge:jar_void"
+    },
+    {
+      "item": "thaumaturge:log_silverwood"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vitium",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 16
+    }
+  ],
+  "instability": 6,
+  "requires": {
+    "entry": "thaumichorizons:pig_infusion",
+    "stage": 1
+  }
+}

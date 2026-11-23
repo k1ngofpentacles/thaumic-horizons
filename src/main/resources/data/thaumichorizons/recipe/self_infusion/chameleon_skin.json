@@ -1,0 +1,43 @@
+{
+  "type": "thaumichorizons:self_infusion",
+  "infusion": 10,
+  "components": [
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "item": "minecraft:lapis_lazuli"
+    },
+    {
+      "item": "minecraft:yellow_dye"
+    },
+    {
+      "item": "minecraft:ink_sac"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:sensus",
+      "amount": 48
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 32
+    }
+  ],
+  "instability": 7,
+  "requires": {
+    "entry": "thaumichorizons:chameleon_skin",
+    "stage": 1
+  }
+}

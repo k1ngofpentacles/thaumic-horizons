@@ -1,0 +1,36 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:cow",
+    "output": "minecraft:mooshroom"
+  },
+  "components": [
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:red_mushroom"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:herba",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 4
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:cow_infusion",
+    "stage": 1
+  }
+}

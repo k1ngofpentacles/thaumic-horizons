@@ -1,0 +1,41 @@
+{
+  "type": "thaumichorizons:self_infusion",
+  "infusion": 2,
+  "components": [
+    {
+      "item": "thaumaturge:arcane_workbench"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "thaumaturge:ingot_void"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:instrumentum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    }
+  ],
+  "instability": 6,
+  "requires": {
+    "entry": "thaumichorizons:morphic_fingers",
+    "stage": 1
+  }
+}

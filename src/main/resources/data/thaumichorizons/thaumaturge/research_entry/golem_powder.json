@@ -1,0 +1,54 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.golem_powder.title",
+  "parents": [
+    "thaumaturge:base_golemancy",
+    "thaumaturge:golem_direct",
+    "thaumichorizons:incarnation_vat"
+  ],
+  "column": 12,
+  "row": 1,
+  "icons": [
+    "thaumichorizons:golem_powder"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.golem_powder.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.golem_powder.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/golem_powder"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

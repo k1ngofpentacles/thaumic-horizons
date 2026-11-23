@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.instilled_loyalty.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 15,
+  "row": -1,
+  "icons": [
+    "thaumichorizons:infusion_instilled_loyalty"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.instilled_loyalty.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.instilled_loyalty.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_instilled_loyalty"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

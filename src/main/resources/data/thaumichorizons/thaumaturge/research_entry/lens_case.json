@@ -1,0 +1,52 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.lens_case.title",
+  "parents": [
+    "thaumichorizons:lens_air",
+    "thaumichorizons:lens_water",
+    "thaumichorizons:lens_earth",
+    "thaumichorizons:lens_order_entropy",
+    "~thaumaturge:focus_pouch"
+  ],
+  "column": 2,
+  "row": -6,
+  "icons": [
+    "thaumichorizons:lens_case"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.lens_case.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.lens_case.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/lens_case"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

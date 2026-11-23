@@ -1,0 +1,34 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "P",
+    "N"
+  ],
+  "key": {
+    "P": {
+      "item": "thaumaturge:phial"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "vis": 2,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:essentia_injection",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:warded_syringe"
+  }
+}

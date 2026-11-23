@@ -1,0 +1,53 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.alchemite.title",
+  "parents": [
+    "~thaumaturge:essentia_crystalizer"
+  ],
+  "column": 3,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:alchemite"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.alchemite.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.alchemite.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/alchemite"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,36 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "species": {
+    "input": "minecraft:cat",
+    "output": "thaumichorizons:guardian_panther"
+  },
+  "components": [
+    {
+      "type": "neoforge:components",
+      "items": "minecraft:potion",
+      "components": {
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_strength"
+        }
+      }
+    },
+    {
+      "item": "minecraft:saddle"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:aversio",
+      "amount": 8
+    }
+  ],
+  "instability": 2,
+  "requires": {
+    "entry": "thaumichorizons:cat_infusion",
+    "stage": 1
+  }
+}

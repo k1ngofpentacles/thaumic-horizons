@@ -1,0 +1,45 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.alch_incubation.title",
+  "parents": [
+    "thaumichorizons:alcheponics"
+  ],
+  "column": 2,
+  "row": 0,
+  "icons": [
+    "thaumichorizons:egg_incubated"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.alch_incubation.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.alch_incubation.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/egg_incubated"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

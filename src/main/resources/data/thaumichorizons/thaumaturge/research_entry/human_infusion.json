@@ -1,0 +1,42 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.human_infusion.title",
+  "parents": [
+    "thaumichorizons:self_infusion"
+  ],
+  "column": 16,
+  "row": 1,
+  "icons": [
+    "thaumichorizons:self_quicksilver"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.human_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.human_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_self_quicksilver",
+        "thaumichorizons:infusion/display_self_awakened_blood",
+        "thaumichorizons:infusion/display_self_diamondflesh"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

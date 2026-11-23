@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "thaumichorizons:block/vat_base_corner",
+    "up": "thaumichorizons:block/vat_inner_corner_b",
+    "down": "thaumichorizons:block/vat_base_bottom",
+    "north": "thaumichorizons:block/vat_base_corner",
+    "south": "thaumichorizons:block/vat_base_corner",
+    "east": "thaumichorizons:block/vat_base_corner",
+    "west": "thaumichorizons:block/vat_base_corner"
+  }
+}

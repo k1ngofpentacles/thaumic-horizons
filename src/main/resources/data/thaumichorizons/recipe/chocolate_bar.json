@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "M"
+  ],
+  "key": {
+    "M": {
+      "item": "thaumichorizons:chocolate_bucket"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:chocolate_bar"
+  }
+}

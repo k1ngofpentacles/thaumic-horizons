@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "tag": "c:balanced_shards"
+  },
+  "research": {
+    "entry": "thaumichorizons:shard_trans",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:essentia_crystal",
+    "components": {
+      "thaumaturge:crystal_aspect": {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      }
+    }
+  }
+}

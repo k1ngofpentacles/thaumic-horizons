@@ -1,0 +1,50 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.horse_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 15,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_horse"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.horse_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.horse_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_endersteed",
+        "thaumichorizons:infusion/display_zombie_horse",
+        "thaumichorizons:infusion/display_skeleton_horse"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

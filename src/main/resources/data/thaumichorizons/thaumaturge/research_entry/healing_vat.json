@@ -1,0 +1,43 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.healing_vat.title",
+  "parents": [
+    "thaumichorizons:essentia_injection",
+    "thaumichorizons:flesh_leather"
+  ],
+  "column": 8,
+  "row": 0,
+  "icons": [
+    "thaumichorizons:textures/misc/vat.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.healing_vat.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.healing_vat.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:victus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    }
+  ],
+  "complexity": 3
+}

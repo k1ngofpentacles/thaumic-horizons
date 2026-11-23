@@ -1,0 +1,49 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.runic_creature.title",
+  "parents": [
+    "thaumichorizons:general_infusion",
+    "~thaumaturge:runic_shielding"
+  ],
+  "column": 15,
+  "row": -3,
+  "icons": [
+    "thaumaturge:textures/research/r_runicupg.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.runic_creature.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.runic_creature.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_runic_hide"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

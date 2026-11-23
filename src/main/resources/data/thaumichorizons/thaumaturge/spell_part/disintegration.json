@@ -1,0 +1,49 @@
+{
+  "aspect": "thaumaturge:perditio",
+  "behavior": {
+    "type": "thaumichorizons:disintegration"
+  },
+  "color": 7930047,
+  "complexity": 4,
+  "vis": 0.5,
+  "icon": "thaumichorizons:textures/foci/disintegration.png",
+  "research": {
+    "entry": "thaumichorizons:focus_disintegration"
+  },
+  "settings": [
+    {
+      "key": "potency",
+      "min": 0,
+      "max": 3,
+      "name": "spell.thaumichorizons.setting.potency",
+      "default": 0,
+      "complexity": 3.0,
+      "vis": 0.5
+    },
+    {
+      "key": "enervation",
+      "min": 0,
+      "max": 2,
+      "name": "spell.thaumichorizons.setting.enervation",
+      "default": 0,
+      "complexity": 2.0,
+      "labels": [
+        "spell.thaumichorizons.value.disintegration.enervation.off",
+        "spell.thaumichorizons.value.disintegration.enervation.i",
+        "spell.thaumichorizons.value.disintegration.enervation.ii"
+      ]
+    },
+    {
+      "key": "enlarge",
+      "min": 0,
+      "max": 1,
+      "name": "spell.thaumichorizons.setting.enlarge",
+      "default": 0,
+      "complexity": 4.0,
+      "labels": [
+        "spell.thaumichorizons.value.disintegration.enlarge.off",
+        "spell.thaumichorizons.value.disintegration.enlarge.on"
+      ]
+    }
+  ]
+}

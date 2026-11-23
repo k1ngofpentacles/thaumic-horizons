@@ -1,0 +1,34 @@
+{
+  "type": "thaumichorizons:creature_infusion",
+  "trait": "thaumichorizons:diamondflesh",
+  "components": [
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:praemunio",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 16
+    },
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 8
+    }
+  ],
+  "instability": 4,
+  "requires": {
+    "entry": "thaumichorizons:infusion_vat",
+    "stage": 1
+  }
+}

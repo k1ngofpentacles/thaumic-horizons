@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "colour=0": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=1": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=2": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=3": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=4": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=5": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=6": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=7": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=8": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=9": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=10": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=11": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=12": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=13": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=14": {
+      "model": "thaumichorizons:block/light_orb"
+    },
+    "colour=15": {
+      "model": "thaumichorizons:block/light_orb"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.dog_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 14,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_wolf"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.dog_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.dog_infusion.stage_1"
+    },
+    {
+      "text": "research.thaumichorizons.dog_infusion.stage_2",
+      "recipes": [
+        "thaumichorizons:infusion/display_seawolf",
+        "thaumichorizons:infusion/display_lunar_wolf",
+        "thaumichorizons:infusion/display_nether_hound"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

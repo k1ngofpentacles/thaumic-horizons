@@ -1,0 +1,53 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.chicken_infusion.title",
+  "parents": [
+    "thaumichorizons:general_infusion"
+  ],
+  "column": 11,
+  "row": -5,
+  "icons": [
+    "thaumichorizons:species_chicken"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.chicken_infusion.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.chicken_infusion.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/display_scholar_chicken",
+        "thaumichorizons:infusion/display_gold_chicken"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:bestia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:tenebrae",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

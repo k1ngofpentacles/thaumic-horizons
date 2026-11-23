@@ -1,0 +1,70 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.shard_trans.title",
+  "parents": [
+    "thaumaturge:base_alchemy"
+  ],
+  "column": 1,
+  "row": 2,
+  "icons": [
+    "thaumaturge:essentia_crystal"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.shard_trans.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.shard_trans.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/shard_trans_aer",
+        "thaumichorizons:crucible/shard_trans_terra",
+        "thaumichorizons:crucible/shard_trans_ignis",
+        "thaumichorizons:crucible/shard_trans_aqua",
+        "thaumichorizons:crucible/shard_trans_ordo",
+        "thaumichorizons:crucible/shard_trans_perditio"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 1
+    }
+  ],
+  "complexity": 2
+}

@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.focus_illumination.title",
+  "parents": [
+    "thaumaturge:focus_elemental"
+  ],
+  "column": -1,
+  "row": 6,
+  "icons": [
+    "focus:thaumichorizons:illumination"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.focus_illumination.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.focus_illumination.stage_1",
+      "recipes": [
+        "thaumichorizons:crucible/focus_illumination"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:lux",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

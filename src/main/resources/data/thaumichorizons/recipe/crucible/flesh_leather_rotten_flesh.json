@@ -1,0 +1,24 @@
+{
+  "type": "thaumaturge:crucible",
+  "aspects": [
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "catalyst": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "research": {
+    "entry": "thaumichorizons:flesh_leather",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "minecraft:leather"
+  }
+}

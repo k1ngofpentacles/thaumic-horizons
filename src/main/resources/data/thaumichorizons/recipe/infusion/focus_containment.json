@@ -1,0 +1,77 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:focus_1"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "thaumaturge:amber"
+    },
+    {
+      "item": "minecraft:iron_bars"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 8
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:focus_containment",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:focus_1",
+    "components": {
+      "thaumaturge:spell": {
+        "style": "channeled",
+        "root": {
+          "part": "thaumaturge:origin",
+          "children": [
+            {
+              "part": "thaumaturge:beam",
+              "settings": {
+                "range": 12
+              },
+              "children": [
+                {
+                  "part": "thaumichorizons:containment"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "minecraft:custom_name": "{\"translate\": \"thaumichorizons.focus.preset\", \"with\": [{\"translate\": \"research.thaumichorizons.focus_containment.title\"}]}"
+    }
+  }
+}
