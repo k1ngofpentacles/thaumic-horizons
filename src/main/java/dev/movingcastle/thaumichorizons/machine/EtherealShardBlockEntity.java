@@ -22,8 +22,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Original {@code TileSyntheticNode}, as a {@link BlockEntityNode} (jar-node style): wands tap it like a node (hold use, tapper and
- * preserve research), Jade and the thaumometer read it. It has no capacity until ethereal essence (an essentia crystal) is added
- * (+4 per crystal), never feeds, decays or discharges, and is a consumer of the Vis Relay network: every tick it
+ * preserve research), Jade and the thaumometer read it. It has no capacity until ethereal essence (wisp essence) is added
+ * (+4 per essence), never feeds, decays or discharges, and is a consumer of the Vis Relay network: every tick it
  * draws {@link #DRAW} cV (the original's 10 cV per tick; a dynamo offers only one tick of budget at a time) per aspect below capacity; a compound draws from each primal
  * component and uses the smallest amount. 100 cV make one point.
  */
@@ -111,7 +111,7 @@ public final class EtherealShardBlockEntity extends BlockEntityNode {
             int count = cap.amount() / CAPACITY_PER_ESSENCE;
             while (count > 0) {
                 int n = Math.min(count, 64);
-                out.add(com.leclowndu93150.thaumaturge.content.taint.item.EssentiaCrystalFactory.of(cap.aspect(), n));
+                out.add(dev.movingcastle.thaumichorizons.item.WispEssenceItem.of(cap.aspect(), n));
                 count -= n;
             }
         }

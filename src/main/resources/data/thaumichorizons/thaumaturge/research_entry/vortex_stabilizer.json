@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.vortex_stabilizer.title",
+  "parents": [
+    "thaumichorizons:planar_theory"
+  ],
+  "column": 12,
+  "row": 10,
+  "icons": [
+    "thaumichorizons:vortex_attenuator"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.vortex_stabilizer.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.vortex_stabilizer.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/vortex_attenuator"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:desiderium",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

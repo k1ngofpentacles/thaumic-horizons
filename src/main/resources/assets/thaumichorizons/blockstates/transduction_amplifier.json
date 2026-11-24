@@ -1,0 +1,50 @@
+{
+  "variants": {
+    "facing=north,powered=false": {
+      "model": "thaumichorizons:block/transduction_amplifier"
+    },
+    "facing=north,powered=true": {
+      "model": "thaumichorizons:block/transduction_amplifier_on"
+    },
+    "facing=east,powered=false": {
+      "model": "thaumichorizons:block/transduction_amplifier",
+      "y": 90
+    },
+    "facing=east,powered=true": {
+      "model": "thaumichorizons:block/transduction_amplifier_on",
+      "y": 90
+    },
+    "facing=south,powered=false": {
+      "model": "thaumichorizons:block/transduction_amplifier",
+      "y": 180
+    },
+    "facing=south,powered=true": {
+      "model": "thaumichorizons:block/transduction_amplifier_on",
+      "y": 180
+    },
+    "facing=west,powered=false": {
+      "model": "thaumichorizons:block/transduction_amplifier",
+      "y": 270
+    },
+    "facing=west,powered=true": {
+      "model": "thaumichorizons:block/transduction_amplifier_on",
+      "y": 270
+    },
+    "facing=up,powered=false": {
+      "model": "thaumichorizons:block/transduction_amplifier",
+      "x": 270
+    },
+    "facing=up,powered=true": {
+      "model": "thaumichorizons:block/transduction_amplifier_on",
+      "x": 270
+    },
+    "facing=down,powered=false": {
+      "model": "thaumichorizons:block/transduction_amplifier",
+      "x": 90
+    },
+    "facing=down,powered=true": {
+      "model": "thaumichorizons:block/transduction_amplifier_on",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "thaumichorizons:block/transduction_amplifier_front_on",
+    "side": "thaumichorizons:block/transduction_amplifier_side",
+    "top": "thaumichorizons:block/transduction_amplifier_side"
+  }
+}

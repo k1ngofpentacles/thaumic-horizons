@@ -1,0 +1,54 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "VEV",
+    "EPE",
+    "VEV"
+  ],
+  "key": {
+    "V": {
+      "item": "thaumaturge:ingot_void"
+    },
+    "E": {
+      "tag": "c:wisp_essences"
+    },
+    "P": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "vis": 300,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 5
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:planar_theory",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:planar_conduit"
+  }
+}

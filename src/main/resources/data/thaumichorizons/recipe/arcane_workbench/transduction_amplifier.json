@@ -1,0 +1,48 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    " C ",
+    "ATA",
+    "RNR"
+  ],
+  "key": {
+    "C": {
+      "item": "thaumichorizons:planar_conduit"
+    },
+    "A": {
+      "item": "thaumaturge:amber"
+    },
+    "T": {
+      "item": "thaumaturge:node_transducer"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "N": {
+      "tag": "thaumaturge:nitors"
+    }
+  },
+  "vis": 30,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:transduction_amplifier",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:transduction_amplifier"
+  }
+}

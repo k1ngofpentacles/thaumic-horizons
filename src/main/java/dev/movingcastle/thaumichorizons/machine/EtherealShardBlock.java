@@ -1,9 +1,10 @@
 package dev.movingcastle.thaumichorizons.machine;
 
 import com.leclowndu93150.thaumaturge.api.aspect.AspectInstance;
-import com.leclowndu93150.thaumaturge.registry.TTDataComponents;
 import com.mojang.serialization.MapCodec;
+import dev.movingcastle.thaumichorizons.registry.THDataComponents;
 import dev.movingcastle.thaumichorizons.registry.THMachines;
+import dev.movingcastle.thaumichorizons.registry.THPlanar;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.Containers;
@@ -61,14 +62,14 @@ public final class EtherealShardBlock extends BaseEntityBlock {
                 : createTickerHelper(type, THMachines.ETHEREAL_SHARD_BE.get(), (l, p, s, be) -> be.serverTick(l, p));
     }
 
-    /** Adds capacity for the whole held stack of one aspect of essentia crystal (as the original consumed the stack). */
+    /** Adds capacity for the whole held stack of one aspect of wisp essence (as the original consumed the stack). */
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
             BlockHitResult hit) {
-        AspectInstance crystal = stack.get(TTDataComponents.CRYSTAL_ASPECT.get());
-        if (crystal != null && level.getBlockEntity(pos) instanceof EtherealShardBlockEntity shard) {
+        AspectInstance essence = stack.get(THDataComponents.WISP_ASPECT.get());
+        if (essence != null && stack.is(THPlanar.WISP_ESSENCE.get()) && level.getBlockEntity(pos) instanceof EtherealShardBlockEntity shard) {
             if (!level.isClientSide()) {
-                shard.addCapacity(crystal.aspect(), stack.getCount());
+                shard.addCapacity(essence.aspect(), stack.getCount());
                 if (!player.getAbilities().instabuild) {
                     stack.setCount(0);
                 }

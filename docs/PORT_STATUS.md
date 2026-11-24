@@ -14,10 +14,35 @@ Build notes per cycle: `docs/agents/retro/h1-*-notes.md`, `h2-*-notes.md` (works
 | H4 | Self-infusion (vat ritual, standby, rebirth rule, keys M/C/X bound by default, Morphic Fingers) | **Done, 0.4.0**, pack test PASS, not tested in game (QA chapter `Horizons H4`) |
 | H5 | Injector, Blast Phials, Alchemite, the three foci (H5-1), five arcane lenses, Lens Case, Evanescent block, Greatwood and Thaumium boats (H5-2) | **Done, 0.4.0**, pack test PASS, harness shots read, not tested in game (QA chapter `Horizons H5`; notes `docs/agents/retro/h5-2-notes.md`) |
 | H6 | Balanced Shard (replaces the stand-ins) and the vis machines (Vis/Essentia Dynamo, Node Monitor, Ethereal Shard), five Horizons potions | **Part 1 done, 0.3.0**, pack test PASS, not tested in game (notes: docs/agents/retro/h6-1-notes.md) |
-| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | Decisions recorded; not started |
+| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0**, pack test batch PASS, harness shots read, not tested in game; H7-2 to H7-6 not started |
 
 ## Testing
 
 In-game checks are QA quest chapters (FTB Quests): `QA: Horizons H1: the Vat`, `QA: Horizons H2: souls and
 golems` (specs `tools/qa-quests/specs/horizons_h1.json`, `horizons_h2.json`). Pack test: every `Horizons*Tests` class.
 Requires Thaumaturge and Curios.
+
+## H7-1: the rift core (0.5.0)
+
+Content: Planar Conduit, Transduction Amplifier, Planar Vortex (and a creative variant that never hungers or collapses), Vortex Attenuator,
+the void-craft dispatcher (empty handler registry: the products arrive in H7-5, the pearl in H7-2), four research entries at the original cells
+(Planar Theory 10,8; Transduction Amplifier 12,6; Vortex Attenuation 12,10; New Horizons 14,8, warp 3), two arcane recipes and the attenuator
+infusion, the vortex hum, own art. Notes and deviations: `docs/agents/retro/h7-1-notes.md` (workspace).
+
+Tests: `HorizonsRiftTests` (batch `horizons_h7_1`, 13 tests): rift numbers, amplifier boost and removal, fourth amplifier (compounds kept, the cube
+eaten), growth/collapse timing (392 and 784 ticks), pull and contact damage, dispatcher claims only when stable, wand pop, attenuator holds and
+restores a hungry node (several attenuators, unpower, removal, unload, host re-type), six attenuators, recipes and research. QA chapter spec
+`tools/qa-quests/specs/horizons_h7_1.json`; harness scenes `h7_rift_stable`, `h7_rift_hungry`, `h7_amplifier`.
+
+Not yet in the module (later cycles): the pocket plane and the pearl, void-craft products, keystones and gateways, Crystalline Wand, Voidling,
+Recombinator, Wisp Propagation, Void Putty. The rift stubs the hooks: `VoidCraft.register`, `RiftBlockEntity.createdDimension`, `POCKET`, `finishCollapse`.
+
+Unverified (needs the user): the look and hum in a real client, the pull feel, a real energized node with real redstone, the real chunk-unload release
+of a held node, multiplayer sync of the beam particles.
+
+## H7-1b: wisp essence and the H7-1 reverts (0.5.1)
+
+- Item `thaumichorizons:wisp_essence` (component `thaumichorizons:wisp_aspect`, tag `c:wisp_essences`, own art tinted by aspect, one creative-tab stack per aspect, name "Ethereal Essence (Aspect)" as TC4). Thaumaturge wisps drop one of their aspect instead of the host crystal (`planar/WispDrops`, LivingDropsEvent: the crystal is hardcoded in the entity). Planar Conduit takes the tag; Ethereal Shard takes only wisp essence and drops it back.
+- H7-1 deviations 3-5 reverted: the amplifier keeps the original +10 base and stock with no extra charge (the host's own refill draws chunk vis for the raised base); amplifiers are eaten by the rift cube at 50 ticks; the cube eats unbreakable blocks too.
+- Deviation kept: TC4 stored the aspect as a 2-point list; the component holds the aspect with amount 1. The 2-per-drop of TC4 is one item here.
+- Needs in-game testing: QA spec `horizons_h7_1` (checks `wisp_essence`, `amplifier`, `fourth_amplifier`).

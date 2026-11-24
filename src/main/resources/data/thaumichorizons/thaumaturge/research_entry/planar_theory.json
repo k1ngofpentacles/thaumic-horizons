@@ -1,0 +1,50 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.planar_theory.title",
+  "parents": [
+    "thaumaturge:infusion",
+    "~thaumaturge:vis_relay",
+    "~thaumaturge:essentia_smelter_void"
+  ],
+  "column": 10,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:planar_conduit"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.planar_theory.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.planar_theory.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/planar_conduit"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

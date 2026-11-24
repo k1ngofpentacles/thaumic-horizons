@@ -243,6 +243,110 @@
         "aspect": "thaumaturge:praecantatio",
         "amount": 2
       }
+    ],
+    "thaumichorizons:planar_conduit": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:transduction_amplifier": [
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:vortex_attenuator": [
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:planar_vortex": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 32
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:planar_vortex_creative": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 32
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:wisp_essence": [
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:volatus",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:spiritus",
+        "amount": 2
+      }
     ]
   }
 }

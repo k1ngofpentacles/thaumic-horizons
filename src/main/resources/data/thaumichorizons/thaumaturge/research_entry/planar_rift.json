@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.planar_rift.title",
+  "parents": [
+    "thaumichorizons:vortex_stabilizer",
+    "thaumichorizons:transduction_amplifier"
+  ],
+  "column": 14,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:planar_vortex"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.planar_rift.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 3
+    },
+    {
+      "text": "research.thaumichorizons.planar_rift.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

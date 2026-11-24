@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.transduction_amplifier.title",
+  "parents": [
+    "thaumichorizons:planar_theory"
+  ],
+  "column": 12,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:transduction_amplifier"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.transduction_amplifier.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.transduction_amplifier.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/transduction_amplifier"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

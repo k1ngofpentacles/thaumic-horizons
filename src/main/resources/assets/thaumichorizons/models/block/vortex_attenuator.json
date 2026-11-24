@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "thaumichorizons:block/vortex_attenuator_front",
+    "side": "thaumichorizons:block/vortex_attenuator_side",
+    "top": "thaumichorizons:block/vortex_attenuator_side"
+  }
+}

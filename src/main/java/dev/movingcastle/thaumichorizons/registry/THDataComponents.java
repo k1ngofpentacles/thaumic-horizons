@@ -20,6 +20,12 @@ public final class THDataComponents {
     public static final Supplier<DataComponentType<CustomData>> CRITTER = COMPONENTS.register("critter",
         () -> DataComponentType.<CustomData>builder().persistent(CustomData.CODEC).networkSynchronized(CustomData.STREAM_CODEC).build());
 
+    /** The aspect a wisp essence holds (amount always 1; the stack count is the quantity). Own type, so the host's crystal rules never see it. */
+    public static final Supplier<DataComponentType<com.leclowndu93150.thaumaturge.api.aspect.AspectInstance>> WISP_ASPECT = COMPONENTS.register("wisp_aspect",
+        () -> DataComponentType.<com.leclowndu93150.thaumaturge.api.aspect.AspectInstance>builder()
+            .persistent(com.leclowndu93150.thaumaturge.api.aspect.AspectInstance.CODEC)
+            .networkSynchronized(com.leclowndu93150.thaumaturge.api.aspect.AspectInstance.STREAM_CODEC).build());
+
     private THDataComponents() {
     }
 }

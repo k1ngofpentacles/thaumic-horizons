@@ -47,6 +47,7 @@ public final class ThaumicHorizons {
         dev.movingcastle.thaumichorizons.registry.THTools.register(modBus);
         dev.movingcastle.thaumichorizons.registry.THMachines.register(modBus);
         dev.movingcastle.thaumichorizons.registry.THLens.register(modBus);
+        dev.movingcastle.thaumichorizons.registry.THPlanar.register(modBus);
         modBus.addListener(THNetwork::register);
         modBus.addListener(dev.movingcastle.thaumichorizons.block.SeroconverterBlockEntity::registerCapabilities);
     }

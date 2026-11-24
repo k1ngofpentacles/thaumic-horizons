@@ -43,5 +43,8 @@ public final class THClient {
             net.minecraft.world.item.alchemy.PotionContents contents = stack.get(net.minecraft.core.component.DataComponents.POTION_CONTENTS);
             return tintIndex == 0 && contents != null && contents.customColor().isPresent() ? 0xFF000000 | contents.customColor().get() : 0xFFFF0000;
         }, THItems.INJECTION.get());
+        // wisp essence: grey art tinted by the aspect colour
+        event.register((stack, tintIndex) -> 0xFF000000 | dev.movingcastle.thaumichorizons.item.WispEssenceItem.colorOf(stack),
+                dev.movingcastle.thaumichorizons.registry.THPlanar.WISP_ESSENCE.get());
     }
 }
