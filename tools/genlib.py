@@ -22,6 +22,9 @@ import json, math, os, struct, zipfile, zlib
 
 NS = 'thaumichorizons'
 T = 'thaumaturge'
+# TC4's FLESH: Forbidden Magic's own aspect (FM 0.2.0). Horizons does not require FM; when FM is absent a built-in pack
+# defines the same aspect (see gen_all.py, THCorpusFallback). Every Aspect.FLESH of the original uses this.
+CORPUS = 'forbiddenmagic:corpus'
 ROOT = 'src/main/resources'
 A = os.path.join(ROOT, f'assets/{NS}')
 CAT = f'{NS}:horizons'

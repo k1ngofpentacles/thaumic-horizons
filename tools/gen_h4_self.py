@@ -2,7 +2,7 @@
 one), their research display infusions, the ten research entries at the original cells, the display icons. Run from the module root
 via gen_all.py (after gen_h1_ritual.py).
 
-Aspect map as the creature infusions (gen_h1_ritual.py): life/heal/flesh -> victus, craft -> fabrico, mind -> cognitio, armor ->
+Aspect map as the creature infusions (gen_h1_ritual.py): life/heal -> victus, flesh -> CORPUS, craft -> fabrico, mind -> cognitio, armor ->
 praemunio, crystal -> vitreus, man -> humanus, tool -> instrumentum, exchange -> permutatio, order -> ordo, plant -> herba, hunger ->
 desiderium, light -> lux, water -> aqua, air -> aer, taint -> vitium, eldritch -> alienis, trap -> vinculum, beast -> bestia, motion ->
 motus, mechanism -> machina, flight -> volatus, senses -> sensus, void -> vacuos, slime -> aqua (no Limus in Thaumaturge).
@@ -41,7 +41,7 @@ SELF = {
     7: ('amphibious', 'amphibious', 'amphibious', 7, [('aqua', 64), ('aer', 64), ('victus', 32), ('permutatio', 16)],
         [FISH, potion('minecraft:long_water_breathing'), FISH, potion('minecraft:water_breathing')]),
     8: ('warped_tumor', 'warped_tumor', 'warped_tumor', 12,
-        [('vitium', 64), ('alienis', 48), ('vinculum', 32), ('victus', 24), ('permutatio', 16)],
+        [('vitium', 64), ('alienis', 48), ('vinculum', 32), (CORPUS, 24), ('permutatio', 16)],
         [it('flesh_block'), it('bath_salts'), it('minecraft:nether_star'), it('obsidian_totem'), it('minecraft:nether_star'), it('sanity_soap')]),
     9: ('spider_climb', 'spider_climb', 'spider_climb', 8, [('bestia', 32), ('motus', 48), ('aqua', 32)],
         [it('minecraft:cobweb'), it('fabric'), it('minecraft:cobweb'), it('minecraft:ladder'), it('minecraft:cobweb'), it('fabric'),
@@ -78,7 +78,7 @@ entry('synth_skin', 19, 0, f'{NS}:self_synthskin', [f'{H}human_infusion'],
 entry('amphibious', 19, 1, f'{NS}:self_amphibious', [f'{H}human_infusion'],
       [('humanus', 3), ('aer', 3), ('aqua', 3)], disp('amphibious'), meta=['hidden'], complexity=2)
 entry('warped_tumor', 19, 4, f'{NS}:self_warped_tumor', [f'{H}human_infusion'],
-      [('humanus', 15), ('vitium', 12), ('alienis', 9), ('victus', 6), ('permutatio', 3)], disp('warped_tumor'), meta=['hidden'], complexity=3)
+      [('humanus', 15), ('vitium', 12), ('alienis', 9), (CORPUS, 6), ('permutatio', 3)], disp('warped_tumor'), meta=['hidden'], complexity=3)
 entry('spider_climb', 19, 3, f'{NS}:self_spider_climb', [f'{H}human_infusion'],
       [('humanus', 3), ('bestia', 3), ('motus', 3), ('aqua', 3)], disp('spider_climb'), meta=['hidden'], complexity=2)
 entry('chameleon_skin', 19, -2, f'{NS}:self_chameleon_skin', [f'{H}human_infusion'],

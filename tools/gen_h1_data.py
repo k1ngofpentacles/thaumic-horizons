@@ -23,9 +23,9 @@ entry('alcheponics', 0, 0, 'minecraft:wheat', ['thaumaturge:base_alchemy'], [('h
       ('wheat', 'carrot', 'potato', 'melon', 'pumpkin')], complexity=1)
 entry('alch_incubation', 2, 0, f'{NS}:egg_incubated', [f'{NS}:alcheponics'], [('bestia', 4), ('victus', 2), ('ignis', 2)],
       [f'{NS}:crucible/egg_incubated'], complexity=1)
-entry('meat_growth', 4, 0, 'minecraft:beef', [f'{NS}:alch_incubation'], [('victus', 10), ('bestia', 4), ('fabrico', 4)],
+entry('meat_growth', 4, 0, 'minecraft:beef', [f'{NS}:alch_incubation'], [(CORPUS, 6), ('victus', 4), ('bestia', 4), ('fabrico', 4)],
       [f'{NS}:crucible/meat_growth_{m}' for m in ('porkchop', 'beef', 'chicken')], complexity=2)
-entry('flesh_leather', 6, -1, 'minecraft:leather', [f'{NS}:meat_growth'], [('victus', 4), ('fabrico', 10)],
+entry('flesh_leather', 6, -1, 'minecraft:leather', [f'{NS}:meat_growth'], [(CORPUS, 4), ('fabrico', 10)],
       [f'{NS}:crucible/flesh_leather_{m}' for m in ('beef', 'porkchop', 'rotten_flesh')], complexity=1)
 # STUB (pack test requires a research page listing the nutrients recipe): Incarnation at its original cell (10, 1). Parent is
 # flesh_leather for now; a later cycle re-parents it on healing_vat (original) when that entry exists.

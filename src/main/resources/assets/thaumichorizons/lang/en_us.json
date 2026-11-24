@@ -1,6 +1,9 @@
 {
   "research_category.thaumichorizons.horizons": "Thaumic Horizons",
   "itemGroup.thaumichorizons": "Thaumic Horizons",
+  "aspect.forbiddenmagic.corpus": "Corpus",
+  "aspect.forbiddenmagic.corpus.desc": "Flesh",
+  "aspect.forbiddenmagic.corpus.help": "Flesh, Body",
   "research.thaumichorizons.alcheponics.title": "Alcheponics",
   "research.thaumichorizons.alcheponics.stage_0": "While inanimate matter is easy enough to modify through alchemy, living things seldom survive the process. Your recent work has taken a somewhat different tack - instead of attempting to modify plants, you have simply used alchemy to accelerate their natural life cycle.<BR>By soaking the seeds of common food crops in the concentrated essence of light, water, and soil, plants can be grown with astonishing speed. Unfortunately, this process takes its toll; the plants invariably die shortly after fruiting.",
   "research.thaumichorizons.alcheponics.stage_1": "Most crops can be further propagated from alcheponic products, but wheat grown in this manner is sterile.",

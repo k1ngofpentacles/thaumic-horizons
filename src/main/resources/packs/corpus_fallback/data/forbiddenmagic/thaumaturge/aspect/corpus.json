@@ -1,0 +1,10 @@
+{
+  "tag": "corpus",
+  "color": 15615885,
+  "components": [
+    "thaumaturge:mortuus",
+    "thaumaturge:bestia"
+  ],
+  "blend": 771,
+  "texture": "thaumichorizons:textures/aspects/corpus.png"
+}

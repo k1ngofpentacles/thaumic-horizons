@@ -50,6 +50,7 @@ public final class ThaumicHorizons {
         dev.movingcastle.thaumichorizons.registry.THPlanar.register(modBus);
         container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON, dev.movingcastle.thaumichorizons.planar.plane.PlaneConfig.SPEC,
                 "thaumichorizons-plane.toml");
+        THCorpusFallback.register(modBus);
         modBus.addListener(THNetwork::register);
         modBus.addListener(dev.movingcastle.thaumichorizons.block.SeroconverterBlockEntity::registerCapabilities);
     }

@@ -4,10 +4,11 @@ the item aspects. Lang: lang_h7_plane.py. Run from the module root via gen_all.p
 
 The weight table maps each of the host's aspects to the original's Thaumcraft 4 terms (the plane formulas read the terms). Host aspects that
 carry two or more terms (the project table collapses eighteen terms onto nine aspects) are split by partial weights summing to 1, so the
-total is preserved: motus -> Motion 0.6 + Travel 0.4, victus -> Life 0.65 + Heal 0.35, bestia -> Beast 0.75 + Flesh 0.25 (Flesh from
-bestia and mortuus, as TC4 Corpus = Mortuus + Bestia; user, 2026-11-23), aer -> Air 0.8 + Weather 0.2,
+total is preserved: motus -> Motion 0.6 + Travel 0.4, victus -> Life 0.65 + Heal 0.35, aer -> Air 0.8 + Weather 0.2,
 aqua -> Water 0.8 + Slime 0.2, fabrico -> Craft 0.8 + Cloth 0.2, herba -> Plant 0.4 + Tree 0.3 + Crop 0.2 + Harvest 0.1, desiderium -> Hunger 0.5
-+ Greed 0.5, instrumentum -> Tool 0.5 + Mine 0.5, mortuus -> Death 0.55 + Poison 0.2 + Flesh 0.25, alkimia -> Poison. Tuning the table changes no code."""
++ Greed 0.5, instrumentum -> Tool 0.5 + Mine 0.5, mortuus -> Death 0.8 + Poison 0.2, alkimia -> Poison. Flesh is read straight from Forbidden
+Magic's Corpus (user, 2026-11-24: the earlier bestia/mortuus Flesh shares of 0.25 each were removed once Corpus existed, so Flesh is not counted
+twice). Tuning the table changes no code."""
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from genlib import *
@@ -21,7 +22,7 @@ TABLE = {
     'ordo': {'order': 1.0},
     'perditio': {'entropy': 1.0},
     'auram': {'aura': 1.0},
-    'bestia': {'beast': 0.75, 'flesh': 0.25},
+    'bestia': {'beast': 1.0},
     'fabrico': {'craft': 0.8, 'cloth': 0.2},
     'vitreus': {'crystal': 1.0},
     'tenebrae': {'darkness': 1.0},
@@ -45,12 +46,13 @@ TABLE = {
     'humanus': {'man': 1.0},
     'praemunio': {'armor': 1.0},
     'motus': {'motion': 0.6, 'travel': 0.4},
-    'mortuus': {'death': 0.55, 'poison': 0.2, 'flesh': 0.25},
+    'mortuus': {'death': 0.8, 'poison': 0.2},
     'victus': {'life': 0.65, 'heal': 0.35},
     'herba': {'plant': 0.4, 'tree': 0.3, 'crop': 0.2, 'harvest': 0.1},
     'desiderium': {'hunger': 0.5, 'greed': 0.5},
     'instrumentum': {'tool': 0.5, 'mine': 0.5},
     'alkimia': {'poison': 1.0},
+    CORPUS: {'flesh': 1.0},   # Forbidden Magic's Corpus = TC4 Flesh, the only source of Flesh
 }
 for k, v in TABLE.items():
     assert abs(sum(v.values()) - 1.0) < 1e-9, k
@@ -107,7 +109,7 @@ w('data/minecraft/tags/block/mineable/pickaxe.json', {'replace': False, 'values'
 w('data/minecraft/tags/block/mineable/shovel.json', {'replace': False, 'values': [f'{NS}:dust']})
 w('data/minecraft/tags/block/mineable/hoe.json', {'replace': False, 'values': [f'{NS}:brain']})
 
-for item, aspects_ in (('planar_boundary', [('vacuos', 8), ('vinculum', 8)]), ('dust', [('perditio', 4)]), ('brain', [('cognitio', 8), ('victus', 8)])):
+for item, aspects_ in (('planar_boundary', [('vacuos', 8), ('vinculum', 8)]), ('dust', [('perditio', 4)]), ('brain', [('cognitio', 8), (CORPUS, 8)])):
     add_item_aspects(item, aspects_)
 for p, asp_ in zip(PRIMAL_CRYSTALS, PRIMAL_CRYSTALS):
     add_item_aspects(f'infused_stone_{p}', [(asp_, 8), ('terra', 4)] if asp_ != 'terra' else [('terra', 12)])

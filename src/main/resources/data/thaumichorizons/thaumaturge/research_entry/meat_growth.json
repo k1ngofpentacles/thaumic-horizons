@@ -31,8 +31,12 @@
   ],
   "note_aspects": [
     {
+      "aspect": "forbiddenmagic:corpus",
+      "amount": 2
+    },
+    {
       "aspect": "thaumaturge:victus",
-      "amount": 4
+      "amount": 2
     },
     {
       "aspect": "thaumaturge:bestia",

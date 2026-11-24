@@ -374,7 +374,7 @@
         "amount": 8
       },
       {
-        "aspect": "thaumaturge:victus",
+        "aspect": "forbiddenmagic:corpus",
         "amount": 8
       }
     ],
@@ -452,7 +452,7 @@
     ],
     "thaumichorizons:lump_of_flesh": [
       {
-        "aspect": "thaumaturge:bestia",
+        "aspect": "forbiddenmagic:corpus",
         "amount": 4
       }
     ],
@@ -668,13 +668,13 @@
     ],
     "thaumichorizons:unidentifiable_meat": [
       {
-        "aspect": "thaumaturge:bestia",
+        "aspect": "forbiddenmagic:corpus",
         "amount": 4
       }
     ],
     "thaumichorizons:unidentifiable_cooked_meat": [
       {
-        "aspect": "thaumaturge:bestia",
+        "aspect": "forbiddenmagic:corpus",
         "amount": 3
       },
       {

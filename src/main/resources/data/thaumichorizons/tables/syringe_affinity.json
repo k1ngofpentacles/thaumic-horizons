@@ -67,6 +67,11 @@
       "minecraft:blindness": 2,
       "minecraft:weakness": 2
     },
+    "forbiddenmagic:corpus": {
+      "minecraft:regeneration": 2,
+      "minecraft:health_boost": 2,
+      "minecraft:saturation": 6
+    },
     "thaumaturge:gelum": {
       "minecraft:slowness": 2,
       "minecraft:mining_fatigue": 2,
@@ -188,8 +193,7 @@
     "thaumaturge:victus": {
       "minecraft:instant_health": 2,
       "minecraft:regeneration": 6,
-      "minecraft:health_boost": 2,
-      "minecraft:saturation": 6
+      "minecraft:health_boost": 2
     },
     "thaumaturge:vinculum": {
       "minecraft:slowness": 8,

@@ -122,3 +122,7 @@ portal is built, and it stays after closing.
 Tests (`HorizonsGateTests`, batch `horizons_h7_4`, 14; fixtures `gateway_frame_x` and `gateway_frame_z`). QA spec `tools/qa-quests/specs/horizons_h7_4.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_4.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-4` (imprint, frame, open cost, walk-through both ways, four gateways, closing, the ban, multiplayer tint, portal look), the arrival alcove in a real plane.
+
+## Corpus (0.11.1)
+
+Every TC4 `Aspect.FLESH` of the original (21 uses in 3 files) now uses `forbiddenmagic:corpus` (Forbidden Magic 0.2.0): the meat-growth and flesh-leather notes, Enderheart, Runic Hide and Warped Tumor infusions and its research note, Unidentifiable Meat (raw, cooked), Lump of Flesh, Brain, the syringe affinity row (FLESH now its own Corpus row, victus is Life alone) and the pocket-plane weight table (`corpus` = Flesh). Horizons does not require Forbidden Magic: without it the built-in pack `packs/corpus_fallback` (`THCorpusFallback`) defines the aspect. Generators: `CORPUS` in `tools/genlib.py`. Untested in game. See `docs/agents/retro/corpus-notes.md` in the workspace.

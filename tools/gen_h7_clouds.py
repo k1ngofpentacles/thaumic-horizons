@@ -44,8 +44,8 @@ gen('unidentifiable_meat')
 gen('unidentifiable_cooked_meat')
 copy(f'{REF}/items/meat.png', os.path.join(A, 'textures', 'item', 'unidentifiable_meat.png'))
 copy(f'{REF}/items/meatcooked.png', os.path.join(A, 'textures', 'item', 'unidentifiable_cooked_meat.png'))
-add_item_aspects('unidentifiable_meat', [('bestia', 4)])                          # original: Flesh 4
-add_item_aspects('unidentifiable_cooked_meat', [('bestia', 3), ('ignis', 1)])     # original: Flesh 3, Fire 1
+add_item_aspects('unidentifiable_meat', [(CORPUS, 4)])                          # original: Flesh 4
+add_item_aspects('unidentifiable_cooked_meat', [(CORPUS, 3), ('ignis', 1)])     # original: Flesh 3, Fire 1
 for typ, key, time in (('minecraft:smelting', 'smelting', 200), ('minecraft:smoking', 'smoking', 100), ('minecraft:campfire_cooking', 'campfire_cooking', 600)):
     w(f'data/{NS}/recipe/unidentifiable_cooked_meat_{key}.json', {
         'type': typ, 'category': 'food', 'cookingtime': time, 'experience': 0.35,

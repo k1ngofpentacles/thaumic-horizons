@@ -2,7 +2,7 @@
 portability (original grid cells), the Modified Runic Matrix infusion, the ten creature_infusion recipes with their research display
 infusions, block/item models and our own matrix textures. Run from the module root via gen_all.py (after gen_h1_vat.py).
 
-TC4 aspects map as in the rest of the port: life, heal -> victus; flesh -> victus; craft -> fabrico; magic -> praecantatio; beast ->
+TC4 aspects map as in the rest of the port: life, heal -> victus; flesh -> forbiddenmagic:corpus (CORPUS); craft -> fabrico; magic -> praecantatio; beast ->
 bestia; motion/travel -> motus; mechanism -> machina; flight -> volatus; weapon -> aversio; metal -> metallum; armor -> praemunio;
 crystal -> vitreus; mind -> cognitio; exchange -> permutatio; eldritch -> alienis; energy -> potentia; weather -> aer; void -> vacuos;
 trap -> vinculum; poison -> mortuus + alkimia (the amount split in two). Amounts are the original critterRecipes numbers; instability
@@ -25,13 +25,13 @@ INFUSIONS = {
                        [it('minecraft:glistering_melon_slice'), SYRINGE, it('minecraft:golden_apple'), SYRINGE]),
     'diamondflesh': ('infusion_vat', 4, [('praemunio', 16), ('vitreus', 16), ('bestia', 8)],
                      [it('minecraft:leather'), it('minecraft:diamond'), it('minecraft:diamond')]),
-    'enderheart': ('infusion_vat', 6, [('alienis', 16), ('motus', 16), ('victus', 16)],
+    'enderheart': ('infusion_vat', 6, [('alienis', 16), ('motus', 16), (CORPUS, 16)],
                    [it('minecraft:ender_pearl'), it('minecraft:egg'), it('minecraft:egg')]),
     'shockskin': ('infusion_vat', 5, [('potentia', 16), ('aversio', 12), ('aer', 4)],
                   [it('minecraft:quartz'), crystal('aer'), it('minecraft:quartz'), it('minecraft:redstone')]),
     'instilled_loyalty': ('infusion_vat', 6, [('cognitio', 4), ('bestia', 3), ('permutatio', 3)],
                           [it('minecraft:saddle'), it('brain'), it('minecraft:golden_apple')]),
-    'runic_hide': ('runic_creature', 7, [('praemunio', 16), ('praecantatio', 32), ('potentia', 16), ('victus', 8)],
+    'runic_hide': ('runic_creature', 7, [('praemunio', 16), ('praecantatio', 32), ('potentia', 16), (CORPUS, 8)],
                    [it('minecraft:diamond'), it('amber'), it('fabric'), NITOR, it('scribing_tools')]),
     'eldritch_fangs': ('eldritch_fangs', 8, [('alienis', 8), ('aversio', 16), ('metallum', 16), ('mortuus', 16), ('alkimia', 16)],
                        [it('ingot_void'), it('vishroom'), it('ingot_void'), it('vishroom')]),

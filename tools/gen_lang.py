@@ -11,6 +11,10 @@ def o(k): return old[k]
 L = {}
 L[f'research_category.{NS}.horizons'] = o('tc.research_category.ThaumicHorizons')
 L[f'itemGroup.{NS}'] = o('itemGroup.thaumichorizons')
+# Corpus text, identical to Forbidden Magic's (the fallback aspect shows these when Forbidden Magic is absent)
+L['aspect.forbiddenmagic.corpus'] = 'Corpus'
+L['aspect.forbiddenmagic.corpus.desc'] = 'Flesh'
+L['aspect.forbiddenmagic.corpus.help'] = 'Flesh, Body'
 
 # (id, original key, stage_0 original page keys, stage_1 text)
 R = [

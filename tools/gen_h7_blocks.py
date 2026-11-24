@@ -115,7 +115,7 @@ tag_add('data/minecraft/tags/block/needs_stone_tool.json', [f'{NS}:primordial_fo
 
 add_item_aspects('eye_cluster', [('sensus', 4), ('bestia', 2)])
 add_item_aspects('bone', [('mortuus', 4)])
-add_item_aspects('lump_of_flesh', [('bestia', 4)])
+add_item_aspects('lump_of_flesh', [(CORPUS, 4)])
 add_item_aspects('metal_spike', [('aversio', 6), ('metallum', 6)])
 add_item_aspects('wooden_spike', [('aversio', 6), ('herba', 6)])
 add_item_aspects('tooth', [('aversio', 6), ('bestia', 6)])
