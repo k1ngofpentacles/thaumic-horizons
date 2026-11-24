@@ -1,0 +1,18 @@
+{
+  "type": "thaumichorizons:pocket_plane",
+  "generator": {
+    "type": "thaumichorizons:pocket_plane",
+    "palette": [
+      "minecraft:the_void",
+      "minecraft:plains",
+      "minecraft:savanna",
+      "minecraft:jungle",
+      "minecraft:desert",
+      "minecraft:taiga",
+      "minecraft:snowy_plains",
+      "thaumaturge:tainted_lands",
+      "thaumaturge:eerie",
+      "thaumaturge:magical_forest"
+    ]
+  }
+}

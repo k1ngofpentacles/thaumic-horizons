@@ -1,0 +1,68 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.pocket_plane.title",
+  "parents": [
+    "thaumichorizons:planar_rift",
+    "~thaumaturge:primordial_pearl"
+  ],
+  "column": 18,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:planar_boundary"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.pocket_plane.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 4
+    },
+    {
+      "text": "research.thaumichorizons.pocket_plane.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 7
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:machina",
+      "amount": 8
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:cognitio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

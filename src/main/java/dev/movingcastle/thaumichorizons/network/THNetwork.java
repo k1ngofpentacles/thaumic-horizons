@@ -13,6 +13,7 @@ public final class THNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToClient(SelfSyncPayload.TYPE, SelfSyncPayload.STREAM_CODEC, SelfSyncPayload::handle);
+        registrar.playToClient(PlaneNamesPayload.TYPE, PlaneNamesPayload.STREAM_CODEC, PlaneNamesPayload::handle);
         registrar.playToServer(SelfKeyPayload.TYPE, SelfKeyPayload.STREAM_CODEC, SelfKeyPayload::handle);
         registrar.playToServer(ChangeLensPayload.TYPE, ChangeLensPayload.STREAM_CODEC, ChangeLensPayload::handle);
         registrar.playToServer(ScholarScanPayload.TYPE, ScholarScanPayload.STREAM_CODEC, ScholarScanPayload::handle);

@@ -27,6 +27,11 @@ public final class THClient {
     }
 
     @SubscribeEvent
+    public static void dimensionEffects(net.neoforged.neoforge.client.event.RegisterDimensionSpecialEffectsEvent event) {
+        event.register(ThaumicHorizons.id("pocket_plane"), new PlaneEffects());
+    }
+
+    @SubscribeEvent
     public static void particles(net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) {
         event.registerSpriteSet(dev.movingcastle.thaumichorizons.registry.THParticles.CONTAINMENT.get(), ContainmentParticle.Provider::new);
     }

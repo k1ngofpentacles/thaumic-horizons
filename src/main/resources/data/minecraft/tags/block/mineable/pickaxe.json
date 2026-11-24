@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "thaumichorizons:infused_stone_aer",
+    "thaumichorizons:infused_stone_terra",
+    "thaumichorizons:infused_stone_ignis",
+    "thaumichorizons:infused_stone_aqua",
+    "thaumichorizons:infused_stone_ordo",
+    "thaumichorizons:infused_stone_perditio"
+  ]
+}

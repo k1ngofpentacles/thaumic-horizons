@@ -334,6 +334,88 @@
         "amount": 8
       }
     ],
+    "thaumichorizons:planar_boundary": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vinculum",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:dust": [
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:brain": [
+      {
+        "aspect": "thaumaturge:cognitio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:victus",
+        "amount": 8
+      }
+    ],
+    "thaumichorizons:infused_stone_aer": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:infused_stone_terra": [
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 12
+      }
+    ],
+    "thaumichorizons:infused_stone_ignis": [
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:infused_stone_aqua": [
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:infused_stone_ordo": [
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:infused_stone_perditio": [
+      {
+        "aspect": "thaumaturge:perditio",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:terra",
+        "amount": 4
+      }
+    ],
     "thaumichorizons:wisp_essence": [
       {
         "aspect": "thaumaturge:auram",

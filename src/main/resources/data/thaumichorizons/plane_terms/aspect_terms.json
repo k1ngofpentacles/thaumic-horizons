@@ -1,0 +1,126 @@
+{
+  "aer": {
+    "air": 0.8,
+    "weather": 0.2
+  },
+  "terra": {
+    "earth": 1.0
+  },
+  "ignis": {
+    "fire": 1.0
+  },
+  "aqua": {
+    "water": 0.8,
+    "slime": 0.2
+  },
+  "ordo": {
+    "order": 1.0
+  },
+  "perditio": {
+    "entropy": 1.0
+  },
+  "auram": {
+    "aura": 1.0
+  },
+  "bestia": {
+    "beast": 0.75,
+    "flesh": 0.25
+  },
+  "fabrico": {
+    "craft": 0.8,
+    "cloth": 0.2
+  },
+  "vitreus": {
+    "crystal": 1.0
+  },
+  "tenebrae": {
+    "darkness": 1.0
+  },
+  "alienis": {
+    "eldritch": 1.0
+  },
+  "potentia": {
+    "energy": 1.0
+  },
+  "permutatio": {
+    "exchange": 1.0
+  },
+  "volatus": {
+    "flight": 1.0
+  },
+  "praecantatio": {
+    "magic": 1.0
+  },
+  "machina": {
+    "mechanism": 1.0
+  },
+  "metallum": {
+    "metal": 1.0
+  },
+  "cognitio": {
+    "mind": 1.0
+  },
+  "sensus": {
+    "senses": 1.0
+  },
+  "spiritus": {
+    "soul": 1.0
+  },
+  "vitium": {
+    "taint": 1.0
+  },
+  "vinculum": {
+    "trap": 1.0
+  },
+  "vacuos": {
+    "void": 1.0
+  },
+  "aversio": {
+    "weapon": 1.0
+  },
+  "lux": {
+    "light": 1.0
+  },
+  "gelum": {
+    "cold": 1.0
+  },
+  "exanimis": {
+    "undead": 1.0
+  },
+  "humanus": {
+    "man": 1.0
+  },
+  "praemunio": {
+    "armor": 1.0
+  },
+  "motus": {
+    "motion": 0.6,
+    "travel": 0.4
+  },
+  "mortuus": {
+    "death": 0.55,
+    "poison": 0.2,
+    "flesh": 0.25
+  },
+  "victus": {
+    "life": 0.65,
+    "heal": 0.35
+  },
+  "herba": {
+    "plant": 0.4,
+    "tree": 0.3,
+    "crop": 0.2,
+    "harvest": 0.1
+  },
+  "desiderium": {
+    "hunger": 0.5,
+    "greed": 0.5
+  },
+  "instrumentum": {
+    "tool": 0.5,
+    "mine": 0.5
+  },
+  "alkimia": {
+    "poison": 1.0
+  }
+}

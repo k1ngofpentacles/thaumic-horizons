@@ -14,7 +14,7 @@ Build notes per cycle: `docs/agents/retro/h1-*-notes.md`, `h2-*-notes.md` (works
 | H4 | Self-infusion (vat ritual, standby, rebirth rule, keys M/C/X bound by default, Morphic Fingers) | **Done, 0.4.0**, pack test PASS, not tested in game (QA chapter `Horizons H4`) |
 | H5 | Injector, Blast Phials, Alchemite, the three foci (H5-1), five arcane lenses, Lens Case, Evanescent block, Greatwood and Thaumium boats (H5-2) | **Done, 0.4.0**, pack test PASS, harness shots read, not tested in game (QA chapter `Horizons H5`; notes `docs/agents/retro/h5-2-notes.md`) |
 | H6 | Balanced Shard (replaces the stand-ins) and the vis machines (Vis/Essentia Dynamo, Node Monitor, Ethereal Shard), five Horizons potions | **Part 1 done, 0.3.0**, pack test PASS, not tested in game (notes: docs/agents/retro/h6-1-notes.md) |
-| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0**, pack test batch PASS, harness shots read, not tested in game; H7-2 to H7-6 not started |
+| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0**, pack test PASS, not tested in game; H7-3 to H7-6 not started |
 
 ## Testing
 
@@ -39,6 +39,38 @@ Recombinator, Wisp Propagation, Void Putty. The rift stubs the hooks: `VoidCraft
 
 Unverified (needs the user): the look and hum in a real client, the pull feel, a real energized node with real redstone, the real chunk-unload release
 of a held node, multiplayer sync of the beam particles.
+
+## H7-2: the pocket plane (0.6.0)
+
+Content: dimension `thaumichorizons:pocket_plane` (type: no skylight, ambient 0.3, midnight, height 256; special effects with the original's indigo
+fog), a custom `PlaneChunkGenerator` + `PlaneBiomeSource`, `PlaneRecord`/`PlaneData` (overworld saved data, ids 1-based, plane N at z = 256 (N-1)), the
+datapack aspect weight table (`data/thaumichorizons/plane_terms/aspect_terms.json`, decision 1a: 18 original terms over the host's aspects by partial
+weights), `PlanePlan` (pure: layers with surface dressing, caves, ore pockets, rings, shell, 5x5 arrival pad, exit vortex, creature points capped at
+100) and `PlaneTransfer` (walk through a rift both ways, permanent exit with respawn fallback). A primordial pearl dropped into a stable rift is used
+up whole (5a) and makes a plane (`PlaneCreation`, a `VoidCraft` handler). Blocks: Planar Boundary, Dust, Brain and the six primal Infused Stones (2a,
+essentia crystal drops) with own art. Research Pocket Plane (18,8, warp 4). Names and colours are synced to clients by `PlaneNamesPayload`. Config
+`thaumichorizons-plane.toml`: `enablePocketPlane`, `radiusScale` (default 0.65; measurement in `docs/agents/retro/h7-2-notes.md`). Operator command
+`/thaumichorizons plane list|enter|preset|visit` (QA scaffolding).
+
+Tests: `HorizonsPlaneTests` (batch `horizons_h7_2`, 12 tests): golden vectors, layer stacks of the three preview recipes, weight table, painting on
+ProtoChunks (shell one block thick, pad, nothing outside the radius), determinism, creature cap, every placed block exists, record/saved-data codec,
+transfer targets and safe exit, dimension JSON against the registries, QA presets, the pearl handler. QA spec `tools/qa-quests/specs/horizons_h7_2.json`;
+harness scenes `h7_infused_stones`, `h7_plane_blocks`, `h7_plane_storm`, `h7_plane_above`, `h7_plane_rim`.
+
+Decided with the user (2026-11-23; details and every other deviation in `docs/agents/retro/h7-2-notes.md`):
+- Flesh layer depth uses the Flesh share (original PPD:322 used Cloth's, a copy slip).
+- Flesh comes from bestia and mortuus (TC4 Corpus = Mortuus + Bestia), not victus.
+- Arrival crater: the Vessel's blast crater (Concilium `VesselCrater`) copied 1:1, radius 14, measured from the ground at the centre;
+  the pad is its floor (original: pad at a fixed y 128 with 2 blocks of air).
+- Terrain noise: vanilla Perlin octaves, as the original's `NoiseGeneratorOctaves`.
+- Flesh layer = mycelium over dirt, with three growth stages: bare brain buds, brain domes wrapped in flesh with the top exposed, and flesh
+  mounds with an enclosed brain core and a flesh halo. Post-port: Dynamic Trees growth and a multiblock mechanic (ledger backlog).
+- `radiusScale` 0.65 (host totals are ~2.5x TC4's); the cap stays 127.
+
+Stubs left for H7-3 (hooks noted in `PlanePlan.paintLater`): ravines, clouds, surface and underground features, fossils, applying the stored potion
+effects, Meat and Mercurial Slime spawns (their points stay in the plan; `PlaneChunkGenerator.entityType` returns null for them). H7-4: keystones,
+receptacles, gateways (the record already has the four portal slots). Unverified (needs the user): the look inside a plane, light and fog in a real
+client, the lazy-generation hitch at radius 127, the rift walk-through feel, multiplayer.
 
 ## H7-1b: wisp essence and the H7-1 reverts (0.5.1)
 

@@ -60,6 +60,7 @@ public final class RiftBlockEntity extends BlockEntity {
     private boolean ate;
     private boolean collapsing;
     private boolean createdDimension;
+    private int planeId;
     private final Set<BlockPos> beamers = new HashSet<>();
     private int settle = SETTLE;
 
@@ -110,6 +111,16 @@ public final class RiftBlockEntity extends BlockEntity {
 
     public void setCreatedDimension(boolean created) {
         this.createdDimension = created;
+        this.setChanged();
+    }
+
+    /** The plane this rift made (1-based), 0 when none; the walk-through of {@link dev.movingcastle.thaumichorizons.planar.plane.PlaneTransfer} uses it. */
+    public int planeId() {
+        return this.planeId;
+    }
+
+    public void setPlaneId(int id) {
+        this.planeId = id;
         this.setChanged();
     }
 
@@ -226,8 +237,11 @@ public final class RiftBlockEntity extends BlockEntity {
                 this.startCollapse(level, pos);
                 return;
             }
-        } else if (stable && time % STABLE_INTERVAL == 0 && !this.createdDimension) {
+        } else if (stable && time % STABLE_INTERVAL == 0 && !this.createdDimension && !pocket) {
             VoidCraft.dispatch(level, pos, this);
+        }
+        if (destructive && (pocket || (this.createdDimension && this.planeId > 0))) {
+            dev.movingcastle.thaumichorizons.planar.plane.PlaneTransfer.touch(level, pos, pocket, this.planeId);
         }
         if (time % 60 == 0) {
             level.playSound(null, pos, THPlanar.VORTEX_HUM.get(), SoundSource.BLOCKS, stable ? 0.6F : 1.0F, stable ? 0.9F : 1.1F);
@@ -325,7 +339,8 @@ public final class RiftBlockEntity extends BlockEntity {
         level.sendParticles(ParticleTypes.EXPLOSION, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.4, 0.4, 0.4, 0.0);
         level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 60, 0.5, 0.5, 0.5, 0.3);
         level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.BLOCKS, 1.0F, 0.8F);
-        // H7-2: the exit vortex of a created plane goes with it (hook point)
+        // H7-2 (design): the plane's exit vortex is permanent and stays; a player inside finds the origin gone and is sent to their respawn point
+        // (PlaneTransfer.leave). The original removed the exit vortex here and stranded anyone inside.
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
     }
 
@@ -367,6 +382,7 @@ public final class RiftBlockEntity extends BlockEntity {
         tag.putBoolean("Ate", this.ate);
         tag.putBoolean("Collapsing", this.collapsing);
         tag.putBoolean("CreatedDimension", this.createdDimension);
+        tag.putInt("PlaneId", this.planeId);
         AspectList.CODEC.encodeStart(registries.createSerializationContext(NbtOps.INSTANCE), this.aspects).result().ifPresent(t -> tag.put("Aspects", t));
         ListTag list = new ListTag();
         for (ItemStack stack : this.items) {
@@ -384,6 +400,7 @@ public final class RiftBlockEntity extends BlockEntity {
         this.ate = tag.getBoolean("Ate");
         this.collapsing = tag.getBoolean("Collapsing");
         this.createdDimension = tag.getBoolean("CreatedDimension");
+        this.planeId = tag.getInt("PlaneId");
         this.aspects = AspectList.EMPTY;
         Tag a = tag.get("Aspects");
         if (a != null) {
