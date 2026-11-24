@@ -124,6 +124,9 @@ public final class THPlanar {
         BLOCK_ENTITIES.register(modBus);
         SOUNDS.register(modBus);
         modBus.addListener(THPlanar::tab);
+        THPlanarBlocks.register(modBus);
+        dev.movingcastle.thaumichorizons.planar.plane.PlaneEffectsTicker.register();
+        dev.movingcastle.thaumichorizons.planar.FossilPickup.register();
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> NodeHolds.clear());
         NeoForge.EVENT_BUS.addListener(dev.movingcastle.thaumichorizons.planar.WispDrops::onDrops);
         // H7-2: the pearl makes planes; the weight table reloads with datapacks; plane names reach every client

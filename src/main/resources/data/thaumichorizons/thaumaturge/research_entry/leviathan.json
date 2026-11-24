@@ -1,0 +1,28 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.leviathan.title",
+  "parents": [
+    "thaumichorizons:pocket_plane",
+    "~thaumaturge:scanned/item/thaumichorizons/primordial_fossil"
+  ],
+  "column": 20,
+  "row": 10,
+  "icons": [
+    "thaumichorizons:primordial_fossil"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.leviathan.stage_0"
+    },
+    {
+      "text": "research.thaumichorizons.leviathan.stage_1"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round",
+    "autounlock"
+  ]
+}

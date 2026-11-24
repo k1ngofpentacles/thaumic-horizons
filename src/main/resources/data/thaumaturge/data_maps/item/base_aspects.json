@@ -416,6 +416,178 @@
         "amount": 4
       }
     ],
+    "thaumichorizons:eye_cluster": [
+      {
+        "aspect": "thaumaturge:sensus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:bone": [
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:lump_of_flesh": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:metal_spike": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 6
+      }
+    ],
+    "thaumichorizons:wooden_spike": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:herba",
+        "amount": 6
+      }
+    ],
+    "thaumichorizons:tooth": [
+      {
+        "aspect": "thaumaturge:aversio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 6
+      }
+    ],
+    "thaumichorizons:crystal_white": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_orange": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_magenta": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_light_blue": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_yellow": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_lime": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_pink": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_gray": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_light_gray": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_cyan": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_purple": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_blue": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_brown": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_green": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_red": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:crystal_black": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:deep_crystal": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:primordial_fossil": [
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:mortuus",
+        "amount": 8
+      }
+    ],
     "thaumichorizons:wisp_essence": [
       {
         "aspect": "thaumaturge:auram",

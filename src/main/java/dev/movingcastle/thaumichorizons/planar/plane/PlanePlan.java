@@ -75,6 +75,7 @@ public final class PlanePlan {
     /** The middle stage of growth: larger brain clumps wrapped in flesh round the sides and base, the top still bare. */
     public final List<Mound> midMounds;
     private volatile List<Spawn> spawns;
+    private volatile PlaneFeatures features;
 
     /** A cave: a noise blob in the box {@code [x0, x0 + xs) x [y0, y0 + 16) x [z0, z0 + zs)}. */
     public record Cave(int x0, int y0, int z0, int xs, int zs, long sub) {
@@ -145,7 +146,7 @@ public final class PlanePlan {
         return (h >>> 11) * (1.0 / (1L << 53));
     }
 
-    private double u(int x, int y, int z, int salt) {
+    double u(int x, int y, int z, int salt) {
         return hash(this.seed, x, y, z, salt);
     }
 
@@ -413,8 +414,27 @@ public final class PlanePlan {
         this.paintPad(chunk, mp, minX, minZ);
     }
 
-    /** H7-3 hook: ravines, clouds, surface and underground features, fossils (drawn after the pockets and before the rings, as the original calls its stubs). */
+    /**
+     * H7-3: ravines, (clouds: H7-3b hook inside {@link PlaneFeatures#paint}), surface and underground features, fossils (drawn after the pockets and before the
+     * rings, as the original calls its stubs).
+     */
     private void paintLater(ChunkAccess chunk, BlockPos.MutableBlockPos mp, int minX, int minZ) {
+        this.features().paint(chunk);
+    }
+
+    /** The finished passes of this plan (derived on first use, never saved). */
+    public PlaneFeatures features() {
+        PlaneFeatures f = this.features;
+        if (f == null) {
+            synchronized (this) {
+                f = this.features;
+                if (f == null) {
+                    f = new PlaneFeatures(this);
+                    this.features = f;
+                }
+            }
+        }
+        return f;
     }
 
     private static void put(ChunkAccess chunk, BlockPos.MutableBlockPos mp, int x, int y, int z, BlockState state) {

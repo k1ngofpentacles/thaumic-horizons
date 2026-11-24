@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "thaumichorizons:brain"
+    "thaumichorizons:brain",
+    "thaumichorizons:eye_cluster",
+    "thaumichorizons:lump_of_flesh"
   ]
 }

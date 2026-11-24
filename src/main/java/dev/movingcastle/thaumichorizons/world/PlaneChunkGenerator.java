@@ -108,9 +108,13 @@ public final class PlaneChunkGenerator extends ChunkGenerator {
             }
             EntityType<?> type = entityType(s.kind());
             if (type == null) {
-                continue; // Meat and Mercurial Slime: not ported yet (H7-3 decides), the point stays in the plan
+                continue;
             }
             if (type.create(region.getLevel()) instanceof Mob mob) {
+                if (mob instanceof net.minecraft.world.entity.monster.Slime slime) {
+                    // the original's slime constructor drew the size 1, 2 or 4; 1.21 only does that in finalizeSpawn
+                    slime.setSize(1 << region.getRandom().nextInt(3), true);
+                }
                 mob.moveTo(s.x() + 0.5, s.y(), s.z() + 0.5, 0.0F, 0.0F);
                 mob.setPersistenceRequired();
                 region.addFreshEntity(mob);
@@ -129,7 +133,7 @@ public final class PlaneChunkGenerator extends ChunkGenerator {
     public static EntityType<?> entityType(String kind) {
         String id = switch (kind) {
             case "taintacle", "taint_spore_swarmer" -> "thaumaturge:" + kind;
-            case "mercurial_slime", "meat_slime" -> null;
+            case "mercurial_slime", "meat_slime" -> "thaumichorizons:" + kind;
             default -> "minecraft:" + kind;
         };
         return id == null ? null : BuiltInRegistries.ENTITY_TYPE.getOptional(ResourceLocation.parse(id)).orElse(null);

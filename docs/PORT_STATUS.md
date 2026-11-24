@@ -14,7 +14,7 @@ Build notes per cycle: `docs/agents/retro/h1-*-notes.md`, `h2-*-notes.md` (works
 | H4 | Self-infusion (vat ritual, standby, rebirth rule, keys M/C/X bound by default, Morphic Fingers) | **Done, 0.4.0**, pack test PASS, not tested in game (QA chapter `Horizons H4`) |
 | H5 | Injector, Blast Phials, Alchemite, the three foci (H5-1), five arcane lenses, Lens Case, Evanescent block, Greatwood and Thaumium boats (H5-2) | **Done, 0.4.0**, pack test PASS, harness shots read, not tested in game (QA chapter `Horizons H5`; notes `docs/agents/retro/h5-2-notes.md`) |
 | H6 | Balanced Shard (replaces the stand-ins) and the vis machines (Vis/Essentia Dynamo, Node Monitor, Ethereal Shard), five Horizons potions | **Part 1 done, 0.3.0**, pack test PASS, not tested in game (notes: docs/agents/retro/h6-1-notes.md) |
-| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0**, pack test PASS, not tested in game; H7-3 to H7-6 not started |
+| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0; H7-3a (plane features, blocks, effects, slimes) done, 0.7.0**, pack test run, not tested in game; H7-3b (clouds) to H7-6 not started |
 
 ## Testing
 
@@ -78,3 +78,11 @@ client, the lazy-generation hitch at radius 127, the rift walk-through feel, mul
 - H7-1 deviations 3-5 reverted: the amplifier keeps the original +10 base and stock with no extra charge (the host's own refill draws chunk vis for the raised base); amplifiers are eaten by the rift cube at 50 ticks; the cube eats unbreakable blocks too.
 - Deviation kept: TC4 stored the aspect as a 2-point list; the component holds the aspect with amount 1. The 2-per-drop of TC4 is one item here.
 - Needs in-game testing: QA spec `horizons_h7_1` (checks `wisp_essence`, `amplifier`, `fourth_amplifier`).
+
+## H7-3a: the plane's features, blocks, effects and slimes (0.7.0; 0.7.1: the slimes use the original textures)
+
+Content: the finished generation passes as pure functions of the plan (`planar/plane/PlaneFeatures`, hooked from `PlanePlan.paintLater`): ravines (carved from the ground top, water or lava floor, trap spikes), surface features (eye clusters, bone piles, ribcages, spike patches and tooth maws, crystal spires, flesh lumps, dust drifts; on the lake floor of a water-topped plane), underground features (crystal geodes with Deep Crystal cores, bone beds, spiked caves, Deep Crystal stalagmites, cave eyes), Primordial Fossil fragments by chance (25% to 75%, raised by Eldritch/Void/Death), caps 16 geodes and 2 fragments. The cloud pass is an empty hook (`PlaneFeatures.paintClouds`, between ravines and the rest) for H7-3b. Blocks (`registry/THPlanarBlocks`, art and data from `tools/gen_h7_blocks.py`): Eye Cluster, Bone, Lump of Flesh (drops rotten flesh: the original dropped bones), Metal/Wooden Spike and Tooth (the original's spike.obj, any of six mounts, cactus damage), 16 dye Crystals, animated Deep Crystal (light 15), Primordial Fossil (smoke on exposed faces). Plane potion effects (`PlaneEffectsTicker`: every 100 ticks, only when a player is in the pocket dimension; 300 ticks, ambient, Speed II with Motion and Travel). Meat Slime and Mercurial Slime (`planar/entity`, vanilla slime model with own textures, spawn eggs; the plan's points spawn them). Lost research Primordial Fossils (`leviathan`, cell 20,10; `FossilPickup`).
+
+Tests (`HorizonsPlaneFeatureTests`, batch `horizons_h7_3a`, 11): drivers, counts, pad keep-out, shell, fossil chance and bounds, ravines, lake floor, determinism, effects rule and timeout, block drops and spike/dust behaviour, slime split. QA spec `tools/qa-quests/specs/horizons_h7_3a.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3a.py`. Notes: `docs/agents/retro/h7-3a-notes.md`.
+
+Needs in-game testing: the QA chapter `Horizons H7-3a` (fossil look, crystal colours, toothed caves, feature density, lake-floor features, slimes, effects on entering and leaving), first-chunk generation time on a radius 127 plane (the feature index is built once per plan).

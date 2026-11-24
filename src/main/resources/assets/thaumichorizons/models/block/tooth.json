@@ -1,0 +1,11 @@
+{
+  "loader": "neoforge:obj",
+  "model": "thaumichorizons:models/block/spike.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "tex": "thaumichorizons:block/tooth",
+    "particle": "thaumichorizons:block/tooth"
+  }
+}

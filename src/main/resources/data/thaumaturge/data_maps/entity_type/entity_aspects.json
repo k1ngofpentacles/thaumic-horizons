@@ -243,6 +243,34 @@
         "aspect": "thaumaturge:motus",
         "amount": 10
       }
+    ],
+    "thaumichorizons:meat_slime": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:desiderium",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:mercurial_slime": [
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:aqua",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 4
+      }
     ]
   }
 }
