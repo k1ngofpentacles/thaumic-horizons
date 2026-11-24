@@ -126,3 +126,7 @@ Needs in-game testing: the QA chapter `Horizons H7-4` (imprint, frame, open cost
 ## Corpus (0.11.1)
 
 Every TC4 `Aspect.FLESH` of the original (21 uses in 3 files) now uses `forbiddenmagic:corpus` (Forbidden Magic 0.2.0): the meat-growth and flesh-leather notes, Enderheart, Runic Hide and Warped Tumor infusions and its research note, Unidentifiable Meat (raw, cooked), Lump of Flesh, Brain, the syringe affinity row (FLESH now its own Corpus row, victus is Life alone) and the pocket-plane weight table (`corpus` = Flesh). Horizons does not require Forbidden Magic: without it the built-in pack `packs/corpus_fallback` (`THCorpusFallback`) defines the aspect. Generators: `CORPUS` in `tools/genlib.py`. Untested in game. See `docs/agents/retro/corpus-notes.md` in the workspace.
+
+## Release prep (0.11.2)
+
+Dependency minimums set to the tested set (NeoForge 21.1.265, Thaumaturge [1.1.0,1.2), Curios 9.5.1); Forbidden Magic declared optional (>= 0.2.0, for corpus). Fix: the `charnel` plane preset still drew its Flesh from bestia and mortuus, which no longer carry it since the weight shares were removed; it now uses corpus (bestia 36, mortuus 27, corpus 21, the same Flesh as before). First public beta release.

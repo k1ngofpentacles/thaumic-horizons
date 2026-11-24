@@ -33,7 +33,7 @@ public final class PlaneCommands {
         return switch (name) {
             case "forge" -> Map.of("ignis", 16, "metallum", 16, "terra", 12, "potentia", 8, "vinculum", 6, "instrumentum", 12);
             case "storm" -> Map.of("terra", 34, "aer", 30, "herba", 16, "vitreus", 14, "lux", 8, "victus", 10);
-            case "charnel" -> Map.of("bestia", 48, "mortuus", 36, "desiderium", 12, "sensus", 12, "aversio", 10, "alienis", 8, "perditio", 6, "terra", 20);
+            case "charnel" -> Map.of("bestia", 36, "mortuus", 27, "forbiddenmagic:corpus", 21, "desiderium", 12, "sensus", 12, "aversio", 10, "alienis", 8, "perditio", 6, "terra", 20);
             case "huge" -> Map.of("terra", 120, "aqua", 60, "herba", 60, "ignis", 30, "lux", 30, "victus", 30);
             default -> null;
         };

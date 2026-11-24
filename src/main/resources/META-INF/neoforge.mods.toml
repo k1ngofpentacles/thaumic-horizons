@@ -17,7 +17,7 @@ Thaumic Horizons 1.9.0 ported to Thaumaturge.
 [[dependencies.thaumichorizons]]
 modId = "neoforge"
 type = "required"
-versionRange = "[21.1,)"
+versionRange = "[21.1.265,)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -31,7 +31,7 @@ side = "BOTH"
 [[dependencies.thaumichorizons]]
 modId = "thaumaturge"
 type = "required"
-versionRange = "[1.1,)"
+versionRange = "[1.1.0,1.2)"
 ordering = "AFTER"
 side = "BOTH"
 
@@ -39,6 +39,14 @@ side = "BOTH"
 [[dependencies.thaumichorizons]]
 modId = "curios"
 type = "required"
-versionRange = "[9.5,)"
+versionRange = "[9.5.1,)"
+ordering = "AFTER"
+side = "BOTH"
+
+# Optional: with Forbidden Magic present, flesh uses read its corpus aspect.
+[[dependencies.thaumichorizons]]
+modId = "forbiddenmagic"
+type = "optional"
+versionRange = "[2.0.3-thaumaturge.0.2.0,)"
 ordering = "AFTER"
 side = "BOTH"
