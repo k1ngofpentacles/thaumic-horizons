@@ -94,3 +94,15 @@ Content (`planar/cloud/`, notes `docs/agents/retro/h7-3b-notes.md`): ten blocks 
 Tests (`HorizonsCloudTests`, batch `horizons_h7_3b`, 12). QA spec `tools/qa-quests/specs/horizons_h7_3b.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3b.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-3b` (clouds from the ground, rain look per kind, rain sync with the overworld, lightning, animus golems, pick-up and placing, the research trigger), frame rate with many clouds in view.
+
+## H7-4: keystones, receptacle, gateways (0.9.0; replaces 0.8.0)
+
+Content (`planar/gate/`, registry `THPlanarGate`, generator `tools/gen_h7_gate.py`, lang `tools/lang_h7_gate.py`, notes `docs/agents/retro/h7-4-notes.md`): Blank / Planar Keystone (one item, data component `plane_key {plane, name, colour}`, 1-based, tint and tooltip from the component so multiplayer clients see them; imprint by using a blank one on a plane's exit vortex); Keystone Receptacle (block + block entity, no ticking, original model rebuilt as block-model elements with a tinted keystone cube); Planar Gateway frame blocks (15 parts x 2 axes, original textures per face), portal pane (vanilla portal look, contact only) and the plane-side boundary portals (3x3 at y 126 to 128 on the matching side, boundary behind). Wand click (RightClickBlock) opens: ban (pocket plane and Outer Lands), free slot, frame check X then Z, 250 vis of every primal through `WandVisHelper.payCosts`; keystone out, receptacle broken or any frame block broken closes (frame restored, plane slot freed, plane side sealed, craft-fail sound). Travel both ways by `DimensionTransition`; a stale slot is freed on use. Research `planar_keystone` (20,8, warp 5) with the gateway construct page, the keystone and receptacle infusions; the blank keystone infusion page is also on `pocket_plane`.
+
+User decision (2026-11-24): keep the arrival alcove. The original arrived at y 128 with the head in the plane shell
+(`PocketPlaneData.makePortal` :1441); here arrival is y 126 and a small alcove is cleared inward when the plane-side
+portal is built, and it stays after closing.
+
+Tests (`HorizonsGateTests`, batch `horizons_h7_4`, 14; fixtures `gateway_frame_x` and `gateway_frame_z`). QA spec `tools/qa-quests/specs/horizons_h7_4.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_4.py`.
+
+Needs in-game testing: the QA chapter `Horizons H7-4` (imprint, frame, open cost, walk-through both ways, four gateways, closing, the ban, multiplayer tint, portal look), the arrival alcove in a real plane.

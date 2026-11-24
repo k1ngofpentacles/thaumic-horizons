@@ -1,0 +1,43 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "minecraft:diamond"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "thaumaturge:quicksilver"
+    },
+    {
+      "tag": "c:balanced_shards"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 24
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 12
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:planar_keystone",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:planar_keystone"
+  }
+}

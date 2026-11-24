@@ -125,6 +125,7 @@ public final class THPlanar {
         SOUNDS.register(modBus);
         modBus.addListener(THPlanar::tab);
         THPlanarBlocks.register(modBus);
+        THPlanarGate.register(modBus);
         dev.movingcastle.thaumichorizons.planar.plane.PlaneEffectsTicker.register();
         dev.movingcastle.thaumichorizons.planar.FossilPickup.register();
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> NodeHolds.clear());

@@ -26,6 +26,12 @@ public final class THDataComponents {
             .persistent(com.leclowndu93150.thaumaturge.api.aspect.AspectInstance.CODEC)
             .networkSynchronized(com.leclowndu93150.thaumaturge.api.aspect.AspectInstance.STREAM_CODEC).build());
 
+    /** The plane an imprinted Planar Keystone opens (id, name, colour); absent on a blank keystone. */
+    public static final Supplier<DataComponentType<dev.movingcastle.thaumichorizons.planar.gate.PlaneKey>> PLANE_KEY = COMPONENTS.register("plane_key",
+        () -> DataComponentType.<dev.movingcastle.thaumichorizons.planar.gate.PlaneKey>builder()
+            .persistent(dev.movingcastle.thaumichorizons.planar.gate.PlaneKey.CODEC)
+            .networkSynchronized(dev.movingcastle.thaumichorizons.planar.gate.PlaneKey.STREAM_CODEC).build());
+
     private THDataComponents() {
     }
 }

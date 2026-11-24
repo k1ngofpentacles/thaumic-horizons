@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "keystone=false": {
+      "model": "thaumichorizons:block/keystone_receptacle_empty"
+    },
+    "keystone=true": {
+      "model": "thaumichorizons:block/keystone_receptacle_full"
+    }
+  }
+}

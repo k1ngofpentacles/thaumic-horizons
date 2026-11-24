@@ -23,7 +23,10 @@
       "warp": 4
     },
     {
-      "text": "research.thaumichorizons.pocket_plane.stage_1"
+      "text": "research.thaumichorizons.pocket_plane.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/planar_keystone_from_pocket_plane"
+      ]
     }
   ],
   "note_aspects": [

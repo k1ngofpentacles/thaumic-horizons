@@ -677,6 +677,38 @@
         "aspect": "thaumaturge:spiritus",
         "amount": 2
       }
+    ],
+    "thaumichorizons:planar_keystone": [
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:keystone_receptacle": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:motus",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:machina",
+        "amount": 10
+      },
+      {
+        "aspect": "thaumaturge:alienis",
+        "amount": 10
+      }
     ]
   }
 }

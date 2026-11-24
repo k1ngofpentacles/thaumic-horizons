@@ -1,0 +1,43 @@
+{
+  "textures": {
+    "TR": "thaumichorizons:block/gateway_topright",
+    "TL": "thaumichorizons:block/gateway_topleft",
+    "stone": "thaumaturge:block/ancient_stone_0",
+    "lapiz": "minecraft:block/lapis_block",
+    "particle": "thaumaturge:block/ancient_stone_0"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#lapiz"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "north": {
+          "texture": "#TL"
+        },
+        "south": {
+          "texture": "#TR"
+        },
+        "west": {
+          "texture": "#stone"
+        },
+        "east": {
+          "texture": "#stone"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.planar_keystone.title",
+  "parents": [
+    "thaumichorizons:pocket_plane"
+  ],
+  "column": 20,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:keystone_receptacle"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.planar_keystone.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 5
+    },
+    {
+      "text": "research.thaumichorizons.planar_keystone.stage_1",
+      "recipes": [
+        "thaumichorizons:infusion/planar_keystone",
+        "thaumichorizons:infusion/keystone_receptacle"
+      ],
+      "construct": {
+        "x_size": 5,
+        "y_size": 5,
+        "z_size": 1,
+        "cells": [
+          "thaumaturge:advanced_alchemical_construct",
+          "thaumaturge:stone_ancient",
+          "thaumichorizons:keystone_receptacle",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:advanced_alchemical_construct",
+          "thaumaturge:stone_ancient",
+          "",
+          "",
+          "",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:stone_ancient",
+          "",
+          "",
+          "",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:stone_ancient",
+          "",
+          "",
+          "",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:advanced_alchemical_construct",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:stone_ancient",
+          "thaumaturge:advanced_alchemical_construct"
+        ]
+      }
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 6
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 5
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 4
+    },
+    {
+      "aspect": "thaumaturge:alienis",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 1
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden",
+    "spiky"
+  ]
+}

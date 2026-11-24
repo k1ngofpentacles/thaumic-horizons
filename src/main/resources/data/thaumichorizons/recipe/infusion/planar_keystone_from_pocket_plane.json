@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumichorizons:planar_conduit"
+  },
+  "components": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "tag": "c:balanced_shards"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "tag": "c:balanced_shards"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 16
+    }
+  ],
+  "instability": 2,
+  "research": {
+    "entry": "thaumichorizons:pocket_plane",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:planar_keystone"
+  }
+}

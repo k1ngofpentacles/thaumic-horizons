@@ -70,7 +70,7 @@ w(f'data/{NS}/dimension/pocket_plane.json', {
 # ---------------------------------------------------------------- research: Pocket Plane (original cell 18,8, complexity 4, warp 4)
 entry('pocket_plane', 18, 8, f'{NS}:planar_boundary', [f'{NS}:planar_rift', f'~{T}:primordial_pearl'],
       [('motus', 24), ('vacuos', 21), ('fabrico', 18), ('auram', 15), ('machina', 21), ('alienis', 6), ('praecantatio', 6), ('cognitio', 3)],
-      [], warp=4, meta=['hidden', 'spiky'], complexity=3)  # original complexity 4; the host caps it at 3
+      [f'{NS}:infusion/planar_keystone_from_pocket_plane'], warp=4, meta=['hidden', 'spiky'], complexity=3)  # H7-4 adds the blank keystone page; original complexity 4; the host caps it at 3
 
 # ---------------------------------------------------------------- blocks: models, blockstates, loot
 BLOCKS_PLAIN = ['planar_boundary', 'brain'] + [f'infused_stone_{p}' for p in ('aer', 'terra', 'ignis', 'aqua', 'ordo', 'perditio')]

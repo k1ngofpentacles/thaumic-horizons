@@ -1,0 +1,94 @@
+{
+  "variants": {
+    "axis=x,part=0": {
+      "model": "thaumichorizons:block/planar_gateway_0_x"
+    },
+    "axis=z,part=0": {
+      "model": "thaumichorizons:block/planar_gateway_0_z"
+    },
+    "axis=x,part=1": {
+      "model": "thaumichorizons:block/planar_gateway_1_x"
+    },
+    "axis=z,part=1": {
+      "model": "thaumichorizons:block/planar_gateway_1_z"
+    },
+    "axis=x,part=2": {
+      "model": "thaumichorizons:block/planar_gateway_2_x"
+    },
+    "axis=z,part=2": {
+      "model": "thaumichorizons:block/planar_gateway_2_z"
+    },
+    "axis=x,part=3": {
+      "model": "thaumichorizons:block/planar_gateway_3_x"
+    },
+    "axis=z,part=3": {
+      "model": "thaumichorizons:block/planar_gateway_3_z"
+    },
+    "axis=x,part=4": {
+      "model": "thaumichorizons:block/planar_gateway_4_x"
+    },
+    "axis=z,part=4": {
+      "model": "thaumichorizons:block/planar_gateway_4_z"
+    },
+    "axis=x,part=5": {
+      "model": "thaumichorizons:block/planar_gateway_5_x"
+    },
+    "axis=z,part=5": {
+      "model": "thaumichorizons:block/planar_gateway_5_z"
+    },
+    "axis=x,part=6": {
+      "model": "thaumichorizons:block/planar_gateway_6_x"
+    },
+    "axis=z,part=6": {
+      "model": "thaumichorizons:block/planar_gateway_6_z"
+    },
+    "axis=x,part=7": {
+      "model": "thaumichorizons:block/planar_gateway_7_x"
+    },
+    "axis=z,part=7": {
+      "model": "thaumichorizons:block/planar_gateway_7_z"
+    },
+    "axis=x,part=8": {
+      "model": "thaumichorizons:block/planar_gateway_8_x"
+    },
+    "axis=z,part=8": {
+      "model": "thaumichorizons:block/planar_gateway_8_z"
+    },
+    "axis=x,part=9": {
+      "model": "thaumichorizons:block/planar_gateway_9_x"
+    },
+    "axis=z,part=9": {
+      "model": "thaumichorizons:block/planar_gateway_9_z"
+    },
+    "axis=x,part=10": {
+      "model": "thaumichorizons:block/planar_gateway_10_x"
+    },
+    "axis=z,part=10": {
+      "model": "thaumichorizons:block/planar_gateway_10_z"
+    },
+    "axis=x,part=11": {
+      "model": "thaumichorizons:block/planar_gateway_11_x"
+    },
+    "axis=z,part=11": {
+      "model": "thaumichorizons:block/planar_gateway_11_z"
+    },
+    "axis=x,part=12": {
+      "model": "thaumichorizons:block/planar_gateway_12_x"
+    },
+    "axis=z,part=12": {
+      "model": "thaumichorizons:block/planar_gateway_12_z"
+    },
+    "axis=x,part=13": {
+      "model": "thaumichorizons:block/planar_gateway_13_x"
+    },
+    "axis=z,part=13": {
+      "model": "thaumichorizons:block/planar_gateway_13_z"
+    },
+    "axis=x,part=14": {
+      "model": "thaumichorizons:block/planar_gateway_14_x"
+    },
+    "axis=z,part=14": {
+      "model": "thaumichorizons:block/planar_gateway_14_z"
+    }
+  }
+}
