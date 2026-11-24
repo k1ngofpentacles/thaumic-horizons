@@ -1,0 +1,52 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.recombinator.title",
+  "parents": [
+    "thaumichorizons:planar_theory",
+    "thaumaturge:primordial_pearl"
+  ],
+  "column": 12,
+  "row": 8,
+  "icons": [
+    "thaumichorizons:recombinator"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.recombinator.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.recombinator.stage_1"
+    },
+    {
+      "text": "research.thaumichorizons.recombinator.stage_2",
+      "recipes": [
+        "thaumichorizons:infusion/recombinator"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 3,
+  "meta": [
+    "hidden"
+  ]
+}

@@ -79,6 +79,15 @@ public final class THPlanar {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<VortexAttenuatorBlockEntity>> ATTENUATOR_BE = BLOCK_ENTITIES.register(
             "vortex_attenuator", () -> BlockEntityType.Builder.of(VortexAttenuatorBlockEntity::new, VORTEX_ATTENUATOR.get()).build(null));
 
+    // ---- H7-6: the Teleological Recombinator
+    public static final DeferredBlock<dev.movingcastle.thaumichorizons.planar.recombinator.RecombinatorBlock> RECOMBINATOR = BLOCKS.register("recombinator",
+            () -> new dev.movingcastle.thaumichorizons.planar.recombinator.RecombinatorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL)
+                    .strength(2.0F, 6.0F).sound(SoundType.METAL).noOcclusion()));
+    public static final DeferredItem<BlockItem> RECOMBINATOR_ITEM = ITEMS.registerSimpleBlockItem("recombinator", RECOMBINATOR, new Item.Properties());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<dev.movingcastle.thaumichorizons.planar.recombinator.RecombinatorBlockEntity>> RECOMBINATOR_BE =
+            BLOCK_ENTITIES.register("recombinator", () -> BlockEntityType.Builder.of(dev.movingcastle.thaumichorizons.planar.recombinator.RecombinatorBlockEntity::new,
+                    RECOMBINATOR.get()).build(null));
+
     // ---- H7-2: the blocks the plane's passes place (the rest of the planar blocks are H7-3)
     /** The plane's shell: unbreakable, solid, animated texture. */
     public static final DeferredBlock<Block> PLANAR_BOUNDARY = BLOCKS.register("planar_boundary",
@@ -150,6 +159,7 @@ public final class THPlanar {
             event.accept(PLANAR_CONDUIT.get());
             event.accept(TRANSDUCTION_AMPLIFIER_ITEM.get());
             event.accept(VORTEX_ATTENUATOR_ITEM.get());
+            event.accept(RECOMBINATOR_ITEM.get());
             event.accept(PLANAR_VORTEX_ITEM.get());
             event.accept(PLANAR_VORTEX_CREATIVE_ITEM.get());
             event.accept(PLANAR_BOUNDARY_ITEM.get());

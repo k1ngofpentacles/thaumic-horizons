@@ -14,7 +14,7 @@ Build notes per cycle: `docs/agents/retro/h1-*-notes.md`, `h2-*-notes.md` (works
 | H4 | Self-infusion (vat ritual, standby, rebirth rule, keys M/C/X bound by default, Morphic Fingers) | **Done, 0.4.0**, pack test PASS, not tested in game (QA chapter `Horizons H4`) |
 | H5 | Injector, Blast Phials, Alchemite, the three foci (H5-1), five arcane lenses, Lens Case, Evanescent block, Greatwood and Thaumium boats (H5-2) | **Done, 0.4.0**, pack test PASS, harness shots read, not tested in game (QA chapter `Horizons H5`; notes `docs/agents/retro/h5-2-notes.md`) |
 | H6 | Balanced Shard (replaces the stand-ins) and the vis machines (Vis/Essentia Dynamo, Node Monitor, Ethereal Shard), five Horizons potions | **Part 1 done, 0.3.0**, pack test PASS, not tested in game (notes: docs/agents/retro/h6-1-notes.md) |
-| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0; H7-3a (plane features, blocks, effects, slimes) done, 0.7.0**, pack test run, not tested in game; H7-3b (the ten clouds, rain, drops, wand pick-up) done, 0.8.0, pack test run, not tested in game; H7-4 (gateways) done, 0.9.0; H7-5 (void-craft products) done, 0.10.1, pack test run, not tested in game; H7-6 not started |
+| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0; H7-3a (plane features, blocks, effects, slimes) done, 0.7.0**, pack test run, not tested in game; H7-3b (the ten clouds, rain, drops, wand pick-up) done, 0.8.0, pack test run, not tested in game; H7-4 (gateways) done, 0.9.0; H7-5 (void-craft products) done, 0.10.1, pack test run, not tested in game; H7-6 (Teleological Recombinator) done, 0.11.0, pack test run, not tested in game: **H7 is complete** |
 
 ## Testing
 
@@ -94,6 +94,14 @@ Content (`planar/cloud/`, notes `docs/agents/retro/h7-3b-notes.md`): ten blocks 
 Tests (`HorizonsCloudTests`, batch `horizons_h7_3b`, 12). QA spec `tools/qa-quests/specs/horizons_h7_3b.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3b.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-3b` (clouds from the ground, rain look per kind, rain sync with the overworld, lightning, animus golems, pick-up and placing, the research trigger), frame rate with many clouds in view.
+
+## H7-6: Teleological Recombinator (0.11.0; replaces 0.10.2) - closes H7
+
+Content (`planar/recombinator/`, registry `THPlanar`, client `RecombinatorClient`, generator `tools/gen_h7_recombinator.py`, lang `tools/lang_h7_recombinator.py`, notes `docs/agents/retro/h7-6-notes.md`): the Teleological Recombinator block and block entity, its infusion (primordial pearl centre, ring of Vis Filter / Planar Conduit / Transducer / Stabilizer) and research `recombinator` (cell 12,8, parents Planar Theory and the primordial pearl). Powered (redstone, block state `powered`) and directly above a non-energized node it warms up for 50 ticks, then every `recombinatorInterval` ticks (planar config, default 20; the original tried every tick) looks at a random block near it and, for another node that is not locked, fuses one aspect (four candidate passes, primals first; own +1 compound, own -1 component, other -1 current, one time in three -1 base) with an arc bolt. Unpowered with a spent warm-up it does nothing. The body is a baked model from the original ModelRecombinator boxes (texture `models/recombinator.png`, LGPL, credited); the pearl bobs in a block entity renderer; sparks are vanilla electric sparks.
+
+Tests (`HorizonsRecombinatorTests`, batch `horizons_h7_6`, 9): candidate passes, merge arithmetic, offsets, warm-up and interval, idle cases (unpowered, energized, no node), merge with lock and unlock, research and recipe. QA spec `tools/qa-quests/specs/horizons_h7_6.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_6.py`.
+
+Needs in-game testing: the QA chapter `Horizons H7-6` (look, warm-up and merge rate feel, bolts and sparks, locked neighbour, research).
 
 ## H7-5: void-craft products (0.10.1; replaces 0.9.0)
 

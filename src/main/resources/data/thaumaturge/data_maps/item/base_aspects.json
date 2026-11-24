@@ -334,6 +334,24 @@
         "amount": 8
       }
     ],
+    "thaumichorizons:recombinator": [
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:auram",
+        "amount": 8
+      },
+      {
+        "aspect": "thaumaturge:fabrico",
+        "amount": 16
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 16
+      }
+    ],
     "thaumichorizons:planar_boundary": [
       {
         "aspect": "thaumaturge:vacuos",

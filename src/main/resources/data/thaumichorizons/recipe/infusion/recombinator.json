@@ -1,0 +1,59 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "item": "thaumaturge:primordial_pearl"
+  },
+  "components": [
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "item": "thaumichorizons:planar_conduit"
+    },
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "item": "thaumaturge:node_transducer"
+    },
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "item": "thaumichorizons:planar_conduit"
+    },
+    {
+      "item": "thaumaturge:filter"
+    },
+    {
+      "item": "thaumaturge:node_stabilizer"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:auram",
+      "amount": 20
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 32
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 32
+    }
+  ],
+  "instability": 4,
+  "research": {
+    "entry": "thaumichorizons:recombinator",
+    "stage": 1
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:recombinator"
+  }
+}

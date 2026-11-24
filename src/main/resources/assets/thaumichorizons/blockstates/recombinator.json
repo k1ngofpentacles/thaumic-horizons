@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "thaumichorizons:block/recombinator"
+    },
+    "powered=true": {
+      "model": "thaumichorizons:block/recombinator"
+    }
+  }
+}

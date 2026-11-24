@@ -21,7 +21,19 @@ public final class PlaneConfig {
         RADIUS_SCALE = b.comment("Plane radius = max(32, scale x the rift's total vis), capped at 127.").defineInRange("radiusScale", DEFAULT_SCALE, 0.05, 4.0);
         WISP_CAP = b.comment("Void-crafting salis mundus takes no grain while this many wisps are within 32 blocks of the rift (the salt waits in the box). Deviation from the original, which had no limit.")
                 .defineInRange("wispCap", 32, 1, 512);
+        RECOMBINATOR_INTERVAL = b.comment("Ticks between the Teleological Recombinator's merge attempts once warmed up (the original tried every tick; 20 is one a second).")
+                .defineInRange("recombinatorInterval", 20, 1, 1200);
         SPEC = b.build();
+    }
+
+    private static final ModConfigSpec.IntValue RECOMBINATOR_INTERVAL;
+
+    public static int recombinatorInterval() {
+        try {
+            return RECOMBINATOR_INTERVAL.get();
+        } catch (IllegalStateException notLoaded) {
+            return 20;
+        }
     }
 
     private static final ModConfigSpec.IntValue WISP_CAP;
