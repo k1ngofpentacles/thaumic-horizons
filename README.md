@@ -1,9 +1,13 @@
 # Thaumic Horizons (Thaumaturge port)
 
 Thaumic Horizons 1.9.0 (Thaumcraft 4 addon, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge.
-Mod id `thaumichorizons`, version 0.1.0 (skeleton: empty registries and the research tab, no content yet).
+Mod id `thaumichorizons`, version 0.11.2 (**beta**: the whole original is ported, H1-H7, and passes the automated pack
+test, but most of it has not yet been played). What maps to what: `docs/PORT_STATUS.md`.
 
-Requires NeoForge 21.1+ and Thaumaturge 1.1+. Curios replaces the original's Baubles.
+- Flesh alchemy and the Vat (creature and self-infusion, species mobs), souls, alchemy tools, foci and lenses, vis
+  machines, planar rifts, pocket planes, gateways, clouds and void-craft.
+- Requires NeoForge 21.1.265+, Thaumaturge 1.1.x, Curios 9.5.1+ (Curios replaces the original's Baubles).
+- Optional: Forbidden Magic (Thaumaturge) 0.2.0+, whose corpus aspect carries the original's Flesh.
 
 ## Credits
 
@@ -12,5 +16,5 @@ Not affiliated with or endorsed by the original authors or the Thaumaturge team.
 
 ## Licence
 
-LGPL-3.0-or-later, as the original. The art from the original is LGPL and is reused here. The full licence text is still
-to be added (see `LICENSE`).
+LGPL-3.0-or-later, as the original (`LICENSE` is the LGPL 3.0, `COPYING` the GPL 3.0 it builds on). The art from the
+original is LGPL and is reused here.
