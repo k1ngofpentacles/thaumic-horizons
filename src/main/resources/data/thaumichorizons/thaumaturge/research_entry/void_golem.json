@@ -1,0 +1,51 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.void_golem.title",
+  "parents": [
+    "thaumichorizons:planar_rift",
+    "~thaumichorizons:golem_powder"
+  ],
+  "column": 16,
+  "row": 7,
+  "icons": [
+    "thaumichorizons:golem_powder"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.void_golem.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "warp": 1
+    },
+    {
+      "text": "research.thaumichorizons.void_golem.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:vacuos",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:motus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:spiritus",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1,
+  "meta": [
+    "hidden"
+  ]
+}

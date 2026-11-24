@@ -56,7 +56,7 @@ cr('nutrients', 'incarnation_vat', [('desiderium', 2)], 'minecraft:sugar', f'{NS
 
 # ---------------------------------------------------------------- items: models, art, aspects
 gen('nutrients'); gen('egg_incubated')
-copy_from_jar({'textures/items/nutrients.png': 'item/nutrients.png', 'textures/items/eggincubated.png': 'item/egg_incubated.png'})
+copy_from_jar({'textures/items/eggincubated.png': 'item/egg_incubated.png'})
 w(f'data/{T}/data_maps/item/base_aspects.json', {'values': {
     f'{NS}:nutrients': aspects([('desiderium', 2)]),
     f'{NS}:egg_incubated': aspects([('aqua', 2), ('victus', 2), ('bestia', 2)])}})

@@ -90,7 +90,6 @@ copy_from_jar({
     'textures/items/quicksilverlimbs.png': 'item/self_quicksilver.png',
     'textures/items/morphicfingers.png': 'item/self_morphic.png',
     'textures/items/awakenedblood.png': 'item/self_awakened_blood.png',
-    'textures/items/diamondskin.png': 'item/self_diamondflesh.png',
     'textures/items/silverwoodheart.png': 'item/self_silverwood_heart.png',
     'textures/items/synthskin.png': 'item/self_synthskin.png',
     'textures/items/warpedtumor.png': 'item/self_warped_tumor.png',

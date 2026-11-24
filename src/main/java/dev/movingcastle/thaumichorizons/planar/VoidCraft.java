@@ -20,6 +20,11 @@ public final class VoidCraft {
         /** True when this handler takes the stack (checked before {@link #handle}). */
         boolean claims(ItemStack stack);
 
+        /** The entity form of {@link #claims(ItemStack)}; handlers that need the thrower override it. */
+        default boolean claims(ItemEntity item) {
+            return claims(item.getItem());
+        }
+
         /** Consumes the item entity (or part of its stack) and produces the result on the rift. */
         void handle(ServerLevel level, RiftBlockEntity rift, ItemEntity item);
     }
@@ -58,7 +63,7 @@ public final class VoidCraft {
                 continue;
             }
             for (Handler handler : HANDLERS) {
-                if (handler.claims(item.getItem())) {
+                if (handler.claims(item)) {
                     handler.handle(level, rift, item);
                     claimed++;
                     break;

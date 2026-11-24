@@ -43,7 +43,7 @@ w(f'data/{NS}/thaumaturge/research_entry/planar_keystone.json', ent)
 
 # ---------------------------------------------------------------- items and the portal pane
 gen('planar_keystone')
-copy(f'{REF}/items/keystone.png', os.path.join(ROOT, 'assets', NS, 'textures', 'item', 'planar_keystone.png'))
+# item/planar_keystone.png is our own redraw (gen_art_redraw.py)
 # tint index 0 on the single layer
 w(f'assets/{NS}/models/item/planar_keystone.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/planar_keystone'}})
 

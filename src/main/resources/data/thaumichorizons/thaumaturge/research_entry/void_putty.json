@@ -1,0 +1,45 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.void_putty.title",
+  "parents": [
+    "thaumichorizons:planar_rift"
+  ],
+  "column": 16,
+  "row": 9,
+  "icons": [
+    "thaumichorizons:void_putty"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.void_putty.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.void_putty.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:permutatio",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:metallum",
+      "amount": 1
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

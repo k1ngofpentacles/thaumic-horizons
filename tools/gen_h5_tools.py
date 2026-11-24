@@ -127,14 +127,8 @@ for name in ('light_orb', 'light_orb_solar'):
     w(f'assets/{NS}/blockstates/{name}.json', {'variants': {f'colour={i}': {'model': f'{NS}:block/light_orb'} for i in range(16)}})
 
 # ---------------------------------------------------------------- art
-copy_from_jar({'textures/items/injector.png': 'item/injector.png', 'textures/items/phialBlood.png': 'item/blast_phial_blood.png'})
-if jar() is not None:
-    pw, ph, ppx = read_png(jar_read('textures/items/phialBlood.png'))
-    grey = []
-    for (r_, g_, b_, a_) in ppx:
-        l = min(255, int((0.3 * r_ + 0.59 * g_ + 0.11 * b_) * 1.9))
-        grey.append((l, l, l, a_))
-    write_png(os.path.join(A, 'textures/item/blast_phial.png'), pw, ph, grey)
+copy_from_jar({'textures/items/injector.png': 'item/injector.png'})
+# blast_phial.png and blast_phial_blood.png are our own redraws (gen_art_redraw.py)
 
 def noise(x, y, s):
     return ((x * 73856093) ^ (y * 19349663) ^ (s * 83492791)) % 97 / 97.0

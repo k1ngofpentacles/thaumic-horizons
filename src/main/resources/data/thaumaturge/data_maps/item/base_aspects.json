@@ -709,6 +709,34 @@
         "aspect": "thaumaturge:alienis",
         "amount": 10
       }
+    ],
+    "thaumichorizons:void_putty": [
+      {
+        "aspect": "thaumaturge:vacuos",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:permutatio",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:metallum",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:inert_crystal_wand": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 12
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 6
+      },
+      {
+        "aspect": "thaumaturge:potentia",
+        "amount": 6
+      }
     ]
   }
 }

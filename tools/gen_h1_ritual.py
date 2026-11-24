@@ -76,7 +76,6 @@ copy_from_jar({
     'textures/items/quicksilverlimbs.png': 'item/infusion_quicksilver_limbs.png',
     'textures/items/thaumclaws.png': 'item/infusion_thaumium_claws.png',
     'textures/items/awakenedblood.png': 'item/infusion_awakened_blood.png',
-    'textures/items/diamondskin.png': 'item/infusion_diamondflesh.png',
     'textures/items/enderheart.png': 'item/infusion_enderheart.png',
     'textures/items/shockskin.png': 'item/infusion_shockskin.png',
     'textures/items/instilledloyalty.png': 'item/infusion_instilled_loyalty.png',

@@ -1,0 +1,48 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.crystal_wand.title",
+  "parents": [
+    "thaumichorizons:planar_rift"
+  ],
+  "column": 15,
+  "row": 10,
+  "icons": [
+    "thaumichorizons:inert_crystal_wand"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.crystal_wand.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.crystal_wand.stage_1",
+      "recipes": [
+        "thaumichorizons:arcane_workbench/inert_crystal_wand"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 2
+    }
+  ],
+  "complexity": 2,
+  "meta": [
+    "hidden"
+  ]
+}

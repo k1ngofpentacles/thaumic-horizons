@@ -219,8 +219,6 @@ copy_from_jar({
     'textures/entity/taintfeeder_eyes.png': 'entity/taintfeeder_eyes.png',
     'textures/entity/sheeder.png': 'entity/sheeder.png',
     'textures/entity/sheederoverlay.png': 'entity/sheeder_overlay.png',
-    'textures/items/bucket_chocolatemilk.png': 'item/chocolate_bucket.png',
-    'textures/items/chocolatebar.png': 'item/chocolate_bar.png',
     'textures/items/icecream.png': 'item/chocolate_ice_cream.png',
     'textures/items/tenebrousegg.png': 'item/tenebrous_egg.png',
     'textures/items/goldegg.png': 'item/golden_egg.png',

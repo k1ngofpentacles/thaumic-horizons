@@ -273,7 +273,7 @@ public final class RiftBlockEntity extends BlockEntity {
         double m = PlanarMath.pullMultiplier(beams);
         AABB box = new AABB(pos).inflate(PlanarMath.PULL_RANGE);
         for (Entity e : level.getEntities((Entity) null, box, ent -> !(ent instanceof Player p) || (!p.isCreative() && !p.isSpectator()))) {
-            if (e instanceof RiftMarker) {
+            if (e instanceof RiftMarker marker && marker.ignoredByRift()) {
                 continue;
             }
             Vec3 d = c.subtract(e.position().add(0.0, e.getBbHeight() / 2.0, 0.0));
@@ -363,8 +363,9 @@ public final class RiftBlockEntity extends BlockEntity {
         }
     }
 
-    /** Marker for entities the hunger must ignore (none yet; the voidling of H7-5 will carry it). */
+    /** Entities the hunger must ignore (no pull, no contact damage): the voidling of H7-5 (deliberate; the original pulled everything but creative players). */
     public interface RiftMarker {
+        boolean ignoredByRift();
     }
 
     // ---------------------------------------------------------------- sync and save

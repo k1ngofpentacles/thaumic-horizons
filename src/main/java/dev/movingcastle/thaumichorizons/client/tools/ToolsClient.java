@@ -34,12 +34,13 @@ public final class ToolsClient {
         event.register(THTools.INJECTOR_MENU.get(), InjectorScreen::new);
     }
 
-    /** The blast phial is grey art tinted by the potion colour (red when absent, like the injection). */
+    /** The blast phial's liquid layer (tint 1) is grey art tinted by the potion colour (red when absent, like the injection). */
     @SubscribeEvent
     public static void itemColours(RegisterColorHandlersEvent.Item event) {
         event.register((stack, tintIndex) -> {
             PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-            return tintIndex == 0 && contents != null && contents.customColor().isPresent() ? 0xFF000000 | contents.customColor().get() : 0xFFFF0000;
+            if (tintIndex != 1) return 0xFFFFFFFF;
+            return contents != null && contents.customColor().isPresent() ? 0xFF000000 | contents.customColor().get() : 0xFFFF0000;
         }, THTools.BLAST_PHIAL.get());
     }
 }

@@ -50,7 +50,7 @@ import net.minecraft.world.damagesource.DamageTypes;
  * timer. While temporary it only follows its owner and fights; any golem seal item used on it makes it permanent (config), after which
  * it claims seal tasks like any other golem. Death and expiry return the block ({@link #returnBlock}).
  */
-public class EntityPowderGolem extends EntityThaumaturgeGolem {
+public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.movingcastle.thaumichorizons.planar.RiftBlockEntity.RiftMarker {
     private static final EntityDataAccessor<BlockState> BLOCK = SynchedEntityData.defineId(EntityPowderGolem.class, EntityDataSerializers.BLOCK_STATE);
     private static final EntityDataAccessor<Byte> TYPE = SynchedEntityData.defineId(EntityPowderGolem.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<Byte> FLAGS = SynchedEntityData.defineId(EntityPowderGolem.class, EntityDataSerializers.BYTE);
@@ -63,6 +63,8 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
     private boolean blockReturned;
     private boolean pickingUp;
     private boolean dropping;
+    /** Voidling only: how many warning steps have passed (0 to 3; saved). */
+    private int voidCount;
 
     public EntityPowderGolem(EntityType<? extends EntityPowderGolem> type, Level level) {
         super(type, level);
@@ -138,6 +140,62 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
         setHealth(getMaxHealth());
     }
 
+    /** True for a voidling (H7-5): no block, no timer, never permanent, follows its owner, and slowly turns into an Eldritch Guardian. */
+    public boolean isVoid() {
+        return getGolemType() == GolemType.VOID;
+    }
+
+    /** A hungry rift leaves voidlings alone (the voidling is made at a rift; the original pulled it like anything else). */
+    @Override
+    public boolean ignoredByRift() {
+        return isVoid();
+    }
+
+    public int voidCount() {
+        return this.voidCount;
+    }
+
+    public void setVoidCount(int count) {
+        this.voidCount = count;
+    }
+
+    /** Server: set up a voidling for {@code owner} (original ticksAlive -420: never expires). */
+    public void setupVoid(LivingEntity owner) {
+        this.entityData.set(BLOCK, Blocks.AIR.defaultBlockState());
+        this.entityData.set(TYPE, (byte) GolemType.VOID.ordinal());
+        setFlag(PERMANENT, false);
+        this.ticksLeft = 0;
+        this.voidCount = 0;
+        this.blockReturned = true;
+        setOwner(owner);
+        setValidSpawn();
+        setFollowingOwner(true);
+        applyBuild(build());
+        setHealth(getMaxHealth());
+    }
+
+    /** One tick of the voidling's counter (server). */
+    private void voidTick(ServerLevel server) {
+        if (tickCount % dev.movingcastle.thaumichorizons.planar.craft.Voidling.INTERVAL != 0) {
+            return;
+        }
+        int next = dev.movingcastle.thaumichorizons.planar.craft.Voidling.advance(this.voidCount, tickCount,
+                random.nextInt(dev.movingcastle.thaumichorizons.planar.craft.Voidling.ONE_IN));
+        if (next != this.voidCount) {
+            stepVoid(server);
+        }
+    }
+
+    /** Takes one step of the counter: a warning to the owner, or at the last step the turn into a guardian. */
+    public void stepVoid(ServerLevel server) {
+        if (this.voidCount >= dev.movingcastle.thaumichorizons.planar.craft.Voidling.TURN) {
+            dev.movingcastle.thaumichorizons.planar.craft.Voidling.turn(server, this);
+            return;
+        }
+        dev.movingcastle.thaumichorizons.planar.craft.Voidling.warn(server, this, this.voidCount);
+        this.voidCount++;
+    }
+
     /** Server: temporary to permanent (a normal Thaumaturge golem that claims seal tasks); keeps block skin, stats and health. */
     public void makePermanent() {
         setFlag(PERMANENT, true);
@@ -170,6 +228,10 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
         java.util.function.Predicate<LivingEntity> any = EntitySelector.NO_CREATIVE_OR_SPECTATOR::test;
         goalSelector.addGoal(0, new AvoidEntityGoal<Creeper>(this, Creeper.class, swelling, 8.0F, 1.2, 1.4, any));
         goalSelector.addGoal(5, new OpenDoorGoal(this, true));
+        if (isVoid() && isFollowingOwner()) {   // original EntityGolemTH re-homes on the owner with radius 16 (host goal starts at 10)
+            goalSelector.removeAllGoals(g -> g instanceof com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal);
+            goalSelector.addGoal(3, new com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal(this, 1.0, dev.movingcastle.thaumichorizons.planar.craft.Voidling.FOLLOW_DISTANCE, 2.0F));
+        }
         if (isFollowingOwner()) {
             targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Monster.class, 10, true, false, this::hostileTarget));
         }
@@ -222,6 +284,9 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
         if (isTemporary() && this.ticksLeft > 0 && --this.ticksLeft == 0) {
             expire();
         }
+        if (isVoid() && level() instanceof ServerLevel server && !isRemoved()) {
+            voidTick(server);
+        }
     }
 
     /** De-animate now: the block returns (or explodes) and the golem goes. Time up, or the bell. */
@@ -258,7 +323,7 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
      * the block; here it drops as an item. Explosions respect the mob-griefing rule (deviation).
      */
     public void returnBlock(ServerLevel level) {
-        if (this.blockReturned) {
+        if (this.blockReturned || isVoid()) {
             return;
         }
         this.blockReturned = true;
@@ -304,6 +369,9 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
         }
         boolean seal = held.getItem() instanceof ItemSealPlacer && GolemConfig.sealBinding();
         boolean bell = held.is(TTItems.GOLEM_BELL.get());
+        if (isVoid() && (seal || bell)) {
+            return InteractionResult.PASS;   // a voidling takes no seals and is not rung back into an item
+        }
         if (isTemporary() && (seal || bell || player.isShiftKeyDown())) {
             if (level().isClientSide()) {
                 return InteractionResult.SUCCESS;
@@ -381,6 +449,9 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
 
     @Override
     protected Component getTypeName() {
+        if (isVoid()) {
+            return Component.translatable("entity.thaumichorizons.voidling");
+        }
         return Component.translatable("entity.thaumichorizons.powder_golem", getBlockState().getBlock().getName());
     }
 
@@ -393,6 +464,8 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
         tag.putByte("pg_flags", this.entityData.get(FLAGS));
         tag.putInt("pg_ticks", this.ticksLeft);
         tag.putBoolean("pg_returned", this.blockReturned);
+        tag.putBoolean("pg_void", isVoid());
+        tag.putInt("pg_void_count", this.voidCount);
     }
 
     @Override
@@ -406,7 +479,17 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem {
         this.entityData.set(FLAGS, tag.getByte("pg_flags"));
         this.ticksLeft = tag.getInt("pg_ticks");
         this.blockReturned = tag.getBoolean("pg_returned");
+        if (tag.getBoolean("pg_void")) {
+            this.entityData.set(TYPE, (byte) GolemType.VOID.ordinal());
+            this.voidCount = tag.getInt("pg_void_count");
+        }
         updateEntityAttributes();
+    }
+
+    /** For tests: how many follow-owner goals this golem has (one when following). */
+    public int followGoalCount() {
+        return (int) goalSelector.getAvailableGoals().stream()
+                .filter(g -> g.getGoal() instanceof com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal).count();
     }
 
     /** For tests: a predicate-free check that the host's task goals are present (a permanent golem) or absent (temporary). */

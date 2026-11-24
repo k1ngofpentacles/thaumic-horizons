@@ -45,9 +45,8 @@ mat('void', [])   # reserved for voidlings (a later phase)
 # ---------------------------------------------------------------- items: models and original art
 gen('golem_powder')
 gen('animated_golem')
-copy_from_jar({'textures/items/golempowder.png': 'item/golem_powder.png',
-               'textures/items/golempowder.png.mcmeta': 'item/golem_powder.png.mcmeta',
-               'textures/items/golem.png': 'item/animated_golem.png',
+# item/golem_powder.png and item/animated_golem.png are our own redraws (gen_art_redraw.py); the animation file is the original's
+copy_from_jar({'textures/items/golempowder.png.mcmeta': 'item/golem_powder.png.mcmeta',
                'textures/models/golemeyeoverlay.png': 'entity/golem_eyes.png'})
 
 # crack overlay (original: a damage texture drawn at alpha 1 - health share): a few dark forking lines on 16 x 16

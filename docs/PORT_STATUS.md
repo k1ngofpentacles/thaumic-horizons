@@ -14,7 +14,7 @@ Build notes per cycle: `docs/agents/retro/h1-*-notes.md`, `h2-*-notes.md` (works
 | H4 | Self-infusion (vat ritual, standby, rebirth rule, keys M/C/X bound by default, Morphic Fingers) | **Done, 0.4.0**, pack test PASS, not tested in game (QA chapter `Horizons H4`) |
 | H5 | Injector, Blast Phials, Alchemite, the three foci (H5-1), five arcane lenses, Lens Case, Evanescent block, Greatwood and Thaumium boats (H5-2) | **Done, 0.4.0**, pack test PASS, harness shots read, not tested in game (QA chapter `Horizons H5`; notes `docs/agents/retro/h5-2-notes.md`) |
 | H6 | Balanced Shard (replaces the stand-ins) and the vis machines (Vis/Essentia Dynamo, Node Monitor, Ethereal Shard), five Horizons potions | **Part 1 done, 0.3.0**, pack test PASS, not tested in game (notes: docs/agents/retro/h6-1-notes.md) |
-| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0; H7-3a (plane features, blocks, effects, slimes) done, 0.7.0**, pack test run, not tested in game; H7-3b (the ten clouds, rain, drops, wand pick-up) done, 0.8.0, pack test run, not tested in game; H7-4 to H7-6 not started |
+| H7 | Planar (+ amplifier, recombinator, wisp propagation, crystal wand) | **H7-1 (rift core) done, 0.5.0; H7-2 (pocket plane) done, 0.6.0; H7-3a (plane features, blocks, effects, slimes) done, 0.7.0**, pack test run, not tested in game; H7-3b (the ten clouds, rain, drops, wand pick-up) done, 0.8.0, pack test run, not tested in game; H7-4 (gateways) done, 0.9.0; H7-5 (void-craft products) done, 0.10.1, pack test run, not tested in game; H7-6 not started |
 
 ## Testing
 
@@ -94,6 +94,14 @@ Content (`planar/cloud/`, notes `docs/agents/retro/h7-3b-notes.md`): ten blocks 
 Tests (`HorizonsCloudTests`, batch `horizons_h7_3b`, 12). QA spec `tools/qa-quests/specs/horizons_h7_3b.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3b.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-3b` (clouds from the ground, rain look per kind, rain sync with the overworld, lightning, animus golems, pick-up and placing, the research trigger), frame rate with many clouds in view.
+
+## H7-5: void-craft products (0.10.1; replaces 0.9.0)
+
+Content (`planar/craft/`, registry `THCraft` + `THRecipes`, generator `tools/gen_h7_craft.py`, lang `tools/lang_h7_craft.py`, notes `docs/agents/retro/h7-5-notes.md`): four `VoidCraft` handlers registered after the pearl's (count now 5): Void metal ingots to Void Putty (one stored stack of the stack size, popped by a wand click); Salis Mundus to 1-4 host wisps per grain, aspect random from the rift's list (host picks when empty); Inert Crystal Wand to a Crystalline Wand (host wand with our `crystal` rod and cap, capacity 250, decrease-only `IWandVisStorage`, 250 of every primal); Golem Animation Powder to a Voidling per powder (`EntityPowderGolem` type VOID, owner by UUID, a powder with no known thrower is left alone). The voidling never expires, takes no seals, follows its owner; its counter (every 10 ticks, 1 in 500, saved) warns the owner three times then bursts into an Eldritch Guardian with a 32-block home. Void Putty repair: special crafting recipe `void_putty_repair`. Inert Crystal Wand: arcane recipe `__B / _C_ / B__`, 25 vis each primal, centre tag `mixed_crystal_clusters` (the six host primal clusters). Research `wisp_spawn`, `crystal_wand`, `void_putty`, `void_golem` (warp 1) at the original cells. Original Horizons art reused (CREDITS.md). The voidling skin is our own repaint of the original golem_void.png for the powder golem model (black void face, no eyes). 0.10.1: voidlings follow from 16 blocks and are ignored by hungry rifts; Salis Mundus is one grain per item per scan and pauses at `wispCap` (default 32) wisps within 32 blocks.
+
+Tests (`HorizonsCraftTests`, batch `horizons_h7_5`, 14). QA spec `tools/qa-quests/specs/horizons_h7_5.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_5.py` (the `voidling_pair` action in `HorizonsHooks`).
+
+Needs in-game testing: the QA chapter `Horizons H7-5` (putty and repair, wisp swarm, crystal wand use and no recharge at a node, voidling follow/warnings, guardian turn, research).
 
 ## H7-4: keystones, receptacle, gateways (0.9.0; replaces 0.8.0)
 

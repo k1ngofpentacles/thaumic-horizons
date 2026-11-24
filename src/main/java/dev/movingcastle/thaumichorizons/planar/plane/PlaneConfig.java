@@ -19,7 +19,20 @@ public final class PlaneConfig {
         ENABLED = b.comment("Whether a primordial pearl in a stable rift makes a pocket plane (the original's enablePocketPlane).")
                 .define("enablePocketPlane", true);
         RADIUS_SCALE = b.comment("Plane radius = max(32, scale x the rift's total vis), capped at 127.").defineInRange("radiusScale", DEFAULT_SCALE, 0.05, 4.0);
+        WISP_CAP = b.comment("Void-crafting salis mundus takes no grain while this many wisps are within 32 blocks of the rift (the salt waits in the box). Deviation from the original, which had no limit.")
+                .defineInRange("wispCap", 32, 1, 512);
         SPEC = b.build();
+    }
+
+    private static final ModConfigSpec.IntValue WISP_CAP;
+    public static final int DEFAULT_WISP_CAP = 32;
+
+    public static int wispCap() {
+        try {
+            return WISP_CAP.get();
+        } catch (IllegalStateException notLoaded) {
+            return DEFAULT_WISP_CAP;
+        }
     }
 
     private PlaneConfig() {

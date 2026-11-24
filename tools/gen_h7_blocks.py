@@ -228,7 +228,7 @@ w(f'assets/{NS}/textures/block/deep_crystal.png.mcmeta', {'animation': {'frameti
 
 # the slimes use the original textures unaltered (LGPL, credited; user, 2026-11-23): the 1.7.10 slime UV layout is the vanilla 1.21 one
 REF_ENTITY = os.path.join(REF, '..', 'entity')
-for ours, orig in (('meat_slime', 'meatslime'), ('mercurial_slime', 'mercurialslime')):
+for ours, orig in (('meat_slime', 'meatslime'),):  # mercurial_slime.png is our own redraw (gen_art_redraw.py)
     wid, hei, px = read_png(open(os.path.join(REF_ENTITY, orig + '.png'), 'rb').read())
     save(f'entity/{ours}.png', wid, hei, px)
 print('H7-3a blocks done')
