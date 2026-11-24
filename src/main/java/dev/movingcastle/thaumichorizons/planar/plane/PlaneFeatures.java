@@ -1,5 +1,7 @@
 package dev.movingcastle.thaumichorizons.planar.plane;
 
+import dev.movingcastle.thaumichorizons.planar.cloud.CloudKind;
+import dev.movingcastle.thaumichorizons.planar.cloud.CloudRules;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -43,6 +45,7 @@ public final class PlaneFeatures {
     private static final int S_GEODE = 0x5A80;
     private static final int S_BED = 0x5A90;
     private static final int S_CAVE = 0x5AA0;
+    private static final int S_CLOUD = 0x5AB0;
 
     private static final String[] TERM_NAMES = {"earth", "water", "air", "fire", "order", "entropy", "weather", "plant", "light", "crystal", "life", "flesh", "death",
             "hunger", "senses", "weapon", "beast", "eldritch", "metal", "energy", "trap", "mine"};
@@ -64,7 +67,14 @@ public final class PlaneFeatures {
         final Map<Long, int[]> ravine = new HashMap<>();
         final Map<Long, List<Cell>> byChunk = new HashMap<>();
         final Map<String, Integer> counts = new LinkedHashMap<>();
+        /** Cloud blocks by chunk (painted by {@link #paintClouds}) and the planned bodies (tests). */
+        final Map<Long, List<Cell>> cloudsByChunk = new HashMap<>();
+        final List<CloudBody> bodies = new ArrayList<>();
         int cells;
+    }
+
+    /** One planned cloud body: its kind, centre of the lower layer and block count. */
+    public record CloudBody(CloudKind kind, int x, int y, int z, int blocks) {
     }
 
     public PlaneFeatures(PlanePlan plan) {
@@ -133,6 +143,12 @@ public final class PlaneFeatures {
         return radius >= 96 && rnd.nextDouble() < 0.5 ? 2 : 1;
     }
 
+    // ---------------------------------------------------------------- clouds (H7-3b)
+    /** The cloud kinds that take part in a plane, with their weights (stub-generation doc section 2). */
+    public static Map<CloudKind, Double> cloudWeights(PlaneProfile p) {
+        return CloudKind.cloudWeights(p);
+    }
+
     // ================================================================ access
     /** The finished index, derived on first use (thread-safe). */
     public Built built() {
@@ -160,6 +176,20 @@ public final class PlaneFeatures {
             out.addAll(l);
         }
         return out;
+    }
+
+    /** Every cloud block of the plane (tests). */
+    public List<Cell> cloudCells() {
+        List<Cell> out = new ArrayList<>();
+        for (List<Cell> l : this.built().cloudsByChunk.values()) {
+            out.addAll(l);
+        }
+        return out;
+    }
+
+    /** The planned cloud bodies (tests). */
+    public List<CloudBody> cloudBodies() {
+        return this.built().bodies;
     }
 
     /** The cells that land in a chunk, in pass order. */
@@ -199,9 +229,18 @@ public final class PlaneFeatures {
         }
     }
 
-    /** H7-3b hook: the ten cloud kinds are drawn here, between the ravines and the surface features (the original's call order). Nothing yet. */
-    @SuppressWarnings("unused")
+    /** The ten cloud kinds are drawn here, between the ravines and the surface features (the original's call order), into air only. */
     protected void paintClouds(ChunkAccess chunk, BlockPos.MutableBlockPos mp) {
+        List<Cell> cells = this.built().cloudsByChunk.get(key(chunk.getPos().x, chunk.getPos().z));
+        if (cells == null) {
+            return;
+        }
+        for (Cell c : cells) {
+            mp.set(c.x, c.y, c.z);
+            if (chunk.getBlockState(mp).isAir()) {
+                chunk.setBlockState(mp, FeatureStates.state(c.key), false);
+            }
+        }
     }
 
     private void paintRavines(ChunkAccess chunk, BlockPos.MutableBlockPos mp, Built b) {
@@ -236,10 +275,11 @@ public final class PlaneFeatures {
         Built b = new Built();
         Map<String, Integer> n = b.counts;
         for (String k : new String[] {"ravines", "ravine_spikes", "eyes", "bone_piles", "ribcages", "spike_patches", "crystal_clusters", "flesh_lumps", "dust_drifts",
-                "geodes", "deep_crystals", "bone_beds", "spiked_caves", "cave_eyes", "fossil_fragments"}) {
+                "geodes", "deep_crystals", "bone_beds", "spiked_caves", "cave_eyes", "fossil_fragments", "cloud_bodies", "cloud_blocks"}) {
             n.put(k, 0);
         }
         this.ravines(b);
+        this.clouds(b);
         this.surface(b);
         this.underground(b);
         this.fossils(b);
@@ -453,6 +493,69 @@ public final class PlaneFeatures {
                         this.count(b, "ravine_spikes");
                     }
                 }
+            }
+        }
+    }
+
+    // ================================================================ 2. clouds
+    /**
+     * Cloud bodies (stub-generation doc section 2): {@link CloudRules#bodyCount} of them (cap 24), each of one kind drawn by weight, a flat two-layer blob
+     * at {@code 0.25 R} to {@code 0.55 R} above the centre, kept at least 4 blocks inside the shell. User answer: dangerous kinds may form anywhere, over the
+     * arrival pad too, so there is no pad exclusion; water-topped planes get clouds as well.
+     */
+    private void clouds(Built b) {
+        Map<CloudKind, Double> weights = cloudWeights(this.p);
+        if (weights.isEmpty()) {
+            return;
+        }
+        double sum = 0.0;
+        for (double w : weights.values()) {
+            sum += w;
+        }
+        int R = this.radius;
+        int count = CloudRules.bodyCount(R, sum, true);
+        boolean stormy = this.f(Terms.WEATHER) >= 0.2;
+        for (int i = 0; i < count; i++) {
+            Random rnd = new Random(this.plan.seed ^ (S_CLOUD * 1000003L + i * 7919L));
+            CloudKind kind = pickWeighted(weights, rnd, CloudKind.MUNDANE);
+            List<int[]> shape = CloudRules.bodyShape(rnd, stormy);
+            int span = 0;
+            for (int[] c : shape) {
+                span = Math.max(span, Math.max(Math.abs(c[0]), Math.abs(c[2])));
+            }
+            int lo = CloudRules.altitudeLow(R);
+            int hi = CloudRules.altitudeHigh(R);
+            int dy = lo + rnd.nextInt(Math.max(1, hi - lo + 1));
+            double reach = R - 4.0 - span * 1.5 - 1.0;
+            // keep the blob's far corner inside the shell: lower the altitude if it cannot fit
+            while (dy > 2 && reach * reach - (double) dy * dy < 0.0) {
+                dy--;
+            }
+            double hmax = Math.sqrt(Math.max(0.0, reach * reach - (double) dy * dy));
+            double a = rnd.nextDouble() * 2 * Math.PI;
+            double d = hmax * Math.sqrt(rnd.nextDouble());
+            int ox = (int) Math.round(d * Math.cos(a));
+            int oz = this.cz + (int) Math.round(d * Math.sin(a));
+            int oy = PlanePlan.Y + dy;
+            int placed = 0;
+            double lim = R - 4.0;
+            for (int[] c : shape) {
+                int x = ox + c[0];
+                int y = oy + c[1];
+                int z = oz + c[2];
+                double ex = x;
+                double ey = y - PlanePlan.Y;
+                double ez = z - this.cz;
+                if (y < 1 || y > 254 || ex * ex + ey * ey + ez * ez > lim * lim) {
+                    continue;
+                }
+                b.cloudsByChunk.computeIfAbsent(key(x >> 4, z >> 4), k -> new ArrayList<>()).add(new Cell(x, y, z, kind.blockName()));
+                placed++;
+            }
+            if (placed > 0) {
+                b.bodies.add(new CloudBody(kind, ox, oy, oz, placed));
+                this.count(b, "cloud_bodies");
+                b.counts.merge("cloud_blocks", placed, Integer::sum);
             }
         }
     }

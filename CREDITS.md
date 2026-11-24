@@ -10,3 +10,4 @@
 Original art is LGPL and is reused under that licence; adapted parts are marked as altered.
 
 - H7-3a reuses Thaumic Horizons' own `spike.obj` model and the `metalspike`, `woodenspike` and `toothspike` textures (LGPL, Kentington), altered: the OBJ is rescaled and moved to the floor mount, its texture coordinates shifted and the textures rolled by 11 pixels to fit the block atlas; the material file is rewritten. The Meat Slime and Mercurial Slime use the original `meatslime` and `mercurialslime` entity textures (LGPL, Kentington) unaltered.
+- H7-3b reuses Thaumic Horizons' cloud textures (`blocks/*cloud*.png` and their animation files, unaltered, renamed), the two rain textures `environment/rain.png` and `firerain.png` (unaltered) and the `meat.png` and `meatcooked.png` item art (unaltered) (LGPL, Kentington).

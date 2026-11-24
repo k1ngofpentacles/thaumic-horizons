@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "top": "thaumichorizons:block/spore_cloud_top",
+    "bottom": "thaumichorizons:block/spore_cloud_top",
+    "side": "thaumichorizons:block/spore_cloud",
+    "particle": "thaumichorizons:block/spore_cloud"
+  }
+}

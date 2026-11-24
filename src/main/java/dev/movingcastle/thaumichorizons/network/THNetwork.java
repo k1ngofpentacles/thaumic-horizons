@@ -14,6 +14,8 @@ public final class THNetwork {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToClient(SelfSyncPayload.TYPE, SelfSyncPayload.STREAM_CODEC, SelfSyncPayload::handle);
         registrar.playToClient(PlaneNamesPayload.TYPE, PlaneNamesPayload.STREAM_CODEC, PlaneNamesPayload::handle);
+        registrar.playToClient(CloudRainPayload.TYPE, CloudRainPayload.STREAM_CODEC, CloudRainPayload::handle);
+        registrar.playToClient(CloudColumnsPayload.TYPE, CloudColumnsPayload.STREAM_CODEC, CloudColumnsPayload::handle);
         registrar.playToServer(SelfKeyPayload.TYPE, SelfKeyPayload.STREAM_CODEC, SelfKeyPayload::handle);
         registrar.playToServer(ChangeLensPayload.TYPE, ChangeLensPayload.STREAM_CODEC, ChangeLensPayload::handle);
         registrar.playToServer(ScholarScanPayload.TYPE, ScholarScanPayload.STREAM_CODEC, ScholarScanPayload::handle);

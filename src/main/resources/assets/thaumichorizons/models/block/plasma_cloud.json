@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "top": "thaumichorizons:block/plasma_cloud_top",
+    "bottom": "thaumichorizons:block/plasma_cloud_top",
+    "side": "thaumichorizons:block/plasma_cloud",
+    "particle": "thaumichorizons:block/plasma_cloud"
+  }
+}

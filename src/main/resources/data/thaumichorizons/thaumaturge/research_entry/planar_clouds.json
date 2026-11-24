@@ -1,0 +1,31 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.planar_clouds.title",
+  "parents": [
+    "thaumichorizons:pocket_plane",
+    "~thaumaturge:scanned/item/thaumichorizons/cloud"
+  ],
+  "column": 20,
+  "row": 6,
+  "icons": [
+    "thaumichorizons:cloud"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.planar_clouds.stage_0"
+    },
+    {
+      "text": "research.thaumichorizons.planar_clouds.stage_1"
+    },
+    {
+      "text": "research.thaumichorizons.planar_clouds.stage_2"
+    }
+  ],
+  "note_aspects": [],
+  "complexity": 1,
+  "meta": [
+    "hidden",
+    "round",
+    "autounlock"
+  ]
+}

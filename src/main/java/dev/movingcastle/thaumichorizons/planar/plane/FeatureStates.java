@@ -29,7 +29,7 @@ public final class FeatureStates {
             case "water" -> "minecraft:water";
             case "lava" -> "minecraft:lava";
             case "air" -> "minecraft:air";
-            default -> key.startsWith("crystal_") ? "thaumichorizons:" + key : key;
+            default -> key.startsWith("crystal_") || dev.movingcastle.thaumichorizons.planar.cloud.CloudKind.isCloudKey(key) ? "thaumichorizons:" + key : key;
         };
     }
 

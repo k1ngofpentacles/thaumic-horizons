@@ -2,6 +2,10 @@ package dev.movingcastle.thaumichorizons.registry;
 
 import dev.movingcastle.thaumichorizons.ThaumicHorizons;
 import dev.movingcastle.thaumichorizons.planar.block.CrystalBlock;
+import dev.movingcastle.thaumichorizons.planar.cloud.CloudBlock;
+import dev.movingcastle.thaumichorizons.planar.cloud.CloudBolt;
+import dev.movingcastle.thaumichorizons.planar.cloud.CloudControllers;
+import dev.movingcastle.thaumichorizons.planar.cloud.CloudKind;
 import dev.movingcastle.thaumichorizons.planar.block.FossilBlock;
 import dev.movingcastle.thaumichorizons.planar.block.SpikeBlock;
 import dev.movingcastle.thaumichorizons.planar.entity.MeatSlime;
@@ -14,6 +18,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -71,6 +76,29 @@ public final class THPlanarBlocks {
     public static final DeferredBlock<CrystalBlock> DEEP_CRYSTAL = block("deep_crystal",
             () -> new CrystalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(2.0F).sound(SoundType.AMETHYST).lightLevel(s -> 15)
                     .noOcclusion().requiresCorrectToolForDrops()));
+    /** The ten planar clouds (H7-3b): unbreakable, no collision, not opaque, light 15 for the glowing kinds, cloth sound. */
+    public static final Map<CloudKind, DeferredBlock<CloudBlock>> CLOUDS = new LinkedHashMap<>();
+
+    static {
+        for (CloudKind kind : CloudKind.values()) {
+            CLOUDS.put(kind, block(kind.blockName(), () -> new CloudBlock(kind, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW)
+                    .strength(-1.0F, 3600000.0F).sound(SoundType.WOOL).noCollission().noOcclusion().isViewBlocking((s, l, p) -> false)
+                    .isSuffocating((s, l, p) -> false).isRedstoneConductor((s, l, p) -> false).isValidSpawn((s, l, p, t) -> false)
+                    .lightLevel(s -> kind.glow() ? 15 : 0))));
+        }
+    }
+
+    /** Unidentifiable Meat (original {@code meatTH}, food 3 / 0.3) and its cooked form (7 / 0.7): what a Tumorous Cloud sheds most. */
+    public static final DeferredItem<Item> UNIDENTIFIABLE_MEAT = ITEMS.register("unidentifiable_meat",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(3).saturationModifier(0.3F).build())));
+    public static final DeferredItem<Item> UNIDENTIFIABLE_COOKED_MEAT = ITEMS.register("unidentifiable_cooked_meat",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7F).build())));
+
+    /** The finite lightning bolt of the Thunder and Animus Clouds (vanilla lightning with a synced length). */
+    public static final DeferredHolder<EntityType<?>, EntityType<CloudBolt>> CLOUD_BOLT = ENTITIES.register("cloud_bolt",
+            () -> EntityType.Builder.<CloudBolt>of(CloudBolt::new, MobCategory.MISC).noSave().sized(0.0F, 0.0F).clientTrackingRange(16)
+                    .updateInterval(Integer.MAX_VALUE).build("cloud_bolt"));
+
     /** Primordial Fossil: 10 / 10. */
     public static final DeferredBlock<FossilBlock> PRIMORDIAL_FOSSIL = block("primordial_fossil",
             () -> new FossilBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).strength(10.0F).sound(SoundType.BONE_BLOCK).requiresCorrectToolForDrops()));
@@ -103,6 +131,7 @@ public final class THPlanarBlocks {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        CloudControllers.ATTACHMENTS.register(modBus);
         modBus.addListener(THPlanarBlocks::attributes);
         modBus.addListener(THPlanarBlocks::tab);
     }
@@ -115,6 +144,8 @@ public final class THPlanarBlocks {
     private static void tab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(THCreativeTabs.MAIN.getKey())) {
             BLOCK_ITEMS.values().forEach(i -> event.accept(i.get()));
+            event.accept(UNIDENTIFIABLE_MEAT.get());
+            event.accept(UNIDENTIFIABLE_COOKED_MEAT.get());
             event.accept(MEAT_SLIME_EGG.get());
             event.accept(MERCURIAL_SLIME_EGG.get());
         }

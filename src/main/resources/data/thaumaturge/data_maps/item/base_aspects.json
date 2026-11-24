@@ -588,6 +588,82 @@
         "amount": 8
       }
     ],
+    "thaumichorizons:cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:plasma_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:thundercloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:acid_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:alloy_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:tumorous_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:vis_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:glyph_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:spore_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:animus_cloud": [
+      {
+        "aspect": "thaumaturge:aer",
+        "amount": 2
+      }
+    ],
+    "thaumichorizons:unidentifiable_meat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 4
+      }
+    ],
+    "thaumichorizons:unidentifiable_cooked_meat": [
+      {
+        "aspect": "thaumaturge:bestia",
+        "amount": 3
+      },
+      {
+        "aspect": "thaumaturge:ignis",
+        "amount": 1
+      }
+    ],
     "thaumichorizons:wisp_essence": [
       {
         "aspect": "thaumaturge:auram",

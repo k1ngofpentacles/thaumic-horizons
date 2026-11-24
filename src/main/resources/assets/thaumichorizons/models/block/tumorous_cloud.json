@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "top": "thaumichorizons:block/tumorous_cloud_top",
+    "bottom": "thaumichorizons:block/tumorous_cloud_top",
+    "side": "thaumichorizons:block/tumorous_cloud",
+    "particle": "thaumichorizons:block/tumorous_cloud"
+  }
+}
