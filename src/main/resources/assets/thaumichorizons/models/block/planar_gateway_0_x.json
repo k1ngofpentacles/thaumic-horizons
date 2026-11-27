@@ -1,9 +1,9 @@
 {
   "textures": {
-    "stone": "thaumaturge:block/ancient_stone_0",
-    "lapiz": "minecraft:block/lapis_block",
-    "TR": "thaumichorizons:block/gateway_topright",
     "TL": "thaumichorizons:block/gateway_topleft",
+    "TR": "thaumichorizons:block/gateway_topright",
+    "lapiz": "minecraft:block/lapis_block",
+    "stone": "thaumaturge:block/ancient_stone_0",
     "particle": "thaumaturge:block/ancient_stone_0"
   },
   "elements": [

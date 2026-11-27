@@ -118,7 +118,7 @@ for part in range(15):
         name = f'planar_gateway_{part}_{"x" if x else "z"}'
         used = {icon(part, s, x) for s in range(6)}
         w(f'assets/{NS}/models/block/{name}.json', {
-            'textures': {**{k: TEXMAP[k] for k in used}, 'particle': TEXMAP['stone']},
+            'textures': {**{k: TEXMAP[k] for k in sorted(used)}, 'particle': TEXMAP['stone']},
             'elements': [{'from': [0, 0, 0], 'to': [16, 16, 16], 'faces': {SIDES[s]: {'texture': '#' + icon(part, s, x)} for s in range(6)}}]})
         variants[f'axis={"x" if x else "z"},part={part}'] = {'model': f'{NS}:block/{name}'}
 w(f'assets/{NS}/blockstates/planar_gateway.json', {'variants': variants})

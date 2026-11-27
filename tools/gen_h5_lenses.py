@@ -1,6 +1,7 @@
 """H5 cycle 2: the five arcane lenses, the Lens Case, the Evanescent block, the Greatwood and Thaumium boats. Writes research entries (original
 cells), recipes, item/block models, tags and art (original LGPL art for the lens, case and boat icons and the ripple; the Lens Case GUI, the
-lens wheel, the vortex, the evanescent texture and the boat entity textures are drawn here: the originals are TC4 or vanilla derived).
+lens wheel, the vortex and the evanescent texture are drawn here: the originals are TC4 or vanilla derived; the boat entities use
+vanilla boat textures by reference, tinted in ArcaneBoatRenderer).
 Run from the module root (via gen_all.py). Lang: lang_h5_lenses.py."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -68,15 +69,9 @@ def noise(x, y, s):
     return ((x * 73856093) ^ (y * 19349663) ^ (s * 83492791)) % 97 / 97.0
 
 def evanescent():
-    px = []
-    for y in range(16):
-        for x in range(16):
-            edge = x in (0, 15) or y in (0, 15)
-            if edge:
-                px.append((150, 205, 255, 85))
-            else:
-                px.append((175, 220, 255, 26 + int(14 * noise(x, y, 2))))
-    return px
+    # as the original's blocks/evanescent.png (Horizons' own, LGPL): one flat green at alpha 32, no frame, so a revealed patch
+    # reads as one tinted window, not nine panes
+    return [(0, 255, 63, 32)] * 256
 write_png(os.path.join(A, 'textures/block/evanescent.png'), 16, 16, evanescent())
 
 def vortex():
@@ -114,28 +109,11 @@ def wheel():
     return px
 write_png(os.path.join(A, 'textures/gui/lens_wheel.png'), 96, 96, wheel())
 
-def boat(kind):
-    px = []
-    for y in range(64):
-        for x in range(128):
-            if kind == 'greatwood':
-                base = (168, 112, 58)
-                k = 0.82 + 0.3 * noise(x // 2, y, 5)
-                if y % 5 == 0:
-                    k *= 0.7
-                if (x // 3 + y // 5) % 4 == 0:
-                    k *= 0.93
-            else:
-                base = (92, 104, 150)
-                k = 0.85 + 0.25 * noise(x, y // 2, 7)
-                if y % 8 == 0 or x % 16 == 0:
-                    k *= 0.65
-                if x % 16 in (3, 12) and y % 8 in (3, 4):
-                    k = 1.45
-            px.append(tuple(max(0, min(255, int(v * k))) for v in base) + (255,))
-    return px
-write_png(os.path.join(A, 'textures/entity/greatwood_boat.png'), 128, 64, boat('greatwood'))
-write_png(os.path.join(A, 'textures/entity/thaumium_boat.png'), 128, 64, boat('thaumium'))
+# The boat entities have no texture of their own: ArcaneBoatRenderer tints a vanilla boat texture, by reference (art rule).
+for stale in ('greatwood_boat', 'thaumium_boat'):
+    p = os.path.join(A, 'textures/entity/%s.png' % stale)
+    if os.path.exists(p):
+        os.remove(p)
 
 def case_gui():
     """176 x 233 on a 256 x 256 sheet: grey panel, a darker lens shelf of 6 x 3 wells at (37, 51), then the inventory wells."""

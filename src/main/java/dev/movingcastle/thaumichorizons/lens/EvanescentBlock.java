@@ -27,6 +27,12 @@ public final class EvanescentBlock extends Block {
         return adjacent.is(this);
     }
 
+    /** As glass: a full collision cube would otherwise count as an occluder (0.2) and darken every face seen through it. */
+    @Override
+    protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return 1.0F;
+    }
+
     @Override
     protected boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
         return true;

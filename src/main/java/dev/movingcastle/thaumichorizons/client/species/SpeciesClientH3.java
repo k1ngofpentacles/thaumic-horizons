@@ -41,7 +41,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  * Client side of H3-2 (cat, dog and horse lines). Vanilla models with the original textures for the cats and wolves; the
  * Familiar's witch hat is built on a copy of the cat model; the Lunar Wolf gets a moon glow of our own art at night; the horses
  * wear the vanilla black horse (the original's 128 x 128 skins are laid out for the 1.7.10 horse model and do not map onto the
- * 1.21 one) under a purple (Endersteed) or ember (Nightmare) glow layer of our own.
+ * 1.21 one) with a glow mask of our own on the parts the original colours (Nightmare: mane, tail, hooves, eyes; Endersteed: eyes).
  */
 @EventBusSubscriber(modid = ThaumicHorizons.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class SpeciesClientH3 {
@@ -78,15 +78,25 @@ public final class SpeciesClientH3 {
         event.registerEntityRenderer(THSpecies.SEAWOLF.get(), ctx -> new TexturedWolfRenderer(ctx, "seawolf"));
         event.registerEntityRenderer(THSpecies.NETHER_HOUND.get(), ctx -> new TexturedWolfRenderer(ctx, "netherhound"));
         event.registerEntityRenderer(THSpecies.LUNAR_WOLF.get(), LunarWolfRenderer::new);
-        event.registerEntityRenderer(THSpecies.ENDERSTEED.get(), (EntityRendererProvider) (ctx -> new GlowHorseRenderer((EntityRendererProvider.Context) ctx, 0x8A3CFF)));
-        event.registerEntityRenderer(THSpecies.NIGHTMARE.get(), (EntityRendererProvider) (ctx -> new GlowHorseRenderer((EntityRendererProvider.Context) ctx, 0xFF5A14)));
+        event.registerEntityRenderer(THSpecies.ENDERSTEED.get(), (EntityRendererProvider) (ctx -> new GlowHorseRenderer((EntityRendererProvider.Context) ctx, "endersteed_glow", 0.0F)));
+        event.registerEntityRenderer(THSpecies.NIGHTMARE.get(), (EntityRendererProvider) (ctx -> new GlowHorseRenderer((EntityRendererProvider.Context) ctx, "nightmare_glow", 0.3F)));
         event.registerEntityRenderer(THSpecies.EMBER.get(), NoopRenderer::new);
     }
 
     // ------------------------------------------------------------------ cats
 
-    /** The panther: the cat model drawn twice as large again, without a collar. */
+    /**
+     * The panther: the cat model drawn twice as large again, without a collar, in the vanilla ocelot skin (the original's
+     * {@code RenderOcelot} default; referenced, not copied).
+     */
     static final class PantherRenderer extends CatRenderer {
+        private static final ResourceLocation OCELOT = ResourceLocation.withDefaultNamespace("textures/entity/cat/ocelot.png");
+
+        @Override
+        public ResourceLocation getTextureLocation(Cat cat) {
+            return OCELOT;
+        }
+
         PantherRenderer(EntityRendererProvider.Context context) {
             super(context);
             layers.removeIf(layer -> layer instanceof CatCollarLayer);
@@ -146,7 +156,10 @@ public final class SpeciesClientH3 {
         @Override
         public void render(Wolf wolf, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
             super.render(wolf, yaw, partial, pose, buffers, light);
-            if (!(wolf instanceof LunarWolf) || wolf.isInvisible() || !LunarWolf.isNight(wolf.level())) {
+            // The clock, as the original renderer (time of day >= 12000): Level.isDay() is always true on the client, where
+            // the sky darkening is never updated, so LunarWolf.isNight cannot be asked here.
+            if (!(wolf instanceof LunarWolf) || wolf.isInvisible() || wolf.level().dimensionType().hasFixedTime()
+                    || wolf.level().getDayTime() % 24000L < 12000L) {
                 return;
             }
             float moon = wolf.level().getMoonBrightness();
@@ -166,19 +179,24 @@ public final class SpeciesClientH3 {
         }
 
         private static void glow(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float u, float v, int alpha) {
-            vc.addVertex(pose, x, y, 0.0F).setColor(0xAA, 0xB1, 0xFF, alpha).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+            // the eyes render type adds colour and ignores alpha: the colour itself is dimmed (the texture is premultiplied)
+            vc.addVertex(pose, x, y, 0.0F).setColor(0xAA * alpha / 255, 0xB1 * alpha / 255, 0xFF * alpha / 255, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(0xF000F0).setNormal(pose, 0.0F, 0.0F, 1.0F);
         }
     }
 
     // ------------------------------------------------------------------ horses
 
-    /** The vanilla horse model in black with the vanilla armour layer and a pulsing glow of its own colour (additive, full bright). */
+    /**
+     * The vanilla horse model in the vanilla black skin (by reference) with the vanilla armour layer and a full-bright glow mask
+     * of our own, laid out on the 1.21 horse UV: only the parts the original skins colour glow (the Nightmare's ember mane,
+     * tail, hooves and red eyes; the Endersteed's purple eyes), the body stays black.
+     */
     static final class GlowHorseRenderer extends AbstractHorseRenderer<Horse, HorseModel<Horse>> {
-        GlowHorseRenderer(EntityRendererProvider.Context context, int rgb) {
+        GlowHorseRenderer(EntityRendererProvider.Context context, String mask, float flicker) {
             super(context, new HorseModel<>(context.bakeLayer(ModelLayers.HORSE)), 1.1F);
             addLayer(new HorseArmorLayer(this, context.getModelSet()));
-            addLayer(new AuraLayer(this, rgb));
+            addLayer(new AuraLayer(this, SpeciesClient.tex(mask), flicker));
         }
 
         @Override
@@ -188,12 +206,14 @@ public final class SpeciesClientH3 {
     }
 
     static final class AuraLayer extends RenderLayer<Horse, HorseModel<Horse>> {
-        private static final ResourceLocation WHITE = SpeciesClient.tex("aura_white");
-        private final int rgb;
+        private final ResourceLocation mask;
+        private final float flicker;
 
-        AuraLayer(RenderLayerParent<Horse, HorseModel<Horse>> parent, int rgb) {
+        /** {@code mask}: black where nothing glows; {@code flicker}: how far the glow dips (0 = steady). */
+        AuraLayer(RenderLayerParent<Horse, HorseModel<Horse>> parent, ResourceLocation mask, float flicker) {
             super(parent);
-            this.rgb = rgb;
+            this.mask = mask;
+            this.flicker = flicker;
         }
 
         @Override
@@ -202,14 +222,11 @@ public final class SpeciesClientH3 {
             if (horse.isInvisible()) {
                 return;
             }
-            float alpha = 0.22F + 0.1F * (float) Math.sin(ageInTicks * 0.15F);
-            VertexConsumer vc = buffers.getBuffer(RenderType.eyes(WHITE));
+            float level = 1.0F - flicker * (0.5F + 0.5F * (float) Math.sin(ageInTicks * 0.35F));
+            VertexConsumer vc = buffers.getBuffer(RenderType.eyes(mask));
             // the eyes render type adds the colour: dim the colour itself, alpha does nothing in additive blending
-            int r = (int) (((rgb >> 16) & 0xFF) * alpha);
-            int g = (int) (((rgb >> 8) & 0xFF) * alpha);
-            int b = (int) ((rgb & 0xFF) * alpha);
-            int argb = 0xFF000000 | (r << 16) | (g << 8) | b;
-            getParentModel().renderToBuffer(pose, vc, 0xF000F0, OverlayTexture.NO_OVERLAY, argb);
+            int v = (int) (255.0F * level);
+            getParentModel().renderToBuffer(pose, vc, 0xF000F0, OverlayTexture.NO_OVERLAY, 0xFF000000 | (v << 16) | (v << 8) | v);
         }
     }
 }

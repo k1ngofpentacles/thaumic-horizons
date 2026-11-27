@@ -167,3 +167,15 @@ the owner. Voidlings keep their 16-block start and walk to within 2. Permanent g
 ## Release prep (0.11.2)
 
 Dependency minimums set to the tested set (NeoForge 21.1.265, Thaumaturge [1.1.0,1.2), Curios 9.5.1); Forbidden Magic declared optional (>= 0.2.0, for corpus). Fix: the `charnel` plane preset still drew its Flesh from bestia and mortuus, which no longer carry it since the weight shares were removed; it now uses corpus (bestia 36, mortuus 27, corpus 21, the same Flesh as before). First public beta release.
+
+## H3 look pass (0.11.6; replaces 0.11.5)
+
+Ships the art-pass redraws and the H3/H5 look pass, checked as harness pairs against the original (reference harness,
+`--with ThaumicHorizons`): the Guardian Panther wears the vanilla ocelot skin by reference; Taintfeeder, Lunar Wolf,
+Endersteed and Nightmare glows are blended as the original's (glow masks on the 1.21 horse layout: Nightmare ember mane,
+tail and hooves, Endersteed eyes; the Lunar Wolf glow now shows at night on clients); the Familiar's sparkle is small
+and pink; the evanescent block is the original's flat green and no longer darkens what is seen through it; the boats
+draw vanilla's spruce and cherry boat textures with a tint (the drawn textures are gone), and the Thaumium boat draws
+its deck over lava. Deployed 2026-11-27 (0.11.5 archived). Open for the user: the Thaumium boat's rune and the
+panther skin (`docs/design/h3-look-decisions.md` in the workspace). Needs in-game testing: QA chapter `Thaumic Horizons`
+(species, boats, lenses checks).

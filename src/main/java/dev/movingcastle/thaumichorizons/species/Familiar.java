@@ -1,9 +1,10 @@
 package dev.movingcastle.thaumichorizons.species;
 
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.level.Level;
+import org.joml.Vector3f;
 
 /**
  * Original {@code EntityFamiliar}: a cat that traps the aura's vis. Every 10 ticks it adds 1 centivis of each primal with room to
@@ -25,14 +26,19 @@ public class Familiar extends InfusedCat {
         }
     }
 
-    /** Sparkles: the original drew one with 3% chance per rendered frame (about two a second); ten percent a tick is the same rate. */
+    /**
+     * Sparkles: the original drew one with 3% chance per rendered frame (about two a second); ten percent a tick is the same rate.
+     * A small pink mote: the original's sparkle colour 0 is red 0.75-1, green 0.25-0.5, blue 0.75-1 (a vanilla dust particle here).
+     */
     @Override
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide && random.nextFloat() < 0.10F) {
             double angle = random.nextDouble() * Math.PI * 2.0;
-            level().addParticle(ParticleTypes.END_ROD, getX() + getBbWidth() * Math.cos(angle) * 0.5, getY() + getBbHeight() * (random.nextFloat() - 0.1F) * 1.2,
-                    getZ() + getBbWidth() * Math.sin(angle) * 0.5, 0.0, 0.01, 0.0);
+            DustParticleOptions mote = new DustParticleOptions(new Vector3f(0.75F + random.nextFloat() * 0.25F,
+                    0.25F + random.nextFloat() * 0.25F, 0.75F + random.nextFloat() * 0.25F), 1.0F);
+            level().addParticle(mote, getX() + getBbWidth() * Math.cos(angle), getY() + getBbHeight() * (random.nextFloat() - 0.1F) * 1.2,
+                    getZ() + getBbWidth() * Math.sin(angle), 0.0, 0.01, 0.0);
         }
     }
 }

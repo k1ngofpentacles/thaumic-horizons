@@ -152,7 +152,10 @@ public final class SpeciesClient {
         }
     }
 
-    /** Original {@code taintfeeder_eyes.png}: full-bright additive, alpha 0.32 + 0.32 sin(8 degrees per tick of a 45-tick loop). */
+    /**
+     * Original {@code taintfeeder_eyes.png}: full-bright, blended by alpha (GL 770/771, not additive: the sheet covers the whole
+     * pig), alpha 0.32 + 0.32 sin(8 degrees per tick of a 45-tick loop).
+     */
     static final class EyesPulseLayer extends RenderLayer<Pig, PigModel<Pig>> {
         private static final ResourceLocation EYES = tex("taintfeeder_eyes");
 
@@ -167,8 +170,9 @@ public final class SpeciesClient {
                 return;
             }
             float alpha = 0.32F + 0.32F * (float) Math.sin(Math.toRadians((ageInTicks % 45.0F) * 8.0F));
-            VertexConsumer vc = buffers.getBuffer(RenderType.eyes(EYES));
-            getParentModel().renderToBuffer(pose, vc, 0xF000F0, OverlayTexture.NO_OVERLAY, ((int) (alpha * 255.0F) << 24) | 0xFFFFFF);
+            VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(EYES));
+            int a = (int) (Math.max(0.0F, Math.min(1.0F, alpha)) * 255.0F);
+            getParentModel().renderToBuffer(pose, vc, 0xF000F0, OverlayTexture.NO_OVERLAY, (a << 24) | 0xFFFFFF);
         }
     }
 
@@ -186,11 +190,12 @@ public final class SpeciesClient {
             if (pig.isInvisible() || pig.isBaby()) {
                 return;
             }
-            float a = 0.25F + 0.2F * (float) Math.sin(Math.toRadians((ageInTicks % 60.0F) * 6.0F));
+            float a = 0.75F + 0.2F * (float) Math.sin(Math.toRadians((ageInTicks % 60.0F) * 6.0F));
             VertexConsumer vc = buffers.getBuffer(RenderType.eyes(GLOW));
             PoseStack.Pose last = pose.last();
             float y = 0.99F;
-            float h = 0.6F;
+            // wide enough that the halo clears the body (its middle is hidden inside the pig); the original strip's half-size is 2
+            float h = 1.1F;
             quad(vc, last, -h, y - h, 0.0F, h, y + h, 0.0F, a);
             quad(vc, last, 0.0F, y - h, -h, 0.0F, y + h, h, a);
         }
@@ -209,7 +214,8 @@ public final class SpeciesClient {
         }
 
         private static void vertex(VertexConsumer vc, PoseStack.Pose pose, float x, float y, float z, float u, float v, int alpha) {
-            vc.addVertex(pose, x, y, z).setColor(0xAA, 0xB1, 0xFF, alpha).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
+            // the eyes render type adds colour and ignores alpha: the colour itself is dimmed (the texture is premultiplied)
+            vc.addVertex(pose, x, y, z).setColor(0xAA * alpha / 255, 0xB1 * alpha / 255, 0xFF * alpha / 255, 255).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(0xF000F0).setNormal(pose, 0.0F, 1.0F, 0.0F);
         }
     }

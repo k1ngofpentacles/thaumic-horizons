@@ -246,8 +246,8 @@ def glow_px(size=32):
     for y in range(size):
         for x in range(size):
             d = ((x - c) ** 2 + (y - c) ** 2) ** 0.5 / c
-            a = 0 if d >= 1.0 else int(255 * (1.0 - d) ** 2)
-            px.append((255, 255, 255, a))
+            a = 0 if d >= 1.0 else int(255 * (1.0 - d) ** 1.4)
+            px.append((a, a, a, a))  # premultiplied: the eyes render type adds RGB and ignores alpha
     return px
 
 write_png(os.path.join(A, 'textures/entity/taintfeeder_glow.png'), 32, 32, glow_px())
@@ -263,10 +263,51 @@ def moon_px(size=32):
             core = 0.0 if d >= 0.35 else (1.0 - d / 0.35) ** 1.5
             ring = max(0.0, 1.0 - abs(d - 0.62) / 0.07) * 0.55
             a = int(255 * min(1.0, halo * 0.6 + core + ring))
-            px.append((255, 255, 255, a))
+            px.append((a, a, a, a))  # premultiplied, as above
     return px
 
 write_png(os.path.join(A, 'textures/entity/lunar_glow.png'), 32, 32, moon_px())
-# a plain white sheet: the additive glow of the Endersteed and the Nightmare is drawn over the horse model with it
-write_png(os.path.join(A, 'textures/entity/aura_white.png'), 64, 64, [(255, 255, 255, 255)] * (64 * 64))
+
+# Glow masks for the two horses, on the 1.21 horse UV (64 x 64; vanilla HorseModel boxes: mane texOffs 56,36 2x16x2, tail 42,36
+# 3x14x4, legs 48,21 4x11x4, eye pixels of the head's side faces at 3,21 and 16,21). Our own art in the art kit's ramps; black =
+# no glow (the eyes render type adds RGB). They stand in for what the original 128 x 128 skins paint on a black horse: the
+# Nightmare's burning mane, tail and hooves and red eyes, the Endersteed's purple eyes.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'art-style'))
+from artkit import tone as kit_tone
+
+def _flick(x, y, s):
+    return ((x * 73856093) ^ (y * 19349663) ^ (s * 83492791)) % 97 / 97.0
+
+def horse_glow(kind):
+    px = [(0, 0, 0, 0)] * (64 * 64)
+    def put(x, y, material, i):
+        px[y * 64 + x] = kit_tone(material, i)[:3] + (255,)
+    if kind == 'endersteed':
+        for x in (3, 16):
+            put(x, 21, 'rift_glass', 4)
+        return px
+    for x in (3, 16):
+        put(x, 21, 'blood', 4)
+    for y in range(36, 54):          # mane: bright at the crest, flecked, darker toward the withers
+        for x in range(56, 64):
+            t = 5 if y < 40 else (4 if y < 47 else 3)
+            put(x, y, 'ember', t - (1 if _flick(x, y, 3) < 0.3 else 0))
+    for y in range(36, 54):          # tail: hot at the dock, cooling to a dark tip
+        for x in range(42, 56):
+            t = 5 if y < 42 else (4 if y < 46 else (3 if y < 50 else 2))
+            put(x, y, 'ember', t - (1 if _flick(x, y, 7) < 0.3 else 0))
+    for x in range(48, 64):          # hooves: the bottom row of every leg face, and the sole
+        put(x, 35, 'ember', 4)
+        if _flick(x, 34, 5) < 0.5:
+            put(x, 34, 'ember', 2)
+    for y in range(21, 25):
+        for x in range(56, 60):
+            put(x, y, 'ember', 3)
+    return px
+
+write_png(os.path.join(A, 'textures/entity/nightmare_glow.png'), 64, 64, horse_glow('nightmare'))
+write_png(os.path.join(A, 'textures/entity/endersteed_glow.png'), 64, 64, horse_glow('endersteed'))
+_stale = os.path.join(A, 'textures/entity/aura_white.png')   # the old whole-body glow sheet
+if os.path.exists(_stale):
+    os.remove(_stale)
 print('H3-1 species data done')
