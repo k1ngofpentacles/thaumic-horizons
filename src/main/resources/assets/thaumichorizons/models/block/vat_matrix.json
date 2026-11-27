@@ -1,7 +1,7 @@
 {
   "textures": {
-    "0": "thaumichorizons:block/matrix_cube",
-    "particle": "thaumichorizons:block/matrix_cube"
+    "0": "thaumaturge:block/arcane_stone_1",
+    "particle": "thaumaturge:block/arcane_stone_1"
   },
   "elements": [
     {

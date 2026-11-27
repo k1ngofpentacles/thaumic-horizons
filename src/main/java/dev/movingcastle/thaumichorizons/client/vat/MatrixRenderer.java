@@ -18,11 +18,11 @@ import net.minecraft.util.RandomSource;
 
 /**
  * The Modified Runic Matrix (original {@code TileVatMatrixRender}): eight small cubes round the centre that turn with the
- * ritual's wind-up and jitter with its instability, under a pulsing purple glow of the same cubes. The textures are our own,
+ * ritual's wind-up and jitter with its instability, under a pulsing purple glow of the same cubes. The cubes use the host arcane stone by reference; the glow texture is our own,
  * not Thaumcraft's {@code infuser.png}.
  */
 public final class MatrixRenderer implements BlockEntityRenderer<VatMatrixBlockEntity> {
-    private static final ResourceLocation CUBE = ThaumicHorizons.id("textures/block/matrix_cube.png");
+    private static final ResourceLocation CUBE = ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/block/arcane_stone_1.png");
     private static final ResourceLocation GLOW = ThaumicHorizons.id("textures/block/matrix_glow.png");
     private static final float HALF = 0.13F;
     private static final float OFFSET = 0.25F;

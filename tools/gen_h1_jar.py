@@ -40,14 +40,12 @@ infusion('focus_containment', 'focus_containment', [('vacuos', 32), ('vinculum',
           it('minecraft:iron_bars')], 6, None, result_obj=focus_result('focus_containment', preset))
 
 # ---------------------------------------------------------------- jar: block, item, loot
-JAR_BODY = {'from': [3, 0, 3], 'to': [13, 12, 13], 'faces': {d: {'texture': '#glass'} for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
-JAR_LID = {'from': [5, 12, 5], 'to': [11, 14, 11], 'faces': {d: {'texture': '#lid'} for d in ('north', 'south', 'east', 'west', 'up', 'down')}}
-w(f'assets/{NS}/models/block/soul_jar.json', {
-    'parent': 'minecraft:block/block', 'render_type': 'minecraft:translucent',
-    'textures': {'glass': f'{NS}:block/soul_jar_glass', 'lid': f'{NS}:block/soul_jar_lid', 'particle': f'{NS}:block/soul_jar_glass'},
-    'elements': [JAR_BODY, JAR_LID]})
+# H-1/UT-8 (host assets, 0.11.8): the glass jar is the host's own model, by resource location (geometry, translucent render type, display
+# transforms and the jar_side / jar_top / jar_bottom textures all come from Thaumaturge; nothing of it is bundled). The creature and the
+# soul wisp are drawn by SoulJarRenderer inside it. The item model is the block model: the creature is not drawn on the item.
+w(f'assets/{NS}/models/block/soul_jar.json', {'parent': f'{T}:block/jar_normal'})
 block_state_simple('soul_jar')
-w(f'assets/{NS}/models/item/soul_jar.json', {'parent': f'{NS}:block/soul_jar'})
+w(f'assets/{NS}/models/item/soul_jar.json', {'parent': f'{T}:block/jar_normal'})
 # The filled jar drops itself carrying the creature (component copied from the block entity); wand release removes the block with no drop.
 w(f'data/{NS}/loot_table/blocks/soul_jar.json', {
     'type': 'minecraft:block', 'random_sequence': f'{NS}:blocks/soul_jar',
@@ -56,37 +54,7 @@ w(f'data/{NS}/loot_table/blocks/soul_jar.json', {
                    {'function': 'minecraft:copy_components', 'source': 'block_entity', 'include': [f'{NS}:critter']}]}]}]})
 add_item_aspects('soul_jar', [('vitreus', 2), ('vinculum', 2)])
 
-# ---------------------------------------------------------------- art (all drawn here)
-def noise(x, y, s):
-    return ((x * 73856093) ^ (y * 19349663) ^ (s * 83492791)) % 97 / 97.0
-
-def glass():
-    px = []
-    for y in range(16):
-        for x in range(16):
-            edge = x in (0, 15) or y in (0, 15)
-            a = 150 if edge else 64
-            c = (200, 235, 245) if edge else (165, 205, 225)
-            if not edge and x in (3, 4) and 2 <= y <= 12:
-                c, a = (245, 252, 255), 120       # a highlight down the left
-            if not edge and x == 12 and 3 <= y <= 11:
-                c, a = (110, 150, 175), 90        # a shade down the right
-            px.append((c[0], c[1], c[2], a))
-    return px
-
-def lid():
-    px = []
-    for y in range(16):
-        for x in range(16):
-            n = noise(x, y, 5)
-            base = (126, 88, 56) if (x + y) % 5 else (112, 76, 48)
-            k = 0.88 + 0.24 * n
-            px.append((int(base[0] * k), int(base[1] * k), int(base[2] * k), 255))
-    return px
-
-write_png(os.path.join(A, 'textures/block/soul_jar_glass.png'), 16, 16, glass())
-write_png(os.path.join(A, 'textures/block/soul_jar_lid.png'), 16, 16, lid())
-
+# ---------------------------------------------------------------- art (the glass and lid are the host jar now; the flash below is drawn here)
 # the jarring flash: 16 frames of a three-armed swirl (frame f turns by f/16 of an arm gap, so the loop is seamless)
 SIZE = 32
 frames = []

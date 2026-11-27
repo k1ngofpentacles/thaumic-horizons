@@ -34,6 +34,8 @@ public final class ToolsClient {
         event.register(THTools.INJECTOR_MENU.get(), InjectorScreen::new);
     }
 
+    private static final int BLOOD_TINT = 0xFFEC4A50;
+
     /** The blast phial's liquid layer (tint 1) is grey art tinted by the potion colour (red when absent, like the injection). */
     @SubscribeEvent
     public static void itemColours(RegisterColorHandlersEvent.Item event) {
@@ -42,5 +44,7 @@ public final class ToolsClient {
             if (tintIndex != 1) return 0xFFFFFFFF;
             return contents != null && contents.customColor().isPresent() ? 0xFF000000 | contents.customColor().get() : 0xFFFF0000;
         }, THTools.BLAST_PHIAL.get());
+        // the Blood Phial's overlay (host phial_overlay, grey) is tinted a blood red: its old own liquid layer averaged (175, 55, 59)
+        event.register((stack, tintIndex) -> tintIndex == 1 ? BLOOD_TINT : 0xFFFFFFFF, THTools.BLAST_PHIAL_BLOOD.get());
     }
 }

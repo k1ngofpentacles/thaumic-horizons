@@ -136,25 +136,12 @@ def golem_powder():
     strip(frames, item_png('golem_powder'))
 
 
-# ---------------------------------------------------------------- blast phials: the host phial (referenced) with our own liquid layer
+# ---------------------------------------------------------------- blast phials: the host phial and its animated overlay, both by reference
 def phial_liquid(grey):
-    c = Canvas(16, 16)
-    if grey:
-        liq, liq_d, liq_h = hx('d6d6d6'), hx('9c9c9c'), hx('ffffff')
-    else:
-        liq, liq_d, liq_h = hx('b02a30'), hx('6e1519'), hx('e8666a')
-    for y in range(8, 14):
-        for x in range(5, 11):
-            c.set(x, y, liq_h if (x == 6 and y > 8) else (liq_d if x >= 9 else liq))
-    for x in range(5, 11):
-        c.set(x, 8, liq_h)
-    name = 'blast_phial_liquid' if grey else 'blast_phial_blood_liquid'
-    c.save('item/%s.png' % name)
-    # tintindex 1 on the grey liquid (ToolsClient colours it by the potion); the blood one is plain
-    layer1 = {'layer1': '%s:item/%s' % (NS, name)}
-    for item in (('blast_phial',) if grey else ('blast_phial_blood',)):
-        w('assets/%s/models/item/%s.json' % (NS, item), {'parent': 'minecraft:item/generated',
-            'textures': dict({'layer0': 'thaumaturge:item/phial'}, **layer1)})
+    # layer1 is the host phial_overlay (tint index 1: ToolsClient colours it by the potion, and the blood one a fixed blood red)
+    item = "blast_phial" if grey else "blast_phial_blood"
+    w("assets/%s/models/item/%s.json" % (NS, item), {"parent": "minecraft:item/generated",
+        "textures": {"layer0": "thaumaturge:item/phial", "layer1": "thaumaturge:item/phial_overlay"}})
 
 
 # chocolate bar: a moulded bar of squares, held on the diagonal, its foil wrapper peeled back from the top-right half

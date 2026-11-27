@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.blockentity.BeaconRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -49,8 +48,20 @@ public final class SoulMachineRenderers {
         pose.translate(x, y, z);
         pose.mulPose(Axis.YP.rotationDegrees(yawDegrees));
         pose.mulPose(Axis.XP.rotationDegrees(180.0F));
-        pose.scale(scale, scale, scale);
-        SoulModels.draw(SoulModels.brain, pose, buffers, RenderType.entityCutoutNoCull(SoulModels.BRAIN_TEX), light);
+        if (SoulModels.HOST_BRAIN) {
+            // the host BrainModel (13 x 7 x 14 px) at 0.6 of our scale, pivot at its brain part, as the host's JarBrainRenderer.poseBrain
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F));   // XP 180 (above) then YP 180 = the host's ZP 180 flip
+            float s = scale * 0.6F;
+            pose.scale(s, s, s);
+            pose.translate(0.0F, -0.9375F, 0.0F);
+            var brainModel = SoulModels.hostBrain();
+            brainModel.setupAnim(System.currentTimeMillis() / 50.0F, 0.0F);
+            brainModel.root.render(pose, buffers.getBuffer(RenderType.entityCutout(SoulModels.HOST_BRAIN_TEX)), light,
+                    net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY);
+        } else {
+            pose.scale(scale, scale, scale);
+            SoulModels.draw(SoulModels.brain, pose, buffers, RenderType.entityCutoutNoCull(SoulModels.BRAIN_TEX), light);
+        }
         pose.popPose();
     }
 
@@ -63,7 +74,7 @@ public final class SoulMachineRenderers {
         drawBrain(pose, buffers, light, 0.5, 0.42 + bob, 0.5, yawDegrees, 0.6F);
         pose.pushPose();
         SoulModels.begin(pose);
-        SoulModels.draw(SoulModels.inspiratronBrine, pose, buffers, RenderType.entityTranslucent(SoulModels.BRINE_TEX), light);
+        SoulModels.draw(SoulModels.inspiratronBrine, pose, buffers, com.leclowndu93150.thaumaturge.client.render.TTRenderTypes.entityTranslucentNoDepthWrite(SoulModels.BRINE_TEX), light);
         SoulModels.draw(SoulModels.inspiratronJar, pose, buffers, RenderType.entityTranslucent(SoulModels.INSPIRATRON_TEX), light);
         pose.popPose();
     }
@@ -78,7 +89,7 @@ public final class SoulMachineRenderers {
         drawBrain(pose, buffers, light, 0.7, 0.3, 0.5, -spin, 0.55F);
         pose.pushPose();
         SoulModels.begin(pose);
-        SoulModels.draw(SoulModels.soulforgeBrine, pose, buffers, RenderType.entityTranslucent(SoulModels.BRINE_TEX), light);
+        SoulModels.draw(SoulModels.soulforgeBrine, pose, buffers, com.leclowndu93150.thaumaturge.client.render.TTRenderTypes.entityTranslucentNoDepthWrite(SoulModels.FORGE_BRINE_TEX), light);
         pose.popPose();
         for (int i = 0; i < souls; i++) {
             float angle = time * 0.2F + i * Mth.TWO_PI / souls;
@@ -145,13 +156,17 @@ public final class SoulMachineRenderers {
             long time = be.getLevel() == null ? 0L : be.getLevel().getGameTime();
             boolean forging = be.forging();
             float t = time + partial;
-            if (forging && be.getLevel() != null && be.lastFx != time) {
-                be.lastFx = time;
-                BlockPos p = be.getBlockPos();
-                be.getLevel().addParticle(ParticleTypes.ELECTRIC_SPARK, p.getX() + 0.5 + (be.getLevel().random.nextDouble() - 0.5) * 0.6,
-                        p.getY() + 0.3, p.getZ() + 0.5 + (be.getLevel().random.nextDouble() - 0.5) * 0.6, 0.0, 0.05, 0.0);
-            }
             drawSoulforge(pose, buffers, light, t * (forging ? 12.0F : 2.0F), be.souls(), t);
+            if (forging) {
+                // original TileSoulforgeRender: a lightning ring at each top corner, facing the camera, scale 0.2 (half-size)
+                int frame = LightningRing.frame(t, be.getBlockPos());
+                for (int i = 0; i < 4; i++) {
+                    pose.pushPose();
+                    pose.translate((i & 1) == 0 ? 0.025 : 0.975, 0.75, (i & 2) == 0 ? 0.025 : 0.975);
+                    LightningRing.draw(pose, buffers, 0.2F, frame);
+                    pose.popPose();
+                }
+            }
         }
     }
 

@@ -41,8 +41,6 @@ public final class SoulforgeBlockEntity extends BlockEntity implements ISoulRece
     private int souls;
     private int essentia;
     private int forging;
-    /** Client only: game time of the last spark spawned by the renderer. */
-    public long lastFx;
 
     public SoulforgeBlockEntity(BlockPos pos, BlockState state) {
         super(THBlocks.SOULFORGE_BLOCK_ENTITY.get(), pos, state);

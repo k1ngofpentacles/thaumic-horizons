@@ -29,6 +29,8 @@ import org.joml.Vector3f;
 public final class RecombinatorClient {
     private static final ResourceLocation TEX = ThaumicHorizons.id("textures/block/recombinator.png");
     private static final float TEX_SIZE = 64.0F;
+    /** PROVISIONAL(chief look review): the ring's half-size in blocks (original renderFacingQuad scale 1.5). */
+    private static final float RING_HALF = 0.75F;
 
     private RecombinatorClient() {
     }
@@ -43,6 +45,11 @@ public final class RecombinatorClient {
         }
 
         @Override
+        public net.minecraft.world.phys.AABB getRenderBoundingBox(RecombinatorBlockEntity be) {
+            return new net.minecraft.world.phys.AABB(be.getBlockPos()).inflate(RING_HALF);
+        }
+
+        @Override
         public void render(RecombinatorBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
             float t = (be.getLevel() == null ? 0L : be.getLevel().getGameTime()) + partial;
             float motion = Mth.sin(t / 8.0F) * 2.0F * be.warmth();
@@ -52,6 +59,16 @@ public final class RecombinatorClient {
             VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(TEX));
             // model pixels -> block pixels: x + 8, y - 8, z + 8 (the original translated by 0.5, -0.5, 0.5 and did not flip)
             box(vc, pose.last().pose(), 6.0F, 6.0F + motion, 6.0F, 4, 4, 4, 0, 20, light);
+            if (be.isActive() && be.warmth() > 0.5F) {
+                // original TileRecombinatorRender: a lightning ring (host texture, by reference), facing the camera. The original drew it
+                // inside the block's own translate and then moved by the world position again, so the quad (half-size 1.5 at y + 1.5 +
+                // 0.2 sin) landed at twice the camera's distance on the line through the block's centre: what players saw is a ring
+                // 1.5 blocks across on the centre of the block, bobbing 0.1 (look pass, chief, 2026-11-27)
+                pose.pushPose();
+                pose.translate(0.5, 0.5 + 0.1 * Mth.sin(t / 8.0F), 0.5);
+                LightningRing.draw(pose, buffers, RING_HALF, LightningRing.frame(t, be.getBlockPos()));
+                pose.popPose();
+            }
         }
     }
 

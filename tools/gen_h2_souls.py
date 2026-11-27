@@ -77,7 +77,7 @@ copy_from_jar({
     'textures/models/soulsieve.png': 'model/soulsieve.png', 'textures/models/inspiratron.png': 'model/inspiratron.png',
     'textures/models/soulforge.png': 'model/soulforge.png', 'textures/models/soulbeacon.png': 'model/soulbeacon.png',
     'textures/models/corpseeffigy.png': 'model/corpseeffigy.png', 'textures/models/corpseeffigyrevived.png': 'model/corpseeffigyrevived.png',
-    'textures/misc/soul.png': 'entity/soul.png',
+    'textures/misc/soul.png': 'entity/soul.png', 'textures/models/jarbrine2.png': 'model/soulforge_brine.png',
     'textures/gui/guisieve.png': 'gui/soul_sieve.png', 'textures/gui/guiinspiratron.png': 'gui/inspiratron.png',
     'textures/items/amuletmirror.png': 'item/mirrored_amulet.png'})
 
@@ -96,18 +96,7 @@ def brain_tex():
             px.append((min(255, int(222 * k)), min(255, int(150 * k)), min(255, int(160 * k)), 255))
     return px
 
-def brine_tex():
-    """64 x 32: translucent green-grey brine with a few lighter flecks."""
-    px = []
-    for y in range(32):
-        for x in range(64):
-            n = noise(x, y, 23)
-            a = 150 + int(30 * n)
-            px.append((int(80 + 40 * n), int(150 + 40 * n), int(120 + 30 * n), a))
-    return px
-
 write_png(os.path.join(A, 'textures/model/brain.png'), 32, 24, brain_tex())
-write_png(os.path.join(A, 'textures/model/brine.png'), 64, 32, brine_tex())
 
 def fragment_icon():
     """16 x 16: a torn scrap of parchment with a violet glow in it."""

@@ -190,3 +190,16 @@ New block `balanced_crystal_cluster` (cross-lane decision with Gadomancy, `g1-ba
 Crystal Wand entry, light 7, primal sparks, drops one essentia crystal of each primal, crafted only. The Inert Crystal
 Wand now takes it (as the original's mixed cluster). Full pack run 668/668. Deployed 2026-11-27 (0.11.6 archived).
 Needs in-game testing: QA checks `panther_gravekeeper`, `boats`, `balanced_crystal_cluster`, `crystal_wand`.
+
+## Host assets (0.11.8; replaces 0.11.7)
+
+Brief `docs/agents/briefs/h-host-assets.md` (workspace), user decision 2026-11-27 (`docs/design/host-assets-decisions.md`): Thaumaturge assets by resource location first.
+- Soul jar block and item models: parent `thaumaturge:block/jar_normal` (our glass and lid PNGs deleted). `SoulJarRenderer` still draws the creature or wisp inside.
+- Lightning ring (host `textures/effect/lightning_ring.png`, 16 frames by V, `TTRenderTypes.entityAdditiveEmissive`) via `client/LightningRing`: four rings at the Soulforge top corners while forging (half-size 0.2), one on the Recombinator while active and warmed up: half-size `RING_HALF` 0.75 at the block centre, bobbing 0.1 (look pass: the original's 1.5 quad was drawn inside the block translate, so players saw it at twice the distance, 1.5 blocks across). The vanilla spark particles at both are gone; the Recombinator keeps its node-beam sparks.
+- Brine: Inspiratron uses the host `jarbrine.png`, the Soulforge the original Horizons `jarbrine2.png` (`textures/model/soulforge_brine.png`), both `entityTranslucentNoDepthWrite`. Brain: the host `BrainModel` with `brain2.png` by reference (look pass: kept; `SoulModels.HOST_BRAIN`); our `brain.png` and mesh are unused and go in the close-out.
+- Blast phials: layer1 is the host animated `phial_overlay` (potion tint on the Blast Phial, a fixed blood-red tint `0xEC4A50` on the Blood Phial); our two liquid PNGs deleted.
+- Vat matrix: cubes use the host `arcane_stone_1`; `matrix_glow.png` is a separate purple glow, kept.
+- Voidling: drawn on the host `CopperGolemRig` (GOLEM layer) with `GolemProperties.createDefault()` and the host animation; skin is the host copper golem recoloured to the original palette with the host eye pixels painted black (user, 2026-11-27: "Just make the voidlings eyes black"); no eyes layer, no glow. Size is the host golem's (drawn at 0.6, the same 0.4 x 0.9 hitbox as a host golem): a deviation, smaller than the original's Voidling, by the uniform-type rule (user, 2026-11-27: keep host size). Powder golems keep their block-built size. The old cuboid renderer and 64x72 sheet are removed. The voidling no longer shows the crack overlay. Powder golems unchanged.
+- Test class `HorizonsHostAssetTests` (batch `horizons_host_assets`).
+
+Needs in-game testing: the look of all of the above (shots only so far).

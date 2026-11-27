@@ -89,24 +89,7 @@ for n in ['quicksilver_limbs', 'thaumium_claws', 'awakened_blood', 'diamondflesh
     gen(f'infusion_{n}')
 gen('vat_dummy')
 
-# Modified Runic Matrix cube texture: carved grey stone with a bevel and an engraved rune cross, as the original cubes (original art, not Thaumcraft's infuser.png).
-def cube_px():
-    px = []
-    for y in range(16):
-        for x in range(16):
-            edge = min(x, y, 15 - x, 15 - y)
-            if edge == 0:
-                c = (150, 150, 156, 255)
-            elif edge == 1:
-                c = (104, 104, 110, 255)
-            else:
-                c = (126, 126, 132, 255) if (x + y) % 3 else (118, 118, 124, 255)
-            if (x in (7, 8) and 3 <= y <= 12) or (y in (7, 8) and 3 <= x <= 12):
-                c = (44, 44, 52, 255)
-            if x in (7, 8) and y in (7, 8):
-                c = (30, 30, 38, 255)
-            px.append(c)
-    return px
+# Modified Runic Matrix: the cubes are the host's arcane stone by reference (the original used Thaumcraft's arcane_stone); the purple glow pass is our own.
 
 def glow_px():
     px = []
@@ -117,10 +100,9 @@ def glow_px():
             px.append((204, 26, 255, a))
     return px
 
-write_png(os.path.join(A, 'textures/block/matrix_cube.png'), 16, 16, cube_px())
 write_png(os.path.join(A, 'textures/block/matrix_glow.png'), 16, 16, glow_px())
 w(f'assets/{NS}/models/block/vat_matrix.json', {
-    'textures': {'0': f'{NS}:block/matrix_cube', 'particle': f'{NS}:block/matrix_cube'},
+    'textures': {'0': f'{T}:block/arcane_stone_1', 'particle': f'{T}:block/arcane_stone_1'},
     'elements': [box([4, 2, 4], [12, 10, 12], '#0')]})
 block_state_simple('vat_matrix')
 w(f'assets/{NS}/models/item/vat_matrix.json', {'parent': f'{NS}:block/vat_matrix'})

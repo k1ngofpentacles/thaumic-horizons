@@ -2,6 +2,6 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "thaumaturge:item/phial",
-    "layer1": "thaumichorizons:item/blast_phial_blood_liquid"
+    "layer1": "thaumaturge:item/phial_overlay"
   }
 }

@@ -104,12 +104,8 @@ public final class RecombinatorBlockEntity extends BlockEntity {
         return level.getBlockEntity(pos.below()) instanceof BlockEntityNode n && !n.isEnergized() ? n : null;
     }
 
-    /** Vanilla electric sparks round the hanging pearl; when a node is below, a few more drift down to it (the original's beam). */
+    /** When a node is below, a few electric sparks drift down to it (the original's beam). The ring round the pearl is drawn by the renderer. */
     private void sparks(Level level, BlockPos pos) {
-        double x = pos.getX() + 0.5 + (level.random.nextDouble() - 0.5) * 0.3;
-        double z = pos.getZ() + 0.5 + (level.random.nextDouble() - 0.5) * 0.3;
-        level.addParticle(ParticleTypes.ELECTRIC_SPARK, x, pos.getY() + 0.55, z, (level.random.nextDouble() - 0.5) * 0.08, (level.random.nextDouble() - 0.3) * 0.08,
-                (level.random.nextDouble() - 0.5) * 0.08);
         if (node(level, pos) != null) {
             level.addParticle(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.2, pos.getZ() + 0.5, 0.0, -0.12, 0.0);
         }
