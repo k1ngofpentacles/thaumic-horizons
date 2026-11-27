@@ -50,3 +50,11 @@ type = "optional"
 versionRange = "[2.0.3-thaumaturge.0.2.0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# Optional: with Gadomancy present, its Infusion Claw can start a vat infusion (compat/gadomancy; no Gadomancy class loads without it).
+[[dependencies.thaumichorizons]]
+modId = "gadomancy"
+type = "optional"
+versionRange = "[0.10.0,)"
+ordering = "AFTER"
+side = "BOTH"

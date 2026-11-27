@@ -22,7 +22,7 @@ import org.joml.Quaternionf;
  * The original soul machine models, rebuilt from the decompiled {@code ModelSoulSieve}, {@code ModelInspiratron},
  * {@code ModelSoulforge} and {@code ModelSoulBeacon} box tables (same offsets, sizes and texture offsets; each group keeps the texture
  * size the original gave it). The 1.7.10 renderers drew them upside down and flipped 180 degrees about X at (x + 0.5, y + 1.5,
- * z + 0.5): {@link #begin} does the same. The brain and the brine are drawn here with our own art (the originals were Thaumcraft's).
+ * z + 0.5): {@link #begin} does the same. The brain and the brine are the host's (Thaumaturge) model and textures, by reference.
  */
 public final class SoulModels {
     private SoulModels() {
@@ -73,14 +73,11 @@ public final class SoulModels {
     public static final ResourceLocation INSPIRATRON_TEX = tex("inspiratron");
     public static final ResourceLocation SOULFORGE_TEX = tex("soulforge");
     public static final ResourceLocation BEACON_TEX = tex("soulbeacon");
-    public static final ResourceLocation BRAIN_TEX = tex("brain");
     /** Host jar brine (same box as inspiratronBrine), by reference. */
     public static final ResourceLocation BRINE_TEX = ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/entity/jarbrine.png");
     /** The original Horizons jarbrine2.png (LGPL), for the Soulforge: its own, not Thaumcraft's. */
     public static final ResourceLocation FORGE_BRINE_TEX = tex("soulforge_brine");
     public static final ResourceLocation HOST_BRAIN_TEX = ResourceLocation.fromNamespaceAndPath("thaumaturge", "textures/entity/brain2.png");
-    /** The host BrainModel with brain2.png, by reference (look pass, chief, 2026-11-27: kept); false brings back our own mesh (brain.png). */
-    public static final boolean HOST_BRAIN = true;
     private static com.leclowndu93150.thaumaturge.client.model.entity.BrainModel hostBrain;
 
     /** The host brain, baked once from the entity model set (its layer is registered by Thaumaturge). */
@@ -97,7 +94,6 @@ public final class SoulModels {
     public static ModelPart soulforgeBody;
     public static ModelPart soulforgeBrine;
     public static ModelPart beacon;
-    public static ModelPart brain;
 
     /** Built lazily on the client (the baked parts need no registered layers). */
     public static synchronized void init() {
@@ -126,9 +122,6 @@ public final class SoulModels {
                 b(48, 0, 6, 12, -1, 2, 1, 2), b(48, 0, -8, 12, -1, 2, 1, 2), b(48, 0, -1, 12, -8, 2, 1, 2), b(48, 0, -1, 12, 6, 2, 1, 2),
                 b(48, 8, -1, 8, -8, 2, 4, 1), b(48, 8, -1, 8, 7, 2, 4, 1), b(48, 16, 7, 8, -1, 1, 4, 2), b(48, 16, -8, 8, -1, 1, 4, 2),
                 b(48, 48, 3, 8, -1, 4, 1, 2), b(48, 48, -7, 8, -1, 4, 1, 2), b(0, 48, -1, 8, -7, 2, 1, 4), b(0, 48, -1, 8, 3, 2, 1, 4));
-        // our own brain: two lobes and a stem (the original used Thaumcraft's model)
-        brain = build(32, 24,
-                b(0, 0, -4.5F, -3, -3, 4, 3, 6), b(0, 9, 0.5F, -3, -3, 4, 3, 6), b(0, 18, -1, 0, -1, 2, 2, 2));
     }
 
     // ---------------------------------------------------------------- the soul sprite

@@ -1,7 +1,7 @@
 """H2 cycle 1 (lane A): the soul machines (Soul Sieve, Inspiratron, Soulforge, Soul Beacon), Knowledge Fragment, Corpse Effigy, Mirrored
 Amulet, Lost Soul spawn egg. Writes research entries (original grid cells), infusion recipes (TC4 amounts kept, instability /2.5), block
 and item models, blockstates, loot tables, the Curios necklace tag, and art: original textures copied from the Horizons jar (LGPL),
-everything Thaumcraft-derived drawn new (brain, brine, fragment icon). Run from the module root via gen_all.py (after gen_h1_jar.py).
+everything Thaumcraft-derived drawn new (fragment icon; the brain and brine are the host's, by reference). Run from the module root via gen_all.py (after gen_h1_jar.py).
 Lang: lang_h2_souls.py.
 
 TC4 -> Thaumaturge aspects used: SOUL spiritus, TRAP vinculum, EARTH terra, EXCHANGE permutatio, HEAL victus, MIND cognitio,
@@ -84,19 +84,6 @@ copy_from_jar({
 # ---------------------------------------------------------------- art drawn here (the originals were Thaumcraft-derived or its model's)
 def noise(x, y, s):
     return ((x * 73856093) ^ (y * 19349663) ^ (s * 83492791)) % 97 / 97.0
-
-def brain_tex():
-    """32 x 24: pink brain with darker creases (the box unwraps of three boxes; every texel the same family of colours)."""
-    px = []
-    for y in range(24):
-        for x in range(32):
-            n = noise(x, y, 11)
-            crease = 0.78 if (x * 3 + y * 5) % 7 in (0, 1) else 1.0
-            k = (0.86 + 0.28 * n) * crease
-            px.append((min(255, int(222 * k)), min(255, int(150 * k)), min(255, int(160 * k)), 255))
-    return px
-
-write_png(os.path.join(A, 'textures/model/brain.png'), 32, 24, brain_tex())
 
 def fragment_icon():
     """16 x 16: a torn scrap of parchment with a violet glow in it."""

@@ -110,6 +110,10 @@ public final class THLens {
         event.enqueueWork(() -> {
             DispenserBlock.registerBehavior(GREATWOOD_BOAT_ITEM.get(), new ArcaneBoatItem.Dispense(GREATWOOD_BOAT));
             DispenserBlock.registerBehavior(THAUMIUM_BOAT_ITEM.get(), new ArcaneBoatItem.Dispense(THAUMIUM_BOAT));
+            // soft dependency: the vat as an Infusion Claw target; the compat class is not resolved without Gadomancy
+            if (net.neoforged.fml.ModList.get().isLoaded("gadomancy")) {
+                dev.movingcastle.thaumichorizons.compat.gadomancy.GadomancyCompat.init();
+            }
         });
     }
 }

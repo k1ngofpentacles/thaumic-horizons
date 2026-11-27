@@ -203,3 +203,7 @@ Brief `docs/agents/briefs/h-host-assets.md` (workspace), user decision 2026-11-2
 - Test class `HorizonsHostAssetTests` (batch `horizons_host_assets`).
 
 Needs in-game testing: the look of all of the above (shots only so far).
+
+## Claw target and brain cleanup (0.11.9)
+
+Brief `docs/agents/briefs/h-claw-vat.md`. With Gadomancy 0.10.0+ loaded, `compat/gadomancy/VatClawTarget` (registered from `GadomancyCompat.init()` in common setup, guarded by `ModList.isLoaded`) lets an Infusion Claw start a vat infusion (vis-costing; working while the vat is neither curative nor standing by; instability `ceil(x * 0.5)` added uncapped). Deviation (user, 2026-11-27): the ritual's starter is the claw's owner, so a claw-made Instilled Loyalty creature obeys them; the original used the fake player (it obeyed nobody). `VatBlockEntity.startInfusion(level, player, starter)` is the new overload. Cleanup: our unused brain mesh, `BRAIN_TEX`, `HOST_BRAIN` and `textures/model/brain.png` are removed (the host brain stays; the `brain` block and item stay).

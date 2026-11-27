@@ -832,8 +832,16 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
      * the player has its research and the creature lacks the infusion. Returns whether it started.
      */
     public boolean startInfusion(ServerLevel level, ServerPlayer player) {
+        return startInfusion(level, player, player.getUUID());
+    }
+
+    /**
+     * As {@link #startInfusion(ServerLevel, ServerPlayer)}, with the research checked on {@code player} and the ritual's starter
+     * (whose Instilled Loyalty the creature gets) given apart: a Gadomancy Infusion Claw clicks with a fake player and passes its owner.
+     */
+    public boolean startInfusion(ServerLevel level, ServerPlayer player, UUID starter) {
         if (mode == MODE_STANDBY) {
-            return startSelfInfusion(level, player);
+            return startSelfInfusion(level, player, starter);
         }
         if (mode != MODE_CURATIVE || occupantPlayer != null || !hasMatrix(level)) {
             return false;
@@ -884,7 +892,7 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         for (int i = 0; i < found.components().size(); i++) {
             r.remaining.add(i);
         }
-        r.starter = player.getUUID();
+        r.starter = starter;
         ritual = r;
         mode = MODE_INFUSION;
         tank.clear();
@@ -892,6 +900,15 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         level.playSound(null, worldPosition, TTSounds.CRAFTSTART.get(), SoundSource.BLOCKS, 0.5F, 1.0F);
         sync();
         return true;
+    }
+
+    /** Adds to the running ritual's instability, uncapped (original Gadomancy claw: {@code vat.instability += ceil(x * 0.5)}); nothing without a ritual. */
+    public void addRitualInstability(int amount) {
+        if (ritual != null) {
+            ritual.instability += amount;
+            setChanged();
+            sync();
+        }
     }
 
     // ---- self-infusion (H4): the ritual on the standby effigy; same cycle, the effigy's health is what suffers
@@ -910,7 +927,7 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
      * A wand strikes the matrix over a vat standing by (original {@code TileVat.startCraft}, mode 4): the self-infusion whose
      * ingredients lie on the pedestals begins, if the player has its research, the infusion is not stored yet and a slot is free.
      */
-    private boolean startSelfInfusion(ServerLevel level, ServerPlayer player) {
+    private boolean startSelfInfusion(ServerLevel level, ServerPlayer player, UUID starter) {
         if (mode != MODE_STANDBY || hasOccupant() || !hasMatrix(level) || !holdsSelfInfusion(0)) {   // 0 = a free slot
             return false;
         }
@@ -940,7 +957,7 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         for (int i = 0; i < found.components().size(); i++) {
             r.remaining.add(i);
         }
-        r.starter = player.getUUID();
+        r.starter = starter;
         ritual = r;
         mode = MODE_INFUSION;
         tank.clear();
