@@ -31,7 +31,7 @@ side = "BOTH"
 [[dependencies.thaumichorizons]]
 modId = "thaumaturge"
 type = "required"
-versionRange = "[1.1.0,1.2)"
+versionRange = "[1.1.1,1.2)"
 ordering = "AFTER"
 side = "BOTH"
 

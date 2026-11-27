@@ -19,7 +19,7 @@ Build notes per cycle: `docs/agents/retro/h1-*-notes.md`, `h2-*-notes.md` (works
 ## Testing
 
 In-game checks are QA quest chapters (FTB Quests): `QA: Horizons H1: the Vat`, `QA: Horizons H2: souls and
-golems` (specs `tools/qa-quests/specs/horizons_h1.json`, `horizons_h2.json`). Pack test: every `Horizons*Tests` class.
+golems` (specs `tools/qa-quests/specs/horizons.json`, `horizons.json`). Pack test: every `Horizons*Tests` class.
 Requires Thaumaturge and Curios.
 
 ## H7-1: the rift core (0.5.0)
@@ -32,7 +32,7 @@ infusion, the vortex hum, own art. Notes and deviations: `docs/agents/retro/h7-1
 Tests: `HorizonsRiftTests` (batch `horizons_h7_1`, 13 tests): rift numbers, amplifier boost and removal, fourth amplifier (compounds kept, the cube
 eaten), growth/collapse timing (392 and 784 ticks), pull and contact damage, dispatcher claims only when stable, wand pop, attenuator holds and
 restores a hungry node (several attenuators, unpower, removal, unload, host re-type), six attenuators, recipes and research. QA chapter spec
-`tools/qa-quests/specs/horizons_h7_1.json`; harness scenes `h7_rift_stable`, `h7_rift_hungry`, `h7_amplifier`.
+`tools/qa-quests/specs/horizons.json`; harness scenes `h7_rift_stable`, `h7_rift_hungry`, `h7_amplifier`.
 
 Not yet in the module (later cycles): the pocket plane and the pearl, void-craft products, keystones and gateways, Crystalline Wand, Voidling,
 Recombinator, Wisp Propagation, Void Putty. The rift stubs the hooks: `VoidCraft.register`, `RiftBlockEntity.createdDimension`, `POCKET`, `finishCollapse`.
@@ -54,7 +54,7 @@ essentia crystal drops) with own art. Research Pocket Plane (18,8, warp 4). Name
 
 Tests: `HorizonsPlaneTests` (batch `horizons_h7_2`, 12 tests): golden vectors, layer stacks of the three preview recipes, weight table, painting on
 ProtoChunks (shell one block thick, pad, nothing outside the radius), determinism, creature cap, every placed block exists, record/saved-data codec,
-transfer targets and safe exit, dimension JSON against the registries, QA presets, the pearl handler. QA spec `tools/qa-quests/specs/horizons_h7_2.json`;
+transfer targets and safe exit, dimension JSON against the registries, QA presets, the pearl handler. QA spec `tools/qa-quests/specs/horizons.json`;
 harness scenes `h7_infused_stones`, `h7_plane_blocks`, `h7_plane_storm`, `h7_plane_above`, `h7_plane_rim`.
 
 Decided with the user (2026-11-23; details and every other deviation in `docs/agents/retro/h7-2-notes.md`):
@@ -83,7 +83,7 @@ client, the lazy-generation hitch at radius 127, the rift walk-through feel, mul
 
 Content: the finished generation passes as pure functions of the plan (`planar/plane/PlaneFeatures`, hooked from `PlanePlan.paintLater`): ravines (carved from the ground top, water or lava floor, trap spikes), surface features (eye clusters, bone piles, ribcages, spike patches and tooth maws, crystal spires, flesh lumps, dust drifts; on the lake floor of a water-topped plane), underground features (crystal geodes with Deep Crystal cores, bone beds, spiked caves, Deep Crystal stalagmites, cave eyes), Primordial Fossil fragments by chance (25% to 75%, raised by Eldritch/Void/Death), caps 16 geodes and 2 fragments. The cloud pass is an empty hook (`PlaneFeatures.paintClouds`, between ravines and the rest) for H7-3b. Blocks (`registry/THPlanarBlocks`, art and data from `tools/gen_h7_blocks.py`): Eye Cluster, Bone, Lump of Flesh (drops rotten flesh: the original dropped bones), Metal/Wooden Spike and Tooth (the original's spike.obj, any of six mounts, cactus damage), 16 dye Crystals, animated Deep Crystal (light 15), Primordial Fossil (smoke on exposed faces). Plane potion effects (`PlaneEffectsTicker`: every 100 ticks, only when a player is in the pocket dimension; 300 ticks, ambient, Speed II with Motion and Travel). Meat Slime and Mercurial Slime (`planar/entity`, vanilla slime model with own textures, spawn eggs; the plan's points spawn them). Lost research Primordial Fossils (`leviathan`, cell 20,10; `FossilPickup`).
 
-Tests (`HorizonsPlaneFeatureTests`, batch `horizons_h7_3a`, 11): drivers, counts, pad keep-out, shell, fossil chance and bounds, ravines, lake floor, determinism, effects rule and timeout, block drops and spike/dust behaviour, slime split. QA spec `tools/qa-quests/specs/horizons_h7_3a.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3a.py`. Notes: `docs/agents/retro/h7-3a-notes.md`.
+Tests (`HorizonsPlaneFeatureTests`, batch `horizons_h7_3a`, 11): drivers, counts, pad keep-out, shell, fossil chance and bounds, ravines, lake floor, determinism, effects rule and timeout, block drops and spike/dust behaviour, slime split. QA spec `tools/qa-quests/specs/horizons.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3a.py`. Notes: `docs/agents/retro/h7-3a-notes.md`.
 
 Needs in-game testing: the QA chapter `Horizons H7-3a` (fossil look, crystal colours, toothed caves, feature density, lake-floor features, slimes, effects on entering and leaving), first-chunk generation time on a radius 127 plane (the feature index is built once per plan).
 
@@ -91,7 +91,7 @@ Needs in-game testing: the QA chapter `Horizons H7-3a` (fossil look, crystal col
 
 Content (`planar/cloud/`, notes `docs/agents/retro/h7-3b-notes.md`): ten blocks (one per kind: `cloud`, `plasma_cloud`, `thundercloud`, `acid_cloud`, `alloy_cloud`, `tumorous_cloud`, `vis_cloud`, `glyph_cloud`, `spore_cloud`, `animus_cloud`; unbreakable, no collision, not opaque, light 15 for Plasma, Alloy, Vis, Glyph and Animus, aer 2), no block entity and no ticking block. `CloudControllers` keeps the clouds of each loaded chunk in a level attachment and works only while the overworld rains: every 10 ticks the column below (cached, synced), block effects per kind (plasma/alloy melt through the Liquefaction rules, acid, wet farmland, cauldron, extinguish, snow), every 5 ticks the creatures below (fire, dissolve, drowning, Spore cows to mooshrooms), drops on the original's timers (Thunder and Animus bolts, alloy nuggets, tumorous meats, Vis orbs, Glyph XP, spores). Rain state: one packet per overworld rain change (plus join, dimension change, respawn), kept as a level attachment. Rain renderer: `client/CloudRainRenderer` draws the original's four additive quads from the columns the server syncs per chunk (`CloudColumnsPayload`), no ray casts. Generation: `PlaneFeatures.cloudWeights` and `clouds(b)` (weights of the stub doc section 2, cap 24 bodies, two layers 5-9 across at 0.25-0.55 R above the centre, no pad exclusion, painted into air only). Wand pick-up (`CloudPickup`, 100 Aer, needs `planar_clouds`); lost research `planar_clouds` (20,6) unlocked by picking up any cloud item. New items: Unidentifiable Meat and Cooked Meat (the original `meatTH`). `CloudBolt` is the finite lightning bolt.
 
-Tests (`HorizonsCloudTests`, batch `horizons_h7_3b`, 12). QA spec `tools/qa-quests/specs/horizons_h7_3b.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3b.py`.
+Tests (`HorizonsCloudTests`, batch `horizons_h7_3b`, 12). QA spec `tools/qa-quests/specs/horizons.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_3b.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-3b` (clouds from the ground, rain look per kind, rain sync with the overworld, lightning, animus golems, pick-up and placing, the research trigger), frame rate with many clouds in view.
 
@@ -99,7 +99,7 @@ Needs in-game testing: the QA chapter `Horizons H7-3b` (clouds from the ground, 
 
 Content (`planar/recombinator/`, registry `THPlanar`, client `RecombinatorClient`, generator `tools/gen_h7_recombinator.py`, lang `tools/lang_h7_recombinator.py`, notes `docs/agents/retro/h7-6-notes.md`): the Teleological Recombinator block and block entity, its infusion (primordial pearl centre, ring of Vis Filter / Planar Conduit / Transducer / Stabilizer) and research `recombinator` (cell 12,8, parents Planar Theory and the primordial pearl). Powered (redstone, block state `powered`) and directly above a non-energized node it warms up for 50 ticks, then every `recombinatorInterval` ticks (planar config, default 20; the original tried every tick) looks at a random block near it and, for another node that is not locked, fuses one aspect (four candidate passes, primals first; own +1 compound, own -1 component, other -1 current, one time in three -1 base) with an arc bolt. Unpowered with a spent warm-up it does nothing. The body is a baked model from the original ModelRecombinator boxes (texture `models/recombinator.png`, LGPL, credited); the pearl bobs in a block entity renderer; sparks are vanilla electric sparks.
 
-Tests (`HorizonsRecombinatorTests`, batch `horizons_h7_6`, 9): candidate passes, merge arithmetic, offsets, warm-up and interval, idle cases (unpowered, energized, no node), merge with lock and unlock, research and recipe. QA spec `tools/qa-quests/specs/horizons_h7_6.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_6.py`.
+Tests (`HorizonsRecombinatorTests`, batch `horizons_h7_6`, 9): candidate passes, merge arithmetic, offsets, warm-up and interval, idle cases (unpowered, energized, no node), merge with lock and unlock, research and recipe. QA spec `tools/qa-quests/specs/horizons.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_6.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-6` (look, warm-up and merge rate feel, bolts and sparks, locked neighbour, research).
 
@@ -107,7 +107,7 @@ Needs in-game testing: the QA chapter `Horizons H7-6` (look, warm-up and merge r
 
 Content (`planar/craft/`, registry `THCraft` + `THRecipes`, generator `tools/gen_h7_craft.py`, lang `tools/lang_h7_craft.py`, notes `docs/agents/retro/h7-5-notes.md`): four `VoidCraft` handlers registered after the pearl's (count now 5): Void metal ingots to Void Putty (one stored stack of the stack size, popped by a wand click); Salis Mundus to 1-4 host wisps per grain, aspect random from the rift's list (host picks when empty); Inert Crystal Wand to a Crystalline Wand (host wand with our `crystal` rod and cap, capacity 250, decrease-only `IWandVisStorage`, 250 of every primal); Golem Animation Powder to a Voidling per powder (`EntityPowderGolem` type VOID, owner by UUID, a powder with no known thrower is left alone). The voidling never expires, takes no seals, follows its owner; its counter (every 10 ticks, 1 in 500, saved) warns the owner three times then bursts into an Eldritch Guardian with a 32-block home. Void Putty repair: special crafting recipe `void_putty_repair`. Inert Crystal Wand: arcane recipe `__B / _C_ / B__`, 25 vis each primal, centre tag `mixed_crystal_clusters` (the six host primal clusters). Research `wisp_spawn`, `crystal_wand`, `void_putty`, `void_golem` (warp 1) at the original cells. Original Horizons art reused (CREDITS.md). The voidling skin is our own repaint of the original golem_void.png for the powder golem model (black void face, no eyes). 0.10.1: voidlings follow from 16 blocks and are ignored by hungry rifts; Salis Mundus is one grain per item per scan and pauses at `wispCap` (default 32) wisps within 32 blocks.
 
-Tests (`HorizonsCraftTests`, batch `horizons_h7_5`, 14). QA spec `tools/qa-quests/specs/horizons_h7_5.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_5.py` (the `voidling_pair` action in `HorizonsHooks`).
+Tests (`HorizonsCraftTests`, batch `horizons_h7_5`, 14). QA spec `tools/qa-quests/specs/horizons.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_5.py` (the `voidling_pair` action in `HorizonsHooks`).
 
 Needs in-game testing: the QA chapter `Horizons H7-5` (putty and repair, wisp swarm, crystal wand use and no recharge at a node, voidling follow/warnings, guardian turn, research).
 
@@ -119,13 +119,50 @@ User decision (2026-11-24): keep the arrival alcove. The original arrived at y 1
 (`PocketPlaneData.makePortal` :1441); here arrival is y 126 and a small alcove is cleared inward when the plane-side
 portal is built, and it stays after closing.
 
-Tests (`HorizonsGateTests`, batch `horizons_h7_4`, 14; fixtures `gateway_frame_x` and `gateway_frame_z`). QA spec `tools/qa-quests/specs/horizons_h7_4.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_4.py`.
+Tests (`HorizonsGateTests`, batch `horizons_h7_4`, 14; fixtures `gateway_frame_x` and `gateway_frame_z`). QA spec `tools/qa-quests/specs/horizons.json`; harness scenes `tools/render-harness/scenes/make_horizons_h7_4.py`.
 
 Needs in-game testing: the QA chapter `Horizons H7-4` (imprint, frame, open cost, walk-through both ways, four gateways, closing, the ban, multiplayer tint, portal look), the arrival alcove in a real plane.
 
 ## Corpus (0.11.1)
 
 Every TC4 `Aspect.FLESH` of the original (21 uses in 3 files) now uses `forbiddenmagic:corpus` (Forbidden Magic 0.2.0): the meat-growth and flesh-leather notes, Enderheart, Runic Hide and Warped Tumor infusions and its research note, Unidentifiable Meat (raw, cooked), Lump of Flesh, Brain, the syringe affinity row (FLESH now its own Corpus row, victus is Life alone) and the pocket-plane weight table (`corpus` = Flesh). Horizons does not require Forbidden Magic: without it the built-in pack `packs/corpus_fallback` (`THCorpusFallback`) defines the aspect. Generators: `CORPUS` in `tools/genlib.py`. Untested in game. See `docs/agents/retro/corpus-notes.md` in the workspace.
+
+## Thaumaturge 1.1.1 (0.11.4; replaces 0.11.2)
+
+Thaumaturge 1.1.1 wraps golem navigation (`GolemSpaceNavigation`, only when Sable is present), so adding vanilla's
+`OpenDoorGoal` to a powder golem threw "Unsupported mob type for DoorInteractGoal": every powder golem and voidling failed
+in 0.11.2 (14 GameTests). Powder golems now keep the host's ship-deck pathfinding **and** open doors (user decision,
+2026-11-26): after each host rebuild `EntityPowderGolem` builds the wrapper again around a ground navigation that may open
+doors, and `GolemDoorGoal` replaces the vanilla goal. This uses a host internal class, so the minimum is now Thaumaturge
+1.1.1. (0.11.3, the plain-navigation fix without deck pathfinding, was never installed.)
+
+Checked on 1.1.1: every Horizons batch, 230 of 230 selected tests pass, including two new ones in `HorizonsGolemTests`
+(batch `horizons_h2_golem`): a golem opens the only door on its way, walks through and leaves it closed; a golem crosses
+6 blocks of a Sable deck on a host deck route (the ship pinned to the world). The door goal holds the door for 20 ticks,
+as vanilla's and the original's. Deployed to the pack 2026-11-27 (0.11.2 archived).
+
+- The original's golem also opened fence gates (TC4 `AIOpenDoor`); the port opens wooden doors only, as before.
+- Doors on a ship deck are not opened: the host's deck routes never lead through a closed door (host golems likewise).
+  The same holds for world terrain close to a ship.
+- Host behaviour changes that reach our golems: melee approach speed 1.15 -> 1.0; the follow teleport, restored in
+  0.11.5 below (`docs/thaumaturge-api.md`, "Changes in 1.1.1").
+- Needs in-game testing: golem and door in ordinary play; golems on a moving ship.
+
+## Follow-owner teleport restored (0.11.5; replaces 0.11.4)
+
+User decision, 2026-11-27. Coreless golems (temporary, and voidlings) follow with our `GolemFollowOwnerGoal`, after the
+original `EntityAIFollowPlayer`: set off at 2 blocks from the owner (8 for a golem about to explode) and close to that
+distance; when no path gets them closer to an owner 12 or more blocks off, appear on the rim of the 5 x 5 square around
+the owner. Voidlings keep their 16-block start and walk to within 2. Permanent golems told to follow keep the host's goal
+(no teleport).
+
+- Differences from the original: it nominally walked to within 12 blocks only, restarting every 3 ticks until within 2
+  (8); the port walks straight to that distance. No teleport while the host is still searching a ship route, or onto a
+  ship's deck (the floor is looked for in the world).
+- Test: `coreless_golem_teleports_to_an_owner_it_cannot_reach` (batch `horizons_h2_golem`). Full pack test
+  2026-11-27: 620 of 620 pass. Deployed to the pack 2026-11-27 (0.11.4 archived).
+- Needs in-game testing: a following golem and a voidling keeping up with their owner, teleport after a cliff or a wall,
+  a golem following onto a ship.
 
 ## Release prep (0.11.2)
 

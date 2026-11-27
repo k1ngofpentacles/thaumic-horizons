@@ -3,6 +3,7 @@ package dev.movingcastle.thaumichorizons.golem;
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.golem.ItemSealPlacer;
+import com.leclowndu93150.thaumaturge.content.golem.ai.GolemSpaceNavigation;
 import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -29,7 +30,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
-import net.minecraft.world.entity.ai.goal.OpenDoorGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -221,16 +221,16 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.mov
         if (level().isClientSide()) {
             return;
         }
-        if (getNavigation() instanceof GroundPathNavigation ground) {
-            ground.setCanOpenDoors(true);
-        }
+        openDoorsInNavigation();
         java.util.function.Predicate<LivingEntity> swelling = c -> c instanceof Creeper creeper && creeper.getSwellDir() > 0;
         java.util.function.Predicate<LivingEntity> any = EntitySelector.NO_CREATIVE_OR_SPECTATOR::test;
         goalSelector.addGoal(0, new AvoidEntityGoal<Creeper>(this, Creeper.class, swelling, 8.0F, 1.2, 1.4, any));
-        goalSelector.addGoal(5, new OpenDoorGoal(this, true));
-        if (isVoid() && isFollowingOwner()) {   // original EntityGolemTH re-homes on the owner with radius 16 (host goal starts at 10)
+        goalSelector.addGoal(5, new GolemDoorGoal(this));
+        if (isTemporary() && isFollowingOwner()) {   // coreless golems, voidlings too: our goal in place of the host's
             goalSelector.removeAllGoals(g -> g instanceof com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal);
-            goalSelector.addGoal(3, new com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal(this, 1.0, dev.movingcastle.thaumichorizons.planar.craft.Voidling.FOLLOW_DISTANCE, 2.0F));
+            float near = isKaboom() ? 8.0F : 2.0F;   // original: a golem about to explode keeps its distance
+            float start = isVoid() ? dev.movingcastle.thaumichorizons.planar.craft.Voidling.FOLLOW_DISTANCE : near;
+            goalSelector.addGoal(3, new GolemFollowOwnerGoal(this, 1.0, start, near));
         }
         if (isFollowingOwner()) {
             targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Monster.class, 10, true, false, this::hostileTarget));
@@ -238,6 +238,24 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.mov
         if (isBerserk()) {
             targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, true, false, this::berserkTarget));
         }
+    }
+
+    /**
+     * Lets paths lead through closed wooden doors. With Sable present the host wraps its navigation in {@link GolemSpaceNavigation}
+     * (ship decks), which hands ordinary terrain to an inner navigation it keeps private: build the wrapper again around one that may
+     * open doors. Powder golems are always walkers. Runs after each host rebuild.
+     */
+    private void openDoorsInNavigation() {
+        if (this.navigation instanceof GroundPathNavigation plain) {   // no Sable: the host uses the plain one
+            plain.setCanOpenDoors(true);
+            return;
+        }
+        boolean floats = this.navigation.canFloat();   // set by the host's FloatGoal
+        GroundPathNavigation ground = new GroundPathNavigation(this, level());
+        ground.setCanOpenDoors(true);
+        ground.setCanFloat(floats);
+        this.navigation = new GolemSpaceNavigation(this, level(), ground, false);
+        this.navigation.setCanFloat(floats);
     }
 
     private void setBase(net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attribute, double value) {
@@ -489,7 +507,8 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.mov
     /** For tests: how many follow-owner goals this golem has (one when following). */
     public int followGoalCount() {
         return (int) goalSelector.getAvailableGoals().stream()
-                .filter(g -> g.getGoal() instanceof com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal).count();
+                .filter(g -> g.getGoal() instanceof GolemFollowOwnerGoal
+                        || g.getGoal() instanceof com.leclowndu93150.thaumaturge.content.entity.construct.ConstructFollowOwnerGoal).count();
     }
 
     /** For tests: a predicate-free check that the host's task goals are present (a permanent golem) or absent (temporary). */
