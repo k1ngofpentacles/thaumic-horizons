@@ -103,9 +103,10 @@ public final class LensClient {
         @SubscribeEvent
         public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
             event.<GreatwoodBoat>registerEntityRenderer(THLens.GREATWOOD_BOAT.get(),
-                    ctx -> new ArcaneBoatRenderer<>(ctx, net.minecraft.world.entity.vehicle.Boat.Type.SPRUCE, ArcaneBoatRenderer.GREATWOOD_TINT));
+                    ctx -> new ArcaneBoatRenderer<>(ctx, net.minecraft.world.entity.vehicle.Boat.Type.SPRUCE, ArcaneBoatRenderer.GREATWOOD_TINT, null));
             event.<ThaumiumBoat>registerEntityRenderer(THLens.THAUMIUM_BOAT.get(),
-                    ctx -> new ArcaneBoatRenderer<>(ctx, net.minecraft.world.entity.vehicle.Boat.Type.CHERRY, ArcaneBoatRenderer.THAUMIUM_TINT));
+                    ctx -> new ArcaneBoatRenderer<>(ctx, net.minecraft.world.entity.vehicle.Boat.Type.CHERRY, ArcaneBoatRenderer.THAUMIUM_TINT,
+                            ThaumicHorizons.id("textures/entity/thaumium_boat_runes.png")));
         }
 
         @SubscribeEvent

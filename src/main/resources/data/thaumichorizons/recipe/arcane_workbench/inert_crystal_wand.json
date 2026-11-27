@@ -10,7 +10,7 @@
       "tag": "c:balanced_shards"
     },
     "C": {
-      "tag": "thaumichorizons:mixed_crystal_clusters"
+      "tag": "c:balanced_crystal_clusters"
     }
   },
   "vis": 150,

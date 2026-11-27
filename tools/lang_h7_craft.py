@@ -30,6 +30,7 @@ for rid, orig, s0, s1 in R:
 L[f'item.{NS}.void_putty'] = o('item.voidPutty.name')
 L[f'item.{NS}.inert_crystal_wand'] = o('item.crystalWand.name')
 L[f'entity.{NS}.voidling'] = 'Voidling'
+L[f'block.{NS}.balanced_crystal_cluster'] = 'Balanced Crystal Cluster'
 L[f'message.{NS}.golem_warning_1'] = o('thaumichorizons.golemWarning1')
 L[f'message.{NS}.golem_warning_2'] = o('thaumichorizons.golemWarning2')
 L[f'message.{NS}.golem_warning_3'] = o('thaumichorizons.golemWarning3')

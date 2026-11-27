@@ -1,0 +1,126 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "thaumichorizons:blocks/balanced_crystal_cluster",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:aer"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:terra"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:ignis"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:aqua"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:ordo"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "rolls": 1.0,
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thaumaturge:essentia_crystal",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "thaumaturge:crystal_aspect": {
+                  "aspect": "thaumaturge:perditio"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

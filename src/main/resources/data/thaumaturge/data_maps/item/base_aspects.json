@@ -755,6 +755,24 @@
         "aspect": "thaumaturge:potentia",
         "amount": 6
       }
+    ],
+    "thaumichorizons:balanced_crystal_cluster": [
+      {
+        "aspect": "thaumaturge:vitreus",
+        "amount": 4
+      },
+      {
+        "aspect": "thaumaturge:lux",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:ordo",
+        "amount": 2
+      },
+      {
+        "aspect": "thaumaturge:praecantatio",
+        "amount": 2
+      }
     ]
   }
 }

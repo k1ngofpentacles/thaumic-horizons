@@ -1,5 +1,14 @@
 package dev.movingcastle.thaumichorizons.species;
 
+import javax.annotation.Nullable;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -36,8 +45,47 @@ public class GuardianPanther extends InfusedCat implements InfusedStats {
     public static final double SPEED = 0.5;
     public static final double DAMAGE = 6.0;
 
+    /**
+     * True when the panther did not come from a cat (spawn egg, /summon): it wears the wild ocelot skin, as the original's
+     * fresh panther did. A panther rebuilt from a cat keeps that cat's variant skin.
+     */
+    private static final EntityDataAccessor<Boolean> OCELOT_SKIN = SynchedEntityData.defineId(GuardianPanther.class, EntityDataSerializers.BOOLEAN);
+
     public GuardianPanther(EntityType<? extends Cat> type, Level level) {
         super(type, level);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(OCELOT_SKIN, false);
+    }
+
+    public boolean hasOcelotSkin() {
+        return entityData.get(OCELOT_SKIN);
+    }
+
+    public void setOcelotSkin(boolean value) {
+        entityData.set(OCELOT_SKIN, value);
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putBoolean("OcelotSkin", hasOcelotSkin());
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        setOcelotSkin(tag.getBoolean("OcelotSkin"));
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData data) {
+        SpawnGroupData out = super.finalizeSpawn(level, difficulty, reason, data);
+        setOcelotSkin(true);
+        return out;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

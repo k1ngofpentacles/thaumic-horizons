@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "thaumichorizons:block/balanced_crystal_cluster"
+    },
+    "facing=down": {
+      "model": "thaumichorizons:block/balanced_crystal_cluster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "thaumichorizons:block/balanced_crystal_cluster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "thaumichorizons:block/balanced_crystal_cluster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "thaumichorizons:block/balanced_crystal_cluster",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "thaumichorizons:block/balanced_crystal_cluster",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -23,7 +23,8 @@
     {
       "text": "research.thaumichorizons.crystal_wand.stage_1",
       "recipes": [
-        "thaumichorizons:arcane_workbench/inert_crystal_wand"
+        "thaumichorizons:arcane_workbench/inert_crystal_wand",
+        "thaumichorizons:infusion/balanced_crystal_cluster"
       ]
     }
   ],

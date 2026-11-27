@@ -115,6 +115,33 @@ for stale in ('greatwood_boat', 'thaumium_boat'):
     if os.path.exists(p):
         os.remove(p)
 
+# The Thaumium Boat's runes (user decision D1): our own glyph, a three-pronged water mark for a hull that sails lava, drawn in
+# the art kit's aqua-crystal ramp (lit from above: brightest prong tips, darkest stem) on a clear sheet in the 1.21 boat UV
+# (128 x 64). ArcaneBoatRenderer draws it untinted over the tinted vanilla hull. Nothing is taken from the original
+# boatthaumium.png except where it puts its rune (hull sides, toward one end, and the ends) and that it is blue.
+# Outer (south) faces of the vanilla BoatModel boxes, 6 px tall: back 22..39 x 21..26, front 20..35 x 29..34,
+# right 32..59 x 37..42, left 32..59 x 45..50.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'art-style'))
+from artkit import tone as kit_tone
+RUNE = ['3.3.3',
+        '2.3.2',
+        '.222.',
+        '..1..']
+
+def boat_runes():
+    px = [(0, 0, 0, 0)] * (128 * 64)
+    def rune(x0, y0):
+        for j, row in enumerate(RUNE):
+            for i, c in enumerate(row):
+                if c != '.':
+                    px[(y0 + j) * 128 + x0 + i] = kit_tone('crystal_aqua', int(c))[:3] + (255,)
+    rune(22 + 6, 22)      # back end, centred (18 wide)
+    rune(20 + 5, 30)      # front end, centred (16 wide)
+    rune(32 + 4, 38)      # right side, 4 px from one end
+    rune(32 + 19, 46)     # left side: mirrored, so both runes sit at the same end of the hull
+    return px
+write_png(os.path.join(A, 'textures/entity/thaumium_boat_runes.png'), 128, 64, boat_runes())
+
 def case_gui():
     """176 x 233 on a 256 x 256 sheet: grey panel, a darker lens shelf of 6 x 3 wells at (37, 51), then the inventory wells."""
     W = H = 256

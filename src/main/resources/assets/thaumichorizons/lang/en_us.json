@@ -543,6 +543,7 @@
   "item.thaumichorizons.void_putty": "Void Putty",
   "item.thaumichorizons.inert_crystal_wand": "Inert Crystal Wand",
   "entity.thaumichorizons.voidling": "Voidling",
+  "block.thaumichorizons.balanced_crystal_cluster": "Balanced Crystal Cluster",
   "message.thaumichorizons.golem_warning_1": "One of your golems is acting strangely.",
   "message.thaumichorizons.golem_warning_2": "One of your golems has begun softly chanting.",
   "message.thaumichorizons.golem_warning_3": "In the distance you hear hollow laughter."

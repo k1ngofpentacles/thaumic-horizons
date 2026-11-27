@@ -72,6 +72,15 @@ public final class THPlanarBlocks {
         }
     }
 
+    /**
+     * Balanced Crystal Cluster (TC4 mixed cluster): the host's cluster numbers (hardness 0.25, crystal sound, destroyed by pistons), light 7
+     * (TC4 0.5), crafted only (no world generation). Drops one essentia crystal of each primal.
+     */
+    public static final DeferredBlock<dev.movingcastle.thaumichorizons.planar.block.BalancedClusterBlock> BALANCED_CRYSTAL_CLUSTER = block("balanced_crystal_cluster",
+            () -> new dev.movingcastle.thaumichorizons.planar.block.BalancedClusterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(0.25F)
+                    .sound(com.leclowndu93150.thaumaturge.registry.TTSoundTypes.CRYSTAL).lightLevel(s -> 7).noOcclusion()
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+
     /** Deep Crystal: 2.0, light 15, animated texture. */
     public static final DeferredBlock<CrystalBlock> DEEP_CRYSTAL = block("deep_crystal",
             () -> new CrystalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIAMOND).strength(2.0F).sound(SoundType.AMETHYST).lightLevel(s -> 15)

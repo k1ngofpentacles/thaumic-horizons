@@ -1,0 +1,55 @@
+{
+  "type": "thaumaturge:infusion",
+  "catalyst": {
+    "tag": "c:balanced_shards"
+  },
+  "components": [
+    {
+      "tag": "c:seeds/wheat"
+    },
+    {
+      "item": "thaumaturge:salis_mundus"
+    }
+  ],
+  "aspects": [
+    {
+      "aspect": "thaumaturge:aer",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:terra",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:ignis",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:aqua",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:perditio",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 10
+    },
+    {
+      "aspect": "thaumaturge:vinculum",
+      "amount": 5
+    }
+  ],
+  "research": {
+    "entry": "thaumaturge:crystal_farmer"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumichorizons:balanced_crystal_cluster"
+  }
+}

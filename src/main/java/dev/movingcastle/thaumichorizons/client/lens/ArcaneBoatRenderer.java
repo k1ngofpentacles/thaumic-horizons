@@ -16,11 +16,13 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.entity.vehicle.Boat;
+import javax.annotation.Nullable;
 import org.joml.Quaternionf;
 
 /**
  * The vanilla boat model (original: {@code RenderBoat} with its own recoloured plank texture) drawn with a vanilla boat texture,
- * referenced and tinted to the original texture's mean colour.
+ * referenced and tinted to the original texture's mean colour. The Thaumium Boat adds a second pass with our own blue rune
+ * sheet (user decision D1, {@code docs/design/h3-look-decisions.md}); a tint cannot draw the original's rune.
  */
 public final class ArcaneBoatRenderer<T extends Boat> extends EntityRenderer<T> {
     /** Spruce boat x this = the mean of the original {@code boatgreatwood.png} (67, 52, 47): a dark, greyed brown. */
@@ -31,12 +33,16 @@ public final class ArcaneBoatRenderer<T extends Boat> extends EntityRenderer<T> 
     private final ResourceLocation texture;
     private final int tint;
     private final BoatModel model;
+    @Nullable
+    private final ResourceLocation overlay;
 
-    public ArcaneBoatRenderer(EntityRendererProvider.Context context, Boat.Type skin, int tint) {
+    /** {@code overlay}: an untinted sheet on the boat UV drawn over the hull (the Thaumium Boat's runes), or null. */
+    public ArcaneBoatRenderer(EntityRendererProvider.Context context, Boat.Type skin, int tint, @Nullable ResourceLocation overlay) {
         super(context);
         this.shadowRadius = 0.8F;
         this.texture = ResourceLocation.withDefaultNamespace("textures/entity/boat/" + skin.getName() + ".png");
         this.tint = tint;
+        this.overlay = overlay;
         this.model = new BoatModel(context.bakeLayer(ModelLayers.createBoatModelName(Boat.Type.OAK)));
     }
 
@@ -67,7 +73,12 @@ public final class ArcaneBoatRenderer<T extends Boat> extends EntityRenderer<T> 
             pose.translate(0.0F, PATCH_TOP - (lava + 0.02F), 0.0F);
             this.model.waterPatch().render(pose, consumer, light, OverlayTexture.NO_OVERLAY, this.tint);
             pose.popPose();
-        } else if (!boat.isUnderWater()) {
+        }
+        if (this.overlay != null) {
+            // second pass, untinted: our own rune sheet on the same boxes (after the last use of the hull's buffer)
+            this.model.renderToBuffer(pose, buffers.getBuffer(this.model.renderType(this.overlay)), light, OverlayTexture.NO_OVERLAY);
+        }
+        if (Float.isNaN(lava) && !boat.isUnderWater()) {
             this.model.waterPatch().render(pose, buffers.getBuffer(RenderType.waterMask()), light, OverlayTexture.NO_OVERLAY);
         }
         pose.popPose();

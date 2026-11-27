@@ -94,7 +94,7 @@ public final class SpeciesClientH3 {
 
         @Override
         public ResourceLocation getTextureLocation(Cat cat) {
-            return OCELOT;
+            return cat instanceof dev.movingcastle.thaumichorizons.species.GuardianPanther p && p.hasOcelotSkin() ? OCELOT : super.getTextureLocation(cat);
         }
 
         PantherRenderer(EntityRendererProvider.Context context) {
