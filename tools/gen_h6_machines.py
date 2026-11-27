@@ -129,7 +129,8 @@ def ethereal_icon():
 for name, px in (('balanced_shard', shard_icon()), ('vis_dynamo', dynamo_icon((235, 190, 60, 255), (120, 84, 40, 255))),
                  ('essentia_dynamo', dynamo_icon((150, 120, 200, 255), (60, 58, 80, 255))), ('node_monitor', monitor_icon()),
                  ('ethereal_shard', ethereal_icon())):
-    save(f'item/{name}.png', 16, 16, px)
+    if name != 'node_monitor':   # the node monitor's item icon is drawn with the art kit (gen_art_redraw.py); this one stays its block particle
+        save(f'item/{name}.png', 16, 16, px)
     if name != 'balanced_shard':
         save(f'block/{name}.png', 16, 16, px)
 
