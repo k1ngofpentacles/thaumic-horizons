@@ -179,3 +179,14 @@ draw vanilla's spruce and cherry boat textures with a tint (the drawn textures a
 its deck over lava. Deployed 2026-11-27 (0.11.5 archived). Open for the user: the Thaumium boat's rune and the
 panther skin (`docs/design/h3-look-decisions.md` in the workspace). Needs in-game testing: QA chapter `Thaumic Horizons`
 (species, boats, lenses checks).
+
+## Boat runes, panther skins, Balanced Crystal Cluster (0.11.7; replaces 0.11.6)
+
+User decisions on the look pass (workspace `docs/design/h3-look-decisions.md`): the Thaumium boat carries our own blue
+rune glyph over its tinted hull (D1); the Guardian Panther keeps the skin of the cat it was made from, and one not made
+from a cat (spawn egg, summon) wears the ocelot skin, as the original's untamed skin (D2, saved `OcelotSkin` flag).
+New block `balanced_crystal_cluster` (cross-lane decision with Gadomancy, `g1-balanced-cluster-decisions.md`): tags
+`c:balanced_crystal_clusters`, host-style infusion on a Balanced Shard gated by `crystal_farmer` and shown on the
+Crystal Wand entry, light 7, primal sparks, drops one essentia crystal of each primal, crafted only. The Inert Crystal
+Wand now takes it (as the original's mixed cluster). Full pack run 668/668. Deployed 2026-11-27 (0.11.6 archived).
+Needs in-game testing: QA checks `panther_gravekeeper`, `boats`, `balanced_crystal_cluster`, `crystal_wand`.
