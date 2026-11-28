@@ -12,8 +12,10 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 /** Client to server: swap the worn lens (a lens id, or {@code remove}); original {@code PacketLensChangeToServer}. */
 public record ChangeLensPayload(String name) implements CustomPacketPayload {
     public static final Type<ChangeLensPayload> TYPE = new Type<>(ThaumicHorizons.id("change_lens"));
+    /** Longest accepted lens id (the longest is "evanescent"; {@code remove} is shorter). */
+    public static final int MAX_NAME = 64;
     public static final StreamCodec<RegistryFriendlyByteBuf, ChangeLensPayload> STREAM_CODEC =
-            StreamCodec.composite(ByteBufCodecs.STRING_UTF8, ChangeLensPayload::name, ChangeLensPayload::new);
+            StreamCodec.composite(ByteBufCodecs.stringUtf8(MAX_NAME), ChangeLensPayload::name, ChangeLensPayload::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {

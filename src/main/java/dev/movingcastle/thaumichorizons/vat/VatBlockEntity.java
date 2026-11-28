@@ -457,7 +457,10 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         } else if (mode == MODE_REVIVAL) {
             revival(level);
         }
-        if (demandDirty || occupantPlayer != null || time % DRAW_INTERVAL == 0) {   // a player's hunger and health move on their own
+        // a player's hunger and health move on their own; an offline seated player has no demand (the seat stays), so once it is empty
+        // there is nothing to recompute per tick (same result as before, launch audit B3)
+        boolean watchPlayer = occupantPlayer != null && (!demand.isEmpty() || occupant(level) != null);
+        if (demandDirty || watchPlayer || time % DRAW_INTERVAL == 0) {
             refreshDemand(level);
         }
         if ((progress <= 0 || mode == MODE_REVIVAL) && time % DRAW_INTERVAL == 0 && wantsEssentia()) {

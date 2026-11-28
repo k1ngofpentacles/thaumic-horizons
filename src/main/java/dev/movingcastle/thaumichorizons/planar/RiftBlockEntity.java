@@ -248,7 +248,31 @@ public final class RiftBlockEntity extends BlockEntity {
         }
     }
 
-    /** Sets to air every block of the 5x5x5 cube around the rift except itself, unbreakable blocks included (the original's "ate devices"). Returns how many. */
+    /** The fixed identity the rift breaks blocks as when it asks claim and protection mods for leave (launch audit D3). */
+    public static final java.util.UUID RIFT_PLAYER_ID = java.util.UUID.fromString("5b0f2a4e-7c1d-4e8a-9a36-3d1c0e5f7a11");
+    private static final com.mojang.authlib.GameProfile RIFT_PROFILE = new com.mojang.authlib.GameProfile(RIFT_PLAYER_ID, "[Hungry Rift]");
+
+    /**
+     * Whether the hungry rift may eat this block. With {@link RiftConfig#unrestrictedEating()} on: always (the original). Otherwise never an
+     * unbreakable block, and only when a block-break event posted for a rift fake player is not cancelled (claims, protection mods).
+     */
+    public static boolean mayEat(ServerLevel level, BlockPos p, BlockState state) {
+        if (RiftConfig.unrestrictedEating()) {
+            return true;
+        }
+        if (state.getDestroySpeed(level, p) < 0.0F) {
+            return false;
+        }
+        net.neoforged.neoforge.common.util.FakePlayer player = net.neoforged.neoforge.common.util.FakePlayerFactory.get(level, RIFT_PROFILE);
+        net.neoforged.neoforge.event.level.BlockEvent.BreakEvent event = new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, p, state, player);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(event);
+        return !event.isCanceled();
+    }
+
+    /**
+     * Sets to air every block of the 5x5x5 cube around the rift except itself (the original's "ate devices"; no drops). Unless
+     * {@link RiftConfig#unrestrictedEating()} is on, unbreakable blocks and blocks a claim vetoes are spared. Returns how many.
+     */
     public int eatDevices(ServerLevel level, BlockPos pos) {
         int eaten = 0;
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-EAT_RADIUS, -EAT_RADIUS, -EAT_RADIUS), pos.offset(EAT_RADIUS, EAT_RADIUS, EAT_RADIUS))) {
@@ -256,7 +280,7 @@ public final class RiftBlockEntity extends BlockEntity {
                 continue;
             }
             BlockState s = level.getBlockState(p);
-            if (s.isAir()) {
+            if (s.isAir() || !mayEat(level, p, s)) {
                 continue;
             }
             level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
@@ -316,14 +340,18 @@ public final class RiftBlockEntity extends BlockEntity {
             if (p.equals(pos)) {
                 return null;
             }
+            if (!level.isLoaded(p)) {
+                return p.immutable(); // stop the ray at an unloaded chunk (never force-load); screened out below
+            }
             BlockState s = level.getBlockState(p);
             return s.isAir() ? null : p.immutable();
         }, ctx -> null);
-        if (hit == null) {
+        if (hit == null || !level.isLoaded(hit)) {
             return;
         }
-        float hardness = level.getBlockState(hit).getDestroySpeed(level, hit);
-        if (hardness >= 0.0F && hardness < 10.0F) {
+        BlockState hitState = level.getBlockState(hit);
+        float hardness = hitState.getDestroySpeed(level, hit);
+        if (hardness >= 0.0F && hardness < 10.0F && mayEat(level, hit, hitState)) {
             level.destroyBlock(hit, true);
         }
     }

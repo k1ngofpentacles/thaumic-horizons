@@ -51,6 +51,9 @@ public final class VisDynamoMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (this.be != null && this.be.isRemoved()) {
+            return false;
+        }
         return player.distanceToSqr(this.pos.getX() + 0.5, this.pos.getY() + 0.5, this.pos.getZ() + 0.5) <= 64.0;
     }
 }

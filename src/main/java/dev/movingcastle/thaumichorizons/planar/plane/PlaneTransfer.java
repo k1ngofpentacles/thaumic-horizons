@@ -44,7 +44,22 @@ public final class PlaneTransfer {
         if (!originStands) {
             return new Exit(true, null, null);
         }
-        return new Exit(false, ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(rec.returnDim())), Vec3.atBottomCenterOf(rec.returnPos()));
+        ResourceKey<Level> key = returnKey(rec);
+        if (key == null) {
+            return new Exit(true, null, null);
+        }
+        return new Exit(false, key, Vec3.atBottomCenterOf(rec.returnPos()));
+    }
+
+    /** The saved return dimension, or null (one WARN) when the saved string is corrupt: callers take the respawn path. */
+    @Nullable
+    public static ResourceKey<Level> returnKey(PlaneRecord rec) {
+        ResourceLocation id = ResourceLocation.tryParse(rec.returnDim());
+        if (id == null) {
+            org.slf4j.LoggerFactory.getLogger("thaumichorizons").warn("Plane {} has a corrupt return dimension '{}'; sending the player to their respawn point", rec.id(), rec.returnDim());
+            return null;
+        }
+        return ResourceKey.create(Registries.DIMENSION, id);
     }
 
     // ---------------------------------------------------------------- the touch
@@ -94,8 +109,8 @@ public final class PlaneTransfer {
         PlaneRecord rec = PlaneData.get(server).get(planeId);
         DimensionTransition transition = null;
         if (rec != null) {
-            ResourceKey<Level> key = ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(rec.returnDim()));
-            ServerLevel origin = server.getLevel(key);
+            ResourceKey<Level> key = returnKey(rec);
+            ServerLevel origin = key == null ? null : server.getLevel(key);
             boolean stands = origin != null && origin.getBlockState(rec.returnPos()).getBlock() instanceof RiftBlock;
             Exit exit = exitTarget(rec, stands);
             if (!exit.respawn()) {

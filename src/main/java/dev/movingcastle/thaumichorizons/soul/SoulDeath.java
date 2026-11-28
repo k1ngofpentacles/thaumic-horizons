@@ -136,6 +136,10 @@ public final class SoulDeath {
             return false;   // original: NPE; the binding stays, the death goes ahead
         }
         BlockPos beacon = target.pos();
+        // Loads the beacon's chunk when it is not loaded (launch audit B1, kept on purpose). The original's getTileEntity loaded it too:
+        // a bound beacon is a remote respawn point (another dimension, the far home base), and on success the player is teleported
+        // there, which loads the chunk anyway. Skipping unloaded beacons would break the feature's main use. Cost: one chunk read
+        // from disk per death of a player with a binding, never per tick.
         if (!(beaconLevel.getBlockEntity(beacon) instanceof SoulBeaconBlockEntity)) {
             SoulBinding.clear(player);   // the beacon is gone: the binding is stale
             return false;

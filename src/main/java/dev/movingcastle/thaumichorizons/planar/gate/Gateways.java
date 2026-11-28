@@ -33,8 +33,14 @@ public final class Gateways {
     private Gateways() {
     }
 
+    @javax.annotation.Nullable
     private static ResourceKey<Level> dimKey(String dim) {
-        return ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(dim));
+        ResourceLocation id = ResourceLocation.tryParse(dim);
+        if (id == null) {
+            org.slf4j.LoggerFactory.getLogger("thaumichorizons").warn("Gateway slot has a corrupt dimension '{}'; treating the portal as stale", dim);
+            return null;
+        }
+        return ResourceKey.create(Registries.DIMENSION, id);
     }
 
     // ---------------------------------------------------------------- open
@@ -234,7 +240,8 @@ public final class Gateways {
         }
         int which = GatewayRules.whichAt(pos, id);
         PlaneRecord.Portal slot = rec.portals().get(which - 1);
-        ServerLevel target = slot.free() ? null : server.getLevel(dimKey(slot.dim()));
+        ResourceKey<Level> targetKey = slot.free() ? null : dimKey(slot.dim());
+        ServerLevel target = targetKey == null ? null : server.getLevel(targetKey);
         if (slotLive(target, slot, which) && target.getBlockEntity(slot.pos()) instanceof ReceptacleBlockEntity be) {
             Vec3 to = Vec3.atBottomCenterOf(slot.pos().below(2));
             player.changeDimension(new DimensionTransition(target, to, Vec3.ZERO, GatewayRules.exitYaw(be.aligned), 0.0F, DimensionTransition.DO_NOTHING));
