@@ -1,7 +1,7 @@
 package dev.movingcastle.thaumichorizons.compat.gadomancy;
 
 import dev.movingcastle.gadomancy.api.ClawTarget;
-import dev.movingcastle.gadomancy.claw.InfusionClawEntity;
+import dev.movingcastle.gadomancy.api.ClawTargets;
 import dev.movingcastle.thaumichorizons.registry.THInfusion;
 import dev.movingcastle.thaumichorizons.vat.VatBlockEntity;
 import java.util.UUID;
@@ -50,8 +50,8 @@ public final class VatClawTarget implements ClawTarget {
         }
         // Deviation (user, 2026-11-27): the claw's owner is the ritual's starter, so Instilled Loyalty binds to them; the original
         // used the fake player (a claw-made loyal creature obeyed nobody). The original would be fake.getUUID().
-        UUID starter = level.getBlockEntity(pos.above()) instanceof InfusionClawEntity claw && claw.ownerId() != null
-                ? claw.ownerId() : fake.getUUID();
+        UUID owner = ClawTargets.clawOwner(level, pos);
+        UUID starter = owner != null ? owner : fake.getUUID();
         return vat.startInfusion(level, sp, starter);
     }
 }

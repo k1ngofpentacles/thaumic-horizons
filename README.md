@@ -8,7 +8,7 @@ test, but most of it has not yet been played). What maps to what: `docs/PORT_STA
   machines, planar rifts, pocket planes, gateways, clouds and void-craft.
 - Requires NeoForge 21.1.265+, Thaumaturge 1.1.1+ (1.1.x), Curios 9.5.1+ (Curios replaces the original's Baubles).
 - Optional: Forbidden Magic (Thaumaturge) 0.2.0+, whose corpus aspect carries the original's Flesh.
-- Optional: Gadomancy 0.10.0+: its Infusion Claw, set over a vat's matrix, starts the vat's creature infusion (as the original's Gadomancy integration).
+- Optional: Gadomancy 0.12.0+: its Infusion Claw, set over a vat's matrix, starts the vat's creature infusion (as the original's Gadomancy integration).
 
 ## Credits
 

@@ -207,3 +207,7 @@ Needs in-game testing: the look of all of the above (shots only so far).
 ## Claw target and brain cleanup (0.11.9)
 
 Brief `docs/agents/briefs/h-claw-vat.md`. With Gadomancy 0.10.0+ loaded, `compat/gadomancy/VatClawTarget` (registered from `GadomancyCompat.init()` in common setup, guarded by `ModList.isLoaded`) lets an Infusion Claw start a vat infusion (vis-costing; working while the vat is neither curative nor standing by; instability `ceil(x * 0.5)` added uncapped). Deviation (user, 2026-11-27): the ritual's starter is the claw's owner, so a claw-made Instilled Loyalty creature obeys them; the original used the fake player (it obeyed nobody). `VatBlockEntity.startInfusion(level, player, starter)` is the new overload. Cleanup: our unused brain mesh, `BRAIN_TEX`, `HOST_BRAIN` and `textures/model/brain.png` are removed (the host brain stays; the `brain` block and item stay).
+
+## Claw owner through the Gadomancy API (0.11.10; replaces 0.11.9)
+
+`VatClawTarget.click` reads the claw owner from `dev.movingcastle.gadomancy.api.ClawTargets.clawOwner(level, pos)` (Gadomancy 0.12.0) instead of the non-API `claw.InfusionClawEntity`; behaviour unchanged (claw-started Instilled Loyalty binds to the owner, else the fake player). Optional dependency range now `[0.12.0,)` (an older Gadomancy lacks the method); compile jar in `libs/` is the deployed 0.12.0. No player-facing change, no QA check.

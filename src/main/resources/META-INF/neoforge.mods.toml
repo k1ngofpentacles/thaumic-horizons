@@ -55,6 +55,6 @@ side = "BOTH"
 [[dependencies.thaumichorizons]]
 modId = "gadomancy"
 type = "optional"
-versionRange = "[0.10.0,)"
+versionRange = "[0.12.0,)"
 ordering = "AFTER"
 side = "BOTH"
