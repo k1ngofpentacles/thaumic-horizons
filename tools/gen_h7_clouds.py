@@ -32,9 +32,13 @@ for name, tex in CLOUDS:
     if os.path.exists(mc):
         copy(mc, os.path.join(A, 'textures', 'block', f'{name}.png.mcmeta'))
     copy(f'{REF}/blocks/{tex}top.png', os.path.join(A, 'textures', 'block', f'{name}_top.png'))
-    # Weather 2 -> aer 2 (original TH:4267)
-    add_item_aspects(name, [('aer', 2)])
+    # Weather 2 (original TH:4267) -> ventus 2 with Thaumic Additions; without it the tag entry below gives aer 3 (x1.5, rounded up)
+    add_conditional_item_aspects(f'{NS}:{name}', [(VENTUS, 2)], [loaded(ADDITIONS)])
     # no loot table: unbreakable, the wand lifts them whole
+
+# the fallback branch is keyed by a tag of the ten clouds: a data map holds one entry per key (see genlib.add_conditional_item_aspects)
+w(f'data/{NS}/tags/item/planar_clouds.json', {'replace': False, 'values': [f'{NS}:{n}' for n, _ in CLOUDS]})
+add_conditional_item_aspects(f'#{NS}:planar_clouds', addon_fallback([(VENTUS, 2)], VENTUS, 'aer'), [not_loaded(ADDITIONS)])
 
 copy(f'{REF}/environment/rain.png', os.path.join(A, 'textures', 'environment', 'rain.png'))
 copy(f'{REF}/environment/firerain.png', os.path.join(A, 'textures', 'environment', 'firerain.png'))

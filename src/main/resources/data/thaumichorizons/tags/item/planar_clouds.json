@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "thaumichorizons:cloud",
+    "thaumichorizons:plasma_cloud",
+    "thaumichorizons:thundercloud",
+    "thaumichorizons:acid_cloud",
+    "thaumichorizons:alloy_cloud",
+    "thaumichorizons:tumorous_cloud",
+    "thaumichorizons:vis_cloud",
+    "thaumichorizons:glyph_cloud",
+    "thaumichorizons:spore_cloud",
+    "thaumichorizons:animus_cloud"
+  ]
+}

@@ -176,6 +176,36 @@ def add_item_aspects(item, pairs):
     m = r(p); m['values'][f'{NS}:{item}'] = aspects(pairs); w(p, m)
 
 
+# ---------------------------------------------------------------- optional add-on aspects (BUILDER_START rule 8)
+# TC4 WEATHER -> Thaumic Additions CE's ventus (user, 2026-11-27). Without the add-on the host aspect stands in at x1.5, rounded up.
+ADDITIONS = 'thaumadditions'
+VENTUS = f'{ADDITIONS}:ventus'
+
+def loaded(modid):
+    """neoforge condition: mod present. loaded('thaumadditions')"""
+    return {'type': 'neoforge:mod_loaded', 'modid': modid}
+
+def not_loaded(modid):
+    """neoforge condition: mod absent. not_loaded('thaumadditions')"""
+    return {'type': 'neoforge:not', 'value': loaded(modid)}
+
+def addon_fallback(pairs, addon, host):
+    """The pairs with the add-on aspect swapped for the host aspect at x1.5, rounded up (merged if the host aspect is already there).
+    addon_fallback([('potentia', 16), (VENTUS, 4)], VENTUS, 'aer') -> [('potentia', 16), ('aer', 6)]"""
+    out = {}
+    for a, n in pairs:
+        if a == addon:
+            a, n = host, -(-n * 3 // 2)
+        out[a] = out.get(a, 0) + n
+    return list(out.items())
+
+def add_conditional_item_aspects(key, pairs, conditions):
+    """Base aspects entry that loads only under the neoforge conditions. key: an item id or '#tag'. A data map holds one entry per
+    key, so an add-on branch and its fallback need different keys (the item and a tag holding it)."""
+    p = f'data/{T}/data_maps/item/base_aspects.json'
+    m = r(p); m['values'][key] = {'neoforge:conditions': conditions, 'value': aspects(pairs)}; w(p, m)
+
+
 # ---------------------------------------------------------------- spawns
 def add_spawns(name, entity, weight, lo, hi, biomes='#minecraft:is_overworld', cond=None):
     """Biome modifier adding a natural spawn. cond = a list of neoforge conditions. Also needs a spawn placement (TCSpawns.placements).

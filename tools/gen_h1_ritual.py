@@ -4,7 +4,8 @@ infusions, block/item models and our own matrix textures. Run from the module ro
 
 TC4 aspects map as in the rest of the port: life, heal -> victus; flesh -> forbiddenmagic:corpus (CORPUS); craft -> fabrico; magic -> praecantatio; beast ->
 bestia; motion/travel -> motus; mechanism -> machina; flight -> volatus; weapon -> aversio; metal -> metallum; armor -> praemunio;
-crystal -> vitreus; mind -> cognitio; exchange -> permutatio; eldritch -> alienis; energy -> potentia; weather -> aer; void -> vacuos;
+crystal -> vitreus; mind -> cognitio; exchange -> permutatio; eldritch -> alienis; energy -> potentia;
+weather -> thaumadditions:ventus (aer x1.5 rounded up without Thaumic Additions, user 2026-11-27); void -> vacuos;
 trap -> vinculum; poison -> mortuus + alkimia (the amount split in two). Amounts are the original critterRecipes numbers; instability
 is the original's number (used raw by the vat: symmetry + instability, capped 25)."""
 import sys, os
@@ -27,7 +28,7 @@ INFUSIONS = {
                      [it('minecraft:leather'), it('minecraft:diamond'), it('minecraft:diamond')]),
     'enderheart': ('infusion_vat', 6, [('alienis', 16), ('motus', 16), (CORPUS, 16)],
                    [it('minecraft:ender_pearl'), it('minecraft:egg'), it('minecraft:egg')]),
-    'shockskin': ('infusion_vat', 5, [('potentia', 16), ('aversio', 12), ('aer', 4)],
+    'shockskin': ('infusion_vat', 5, [('potentia', 16), ('aversio', 12), (VENTUS, 4)],
                   [it('minecraft:quartz'), crystal('aer'), it('minecraft:quartz'), it('minecraft:redstone')]),
     'instilled_loyalty': ('infusion_vat', 6, [('cognitio', 4), ('bestia', 3), ('permutatio', 3)],
                           [it('minecraft:saddle'), it('brain'), it('minecraft:golden_apple')]),
@@ -37,14 +38,26 @@ INFUSIONS = {
                        [it('ingot_void'), it('vishroom'), it('ingot_void'), it('vishroom')]),
     'portability': ('infusion_vat', 6, [('vacuos', 16), ('vinculum', 16)], [JAR, it('minecraft:ender_pearl')]),
 }
-for name, (research, inst, asp_pairs, comps) in INFUSIONS.items():
-    w(f'data/{NS}/recipe/creature_infusion/{name}.json', {
+def write_infusion(name, suffix, research, inst, asp_pairs, comps, cond):
+    c = {'neoforge:conditions': cond} if cond else {}
+    w(f'data/{NS}/recipe/creature_infusion/{name}{suffix}.json', c | {
         'type': f'{NS}:creature_infusion', 'trait': f'{NS}:{name}', 'components': comps, 'aspects': aspects(asp_pairs),
         'instability': inst, 'requires': gate(research, 1)})
     # the page the research book draws: an infusion over the unobtainable dummy catalyst (the real altar can never craft it)
-    w(f'data/{NS}/recipe/infusion/display_{name}.json', {
+    w(f'data/{NS}/recipe/infusion/display_{name}{suffix}.json', c | {
         'type': f'{T}:infusion', 'catalyst': it(f'{NS}:vat_dummy'), 'components': comps, 'aspects': aspects(asp_pairs),
         'instability': instab(inst), 'research': gate(research, 1), 'result': {'count': 1, 'id': f'{NS}:infusion_{name}'}})
+
+
+# ventus (TC4 WEATHER, user 2026-11-27) needs Thaumic Additions: <name>.json loads with it, <name>_no_thaumadditions.json (aer x1.5,
+# rounded up) without it. The research page lists both display ids; the one that did not load is skipped.
+NO_ADDITIONS = f'_no_{ADDITIONS}'
+for name, (research, inst, asp_pairs, comps) in INFUSIONS.items():
+    if any(a == VENTUS for a, _ in asp_pairs):
+        write_infusion(name, '', research, inst, asp_pairs, comps, [loaded(ADDITIONS)])
+        write_infusion(name, NO_ADDITIONS, research, inst, addon_fallback(asp_pairs, VENTUS, 'aer'), comps, [not_loaded(ADDITIONS)])
+    else:
+        write_infusion(name, '', research, inst, asp_pairs, comps, None)
 
 # the jar Portability wants: lane A's critter jar (an empty tag until it exists)
 w(f'data/{NS}/tags/item/portability_jar.json', {'replace': False, 'values': [{'id': f'{NS}:soul_jar', 'required': False}]})
@@ -60,7 +73,7 @@ entry('infusion_vat', 10, -1, f'{NS}:vat_matrix', [f'{NS}:healing_vat', f'{NS}:f
       addenda=[{'text': f'research.{NS}.infusion_vat.addendum_0', 'required_research': [f'{NS}:incarnation_vat']}])
 DISPLAYS = lambda names: [f'{NS}:infusion/display_{n}' for n in names]
 entry('general_infusion', 12, -3, f'{NS}:infusion_enderheart', [f'{NS}:infusion_vat'], [('bestia', 1)],
-      DISPLAYS(['quicksilver_limbs', 'thaumium_claws', 'awakened_blood', 'diamondflesh', 'enderheart', 'shockskin']),
+      DISPLAYS(['quicksilver_limbs', 'thaumium_claws', 'awakened_blood', 'diamondflesh', 'enderheart', 'shockskin', 'shockskin' + NO_ADDITIONS]),
       meta=['hidden', 'round'], complexity=1)
 entry('instilled_loyalty', 15, -1, f'{NS}:infusion_instilled_loyalty', [f'{NS}:general_infusion'],
       [('cognitio', 4), ('bestia', 3), ('permutatio', 3)], DISPLAYS(['instilled_loyalty']), meta=['hidden'], complexity=2)

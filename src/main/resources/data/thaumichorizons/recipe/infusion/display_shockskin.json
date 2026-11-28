@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumadditions"
+    }
+  ],
   "type": "thaumaturge:infusion",
   "catalyst": {
     "item": "thaumichorizons:vat_dummy"
@@ -33,7 +39,7 @@
       "amount": 12
     },
     {
-      "aspect": "thaumaturge:aer",
+      "aspect": "thaumadditions:ventus",
       "amount": 4
     }
   ],

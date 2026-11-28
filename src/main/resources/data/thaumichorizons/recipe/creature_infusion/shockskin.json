@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "thaumadditions"
+    }
+  ],
   "type": "thaumichorizons:creature_infusion",
   "trait": "thaumichorizons:shockskin",
   "components": [
@@ -31,7 +37,7 @@
       "amount": 12
     },
     {
-      "aspect": "thaumaturge:aer",
+      "aspect": "thaumadditions:ventus",
       "amount": 4
     }
   ],

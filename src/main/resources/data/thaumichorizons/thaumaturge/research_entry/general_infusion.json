@@ -28,7 +28,8 @@
         "thaumichorizons:infusion/display_awakened_blood",
         "thaumichorizons:infusion/display_diamondflesh",
         "thaumichorizons:infusion/display_enderheart",
-        "thaumichorizons:infusion/display_shockskin"
+        "thaumichorizons:infusion/display_shockskin",
+        "thaumichorizons:infusion/display_shockskin_no_thaumadditions"
       ]
     }
   ],
