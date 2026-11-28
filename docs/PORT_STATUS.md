@@ -223,3 +223,7 @@ TC4 WEATHER now maps to Thaumic Additions CE's `thaumadditions:ventus` (user, 20
 ## Audio pass (0.11.13; replaces 0.11.12)
 
 Launch sweep step 3 (user A1: host sound by reference, then vanilla, then generated). Cactus golem thorns: vanilla `THORNS_HIT` on the attacker. Gateway portal: host `evilportal` ambient (client, `animateTick`). Seroconverter aspect add/remove and Vis Dynamo cells: host `hhoff` click (client). Vortex Attenuator wand click: host `tool` (was an amethyst step). No new sound events. Choices per moment, with the rows that needed nothing: `docs/lanes/horizons.md` (workspace). Tests `HorizonsSoundTests` (batch `horizons_sound`, 3). Needs in-game testing: QA check `sounds` ("Horizons sounds").
+
+## Key-packet log limit (0.11.14; replaces 0.11.13)
+
+Launch audit A4: a self-infusion key packet from a player without the infusion (a modified client) is still refused, but its WARN is logged at most once a minute per player (later ones at debug; cleared on logout and server stop), so it cannot flood the server log. Test `forged_self_keys_are_refused_and_the_warning_is_rate_limited` (`HorizonsSelfTests`). Nothing to test in game.

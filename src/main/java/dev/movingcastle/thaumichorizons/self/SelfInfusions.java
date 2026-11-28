@@ -8,7 +8,10 @@ import com.leclowndu93150.thaumaturge.registry.TTMobEffects;
 import dev.movingcastle.thaumichorizons.ThaumicHorizons;
 import dev.movingcastle.thaumichorizons.network.SelfSyncPayload;
 import dev.movingcastle.thaumichorizons.registry.THInfusion;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -27,6 +30,7 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -106,7 +110,13 @@ public final class SelfInfusions {
     public static boolean handleKey(ServerPlayer player, int action) {
         int need = required(action);
         if (need < 0 || !has(player, need)) {
-            ThaumicHorizons.LOG.warn("{} sent a self-infusion key ({}) without the infusion", player.getGameProfile().getName(), action);
+            // refused; the WARN is rate limited per player so a modified client cannot flood the log (launch audit horizons-A4)
+            if (shouldWarnRefusal(player.getUUID(), System.nanoTime())) {
+                ThaumicHorizons.LOG.warn("{} sent a self-infusion key ({}) without the infusion (further ones from this player "
+                        + "are logged at debug for a minute)", player.getGameProfile().getName(), action);
+            } else {
+                ThaumicHorizons.LOG.debug("{} sent a self-infusion key ({}) without the infusion", player.getGameProfile().getName(), action);
+            }
             return false;
         }
         SelfData d = data(player);
@@ -282,6 +292,30 @@ public final class SelfInfusions {
             returnWarp(player);
             player.setData(THInfusion.SELF, data(player).reset());
         }
+    }
+
+    /** Last refusal WARN per player (nanoTime); written only on refused key packets, cleared on logout and server stop. */
+    private static final Map<UUID, Long> LAST_REFUSAL_WARN = new HashMap<>();
+    private static final long REFUSAL_WARN_INTERVAL = 60_000_000_000L;
+
+    /** Whether a refused key packet from this player, at {@code now} (nanoTime), gets a WARN: at most one a minute per player. */
+    public static boolean shouldWarnRefusal(UUID id, long now) {
+        Long last = LAST_REFUSAL_WARN.get(id);
+        if (last != null && now - last < REFUSAL_WARN_INTERVAL) {
+            return false;
+        }
+        LAST_REFUSAL_WARN.put(id, now);
+        return true;
+    }
+
+    @SubscribeEvent
+    public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        LAST_REFUSAL_WARN.remove(event.getEntity().getUUID());
+    }
+
+    @SubscribeEvent
+    public static void onServerStopped(ServerStoppedEvent event) {
+        LAST_REFUSAL_WARN.clear();
     }
 
     @SubscribeEvent
