@@ -228,12 +228,14 @@ public final class SeroconverterScreen extends AbstractContainerScreen<Seroconve
         }
         for (int i = 0; i < PALETTE && this.offset + i < palette.size(); i++) {
             if (in(x, y, 14 + 18 * (i / 2), 83 + (i % 2 == 0 ? 18 : 0), 16, 16) && this.menu.selectedCount() < SeroconverterBlockEntity.MAX_SELECTED) {
+                ScreenSounds.hhoff(this.minecraft);
                 this.button(SeroconverterMenu.BUTTON_ADD + palette.get(this.offset + i));
                 return true;
             }
         }
         for (int i = 0; i < this.menu.selectedCount(); i++) {
             if (in(x, y, 54 + (i % 2) * 17, 12 + 17 * (i / 2), 16, 16)) {
+                ScreenSounds.hhoff(this.minecraft);
                 this.button(SeroconverterMenu.BUTTON_REMOVE + i);
                 return true;
             }

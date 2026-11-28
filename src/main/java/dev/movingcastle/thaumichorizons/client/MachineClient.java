@@ -232,6 +232,7 @@ public final class MachineClient {
             double y = mouseY - this.topPos;
             for (int i = 0; i < 6; i++) {
                 if (x >= CELLS[i][0] && y >= CELLS[i][1] && x <= CELLS[i][0] + 16 && y <= CELLS[i][1] + 16) {
+                    ScreenSounds.hhoff(this.minecraft);
                     if (this.minecraft != null && this.minecraft.gameMode != null) {
                         this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, i + 1);
                     }

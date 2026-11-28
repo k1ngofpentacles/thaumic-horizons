@@ -6,7 +6,7 @@ import dev.movingcastle.thaumichorizons.registry.THPlanar;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.sounds.SoundEvents;
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
@@ -81,7 +81,7 @@ public final class VortexAttenuatorBlock extends BaseEntityBlock {
         if (stack.getItem() instanceof ItemWand) {
             if (!level.isClientSide()) {
                 level.setBlock(pos, state.setValue(FACING, hit.getDirection()), Block.UPDATE_ALL);
-                level.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_STEP, SoundSource.BLOCKS, 0.8F, 1.0F);
+                level.playSound(null, pos, TTSounds.TOOL.get(), SoundSource.BLOCKS, 0.5F, 0.9F + level.random.nextFloat() * 0.2F);
                 if (level.getBlockEntity(pos) instanceof VortexAttenuatorBlockEntity be) {
                     be.wake();
                 }

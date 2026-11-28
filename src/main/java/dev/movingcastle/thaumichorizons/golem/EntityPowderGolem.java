@@ -452,6 +452,8 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.mov
         if (hurt && getGolemType() == GolemType.CACTUS && !source.is(DamageTypes.THORNS) && source.getEntity() instanceof LivingEntity attacker
                 && attacker != this && !(level().isClientSide())) {
             attacker.hurt(damageSources().thorns(this), 2.0F + random.nextInt(2));
+            level().playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(), net.minecraft.sounds.SoundEvents.THORNS_HIT,
+                    attacker.getSoundSource(), 0.5F, 1.0F);
         }
         return hurt;
     }

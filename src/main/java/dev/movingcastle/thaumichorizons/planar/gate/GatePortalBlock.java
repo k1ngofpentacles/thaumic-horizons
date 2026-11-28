@@ -1,6 +1,8 @@
 package dev.movingcastle.thaumichorizons.planar.gate;
 
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import com.mojang.serialization.MapCodec;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -67,6 +69,9 @@ public final class GatePortalBlock extends Block {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         boolean x = state.getValue(AXIS) == Direction.Axis.X;
+        if (random.nextInt(100) == 0) {
+            level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, TTSounds.EVILPORTAL.get(), SoundSource.BLOCKS, 1.0F, 1.0F, false);
+        }
         for (int i = 0; i < 4; i++) {
             double px = pos.getX() + random.nextFloat();
             double py = pos.getY() + random.nextFloat();
