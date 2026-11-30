@@ -238,3 +238,7 @@ Scope P3 of `../../docs/design/port-finish-decisions.md`; decisions `../../docs/
 - Already ported earlier, recorded here: the lightning-animated golem (H7-3b, Animus Cloud bolts) and the Disposable Wand Casting (H7-5, the Crystalline Wand).
 - Tests: `HorizonsSlimeTests` (`horizons_h8_slimes`), `HorizonsSmallItemTests` (`horizons_h8_small`), four `PlaneTransfer` touch tests in `HorizonsPlaneTests` (`touch()`'s choice split into `PlaneTransfer.choose`, behaviour unchanged).
 - Needs in-game testing: the QA checks for the five features above.
+
+## 0.12.1 research background
+
+- The Thaumonomicon Horizons tab background was quilted (host wraps the 512 texture past its edge). `mixin/client/HorizonsResearchBackgroundMixin` (config `thaumichorizons.client.mixins.json`, optional, client) draws one clamped copy; the math is `client/ResearchBackdrop` (pure, tested by `research_background_shows_one_copy` in `HorizonsHostAssetTests`). Needs an in-game look.

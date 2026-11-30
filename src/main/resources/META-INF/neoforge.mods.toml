@@ -58,3 +58,7 @@ type = "optional"
 versionRange = "[0.12.0,)"
 ordering = "AFTER"
 side = "BOTH"
+
+# Research tab background: draws the Horizons tab as one clamped copy instead of the host wrapped, quilted one (optional, client only).
+[[mixins]]
+config = "thaumichorizons.client.mixins.json"
