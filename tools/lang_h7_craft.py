@@ -29,6 +29,9 @@ for rid, orig, s0, s1 in R:
 
 L[f'item.{NS}.void_putty'] = o('item.voidPutty.name')
 L[f'item.{NS}.inert_crystal_wand'] = o('item.crystalWand.name')
+# The host names a wand from its rod and cap id paths; the Crystalline Wand's parts are ours, so they need the keys.
+L['wand.thaumaturge.rod.crystal'] = 'Crystalline'
+L['wand.thaumaturge.cap.crystal'] = 'Crystal Capped'
 L[f'entity.{NS}.voidling'] = 'Voidling'
 L[f'block.{NS}.balanced_crystal_cluster'] = 'Balanced Crystal Cluster'
 L[f'message.{NS}.golem_warning_1'] = o('thaumichorizons.golemWarning1')
