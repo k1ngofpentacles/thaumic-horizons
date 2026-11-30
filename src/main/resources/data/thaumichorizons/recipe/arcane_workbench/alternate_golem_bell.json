@@ -1,0 +1,30 @@
+{
+  "type": "thaumaturge:arcane_workbench_shaped",
+  "pattern": [
+    "QQ ",
+    "QQ ",
+    "  S"
+  ],
+  "key": {
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "vis": 5,
+  "crystals": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    }
+  ],
+  "research": {
+    "entry": "thaumichorizons:alternate_golem_bell"
+  },
+  "result": {
+    "count": 1,
+    "id": "thaumaturge:golem_bell"
+  }
+}

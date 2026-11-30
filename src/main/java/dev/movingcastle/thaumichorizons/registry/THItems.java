@@ -13,6 +13,10 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class THItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(ThaumicHorizons.MODID);
 
+    /** Original itemSuicidePill (H8, user S2 a): creative tab only, no recipe or research. */
+    public static final DeferredItem<Item> SUICIDE_INJECTION = ITEMS.register("suicide_injection",
+            () -> new dev.movingcastle.thaumichorizons.item.SuicideInjectionItem(new Item.Properties()));
+
     // --- H1 cycle 1
     public static final DeferredItem<Item> NUTRIENTS = ITEMS.register("nutrients", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> EGG_INCUBATED = ITEMS.register("egg_incubated", () -> new IncubatedEggItem(new Item.Properties()));

@@ -21,6 +21,8 @@ public final class PlanarSlimeClient {
     public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(THPlanarBlocks.MEAT_SLIME.get(), c -> new Textured(c, ThaumicHorizons.id("textures/entity/meat_slime.png")));
         event.registerEntityRenderer(THPlanarBlocks.MERCURIAL_SLIME.get(), c -> new Textured(c, ThaumicHorizons.id("textures/entity/mercurial_slime.png")));
+        event.registerEntityRenderer(THPlanarBlocks.VOLT_SLIME.get(), c -> new Textured(c, ThaumicHorizons.id("textures/entity/volt_slime.png")));
+        event.registerEntityRenderer(THPlanarBlocks.MED_SLIME.get(), c -> new Textured(c, ThaumicHorizons.id("textures/entity/med_slime.png")));
     }
 
     private static final class Textured extends SlimeRenderer {

@@ -870,6 +870,12 @@
         "aspect": "thaumaturge:praecantatio",
         "amount": 2
       }
+    ],
+    "thaumichorizons:meat_nugget": [
+      {
+        "aspect": "forbiddenmagic:corpus",
+        "amount": 1
+      }
     ]
   }
 }

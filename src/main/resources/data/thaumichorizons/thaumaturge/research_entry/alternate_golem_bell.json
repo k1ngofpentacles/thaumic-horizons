@@ -1,0 +1,40 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.alternate_golem_bell.title",
+  "parents": [],
+  "column": -2,
+  "row": 0,
+  "icons": [
+    "thaumaturge:golem_bell"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.alternate_golem_bell.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ],
+      "recipes": [
+        "thaumichorizons:arcane_workbench/alternate_golem_bell"
+      ]
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:ordo",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:potentia",
+      "amount": 1
+    },
+    {
+      "aspect": "thaumaturge:vitreus",
+      "amount": 1
+    }
+  ],
+  "complexity": 1
+}

@@ -227,3 +227,14 @@ Launch sweep step 3 (user A1: host sound by reference, then vanilla, then genera
 ## Key-packet log limit (0.11.14; replaces 0.11.13)
 
 Launch audit A4: a self-infusion key packet from a player without the infusion (a modified client) is still refused, but its WARN is logged at most once a minute per player (later ones at debug; cleared on logout and server stop), so it cannot flood the server log. Test `forged_self_keys_are_refused_and_the_warning_is_rate_limited` (`HorizonsSelfTests`). Nothing to test in game.
+
+## H8: finishing the port (0.12.0; replaces 0.11.15)
+
+Scope P3 of `../../docs/design/port-finish-decisions.md`; decisions `../../docs/design/h8-decisions.md` (S1-S4), facts `h8-original-facts.md`.
+- **Volt Slime** and **Med Slime** (`planar/entity/VoltSlime`, `MedSlime`; spawn eggs only, no natural or plane spawn, as the original): Volt zaps its last attacker every 2 ticks (0.5 magic, arc, zap) while the attacker counts; Med heals a hurt player who touches it by size + 1 and pops (harmless blast, slime attack sound). Original textures (LGPL). Entity aspects chosen by us (S4; the original had none). Supersedes the old "Med Slime left out with Volt" note.
+- **Meat Nugget** (food 1 / 0.1, corpus 1): Infernal Furnace bonus from Unidentifiable Meat (chance 0.33), in `thaumaturge:meat_chunks` so the host's Triple Meat Treat takes it (S1).
+- **Suicide Injection** (creative only, as the original: no recipe): 1000 armour-bypassing damage of type `thaumichorizons:suicide`, stack kept (S2).
+- **Alternate Golem Bell** research (-2,0, open from the start) with an arcane recipe for the host bell (Ordo 5) (S3).
+- Already ported earlier, recorded here: the lightning-animated golem (H7-3b, Animus Cloud bolts) and the Disposable Wand Casting (H7-5, the Crystalline Wand).
+- Tests: `HorizonsSlimeTests` (`horizons_h8_slimes`), `HorizonsSmallItemTests` (`horizons_h8_small`), four `PlaneTransfer` touch tests in `HorizonsPlaneTests` (`touch()`'s choice split into `PlaneTransfer.choose`, behaviour unchanged).
+- Needs in-game testing: the QA checks for the five features above.

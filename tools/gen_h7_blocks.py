@@ -125,13 +125,16 @@ add_item_aspects('deep_crystal', [('vitreus', 4), ('lux', 4), ('permutatio', 2)]
 add_item_aspects('primordial_fossil', [('alienis', 16), ('mortuus', 8)])
 add_entity_aspects('meat_slime', [('bestia', 6), ('aqua', 6), ('desiderium', 4)])
 add_entity_aspects('mercurial_slime', [('metallum', 8), ('aqua', 6), ('permutatio', 4)])
+# h8 S4 (user 2026-11-30, docs/design/h8-decisions.md): the original registered no entity aspects for any slime; these follow the two above
+add_entity_aspects('volt_slime', [('potentia', 6), ('aqua', 6), ('aversio', 4)])
+add_entity_aspects('med_slime', [('victus', 10), ('aqua', 6)])
 
 # ---------------------------------------------------------------- research: Primordial Fossils (lost: found by picking up a fossil; original cell 20,10, round, text only)
 # the flag the entry waits on is the host's own scan key of the fossil item (a scan learns it; picking the fossil up does too, see FossilPickup)
 entry('leviathan', 20, 10, f'{NS}:primordial_fossil', [f'{NS}:pocket_plane', f'~{T}:scanned/item/{NS}/primordial_fossil'], [], [], meta=['hidden', 'round'], complexity=1, autounlock=True)
 
 # spawn egg models
-for e in ('meat_slime', 'mercurial_slime'):
+for e in ('meat_slime', 'mercurial_slime', 'volt_slime', 'med_slime'):
     spawn_egg_model(e)
 
 
@@ -228,7 +231,7 @@ w(f'assets/{NS}/textures/block/deep_crystal.png.mcmeta', {'animation': {'frameti
 
 # the slimes use the original textures unaltered (LGPL, credited; user, 2026-11-23): the 1.7.10 slime UV layout is the vanilla 1.21 one
 REF_ENTITY = os.path.join(REF, '..', 'entity')
-for ours, orig in (('meat_slime', 'meatslime'),):  # mercurial_slime.png is our own redraw (gen_art_redraw.py)
+for ours, orig in (('meat_slime', 'meatslime'), ('volt_slime', 'voltslime'), ('med_slime', 'medslime')):  # mercurial_slime.png is our own redraw (gen_art_redraw.py)
     wid, hei, px = read_png(open(os.path.join(REF_ENTITY, orig + '.png'), 'rb').read())
     save(f'entity/{ours}.png', wid, hei, px)
 print('H7-3a blocks done')

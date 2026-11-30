@@ -72,19 +72,30 @@ public final class PlaneTransfer {
             return;
         }
         for (ServerPlayer p : level.getEntitiesOfClass(ServerPlayer.class, new AABB(pos))) {
-            if (p.isPassenger() || p.isVehicle() || p.isSpectator()) {
-                continue;
-            }
-            if (p.getPortalCooldown() > 0) {
-                p.setPortalCooldown(10);
-                continue;
-            }
-            if (pocket) {
-                leave(p, PlaneRecord.idAtZ(pos.getZ()));
-            } else {
-                enter(p, planeId);
+            switch (choose(p.isPassenger() || p.isVehicle() || p.isSpectator(), p.getPortalCooldown(), pocket)) {
+                case COOLDOWN -> p.setPortalCooldown(10);
+                case LEAVE -> leave(p, PlaneRecord.idAtZ(pos.getZ()));
+                case ENTER -> enter(p, planeId);
+                case NONE -> {
+                }
             }
         }
+    }
+
+    /** What a rift does with a player touching it. */
+    public enum Action {
+        NONE, COOLDOWN, ENTER, LEAVE
+    }
+
+    /** The pure choice {@link #touch} makes per player: skipped, cooldown topped up, or moved (out of a plane when {@code pocket}, else into it). */
+    public static Action choose(boolean skipped, int portalCooldown, boolean pocket) {
+        if (skipped) {
+            return Action.NONE;
+        }
+        if (portalCooldown > 0) {
+            return Action.COOLDOWN;
+        }
+        return pocket ? Action.LEAVE : Action.ENTER;
     }
 
     /** Sends a player into a plane (to its arrival pad); makes sure the exit vortex stands. */

@@ -1,0 +1,11 @@
+{
+  "values": {
+    "thaumichorizons:unidentifiable_meat": [
+      {
+        "chance": 0.33,
+        "count": 1,
+        "items": "thaumichorizons:meat_nugget"
+      }
+    ]
+  }
+}

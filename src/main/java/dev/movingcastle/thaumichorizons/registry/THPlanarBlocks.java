@@ -9,6 +9,8 @@ import dev.movingcastle.thaumichorizons.planar.cloud.CloudKind;
 import dev.movingcastle.thaumichorizons.planar.block.FossilBlock;
 import dev.movingcastle.thaumichorizons.planar.block.SpikeBlock;
 import dev.movingcastle.thaumichorizons.planar.entity.MeatSlime;
+import dev.movingcastle.thaumichorizons.planar.entity.MedSlime;
+import dev.movingcastle.thaumichorizons.planar.entity.VoltSlime;
 import dev.movingcastle.thaumichorizons.planar.entity.MercurialSlime;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -103,6 +105,10 @@ public final class THPlanarBlocks {
     public static final DeferredItem<Item> UNIDENTIFIABLE_COOKED_MEAT = ITEMS.register("unidentifiable_cooked_meat",
             () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(7).saturationModifier(0.7F).build())));
 
+    /** Unidentifiable Meat Nugget (original {@code itemMeatNugget}, food 1 / 0.1): the infernal furnace bonus of the meat; in {@code thaumaturge:meat_chunks}. */
+    public static final DeferredItem<Item> MEAT_NUGGET = ITEMS.register("meat_nugget",
+            () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(1).saturationModifier(0.1F).build())));
+
     /** The finite lightning bolt of the Thunder and Animus Clouds (vanilla lightning with a synced length). */
     public static final DeferredHolder<EntityType<?>, EntityType<CloudBolt>> CLOUD_BOLT = ENTITIES.register("cloud_bolt",
             () -> EntityType.Builder.<CloudBolt>of(CloudBolt::new, MobCategory.MISC).noSave().sized(0.0F, 0.0F).clientTrackingRange(16)
@@ -118,7 +124,18 @@ public final class THPlanarBlocks {
     public static final DeferredHolder<EntityType<?>, EntityType<MercurialSlime>> MERCURIAL_SLIME = ENTITIES.register("mercurial_slime",
             () -> EntityType.Builder.<MercurialSlime>of(MercurialSlime::new, MobCategory.MONSTER).sized(0.52F, 0.52F).eyeHeight(0.325F).spawnDimensionsScale(4.0F)
                     .clientTrackingRange(10).build("mercurial_slime"));
-    public static final DeferredItem<DeferredSpawnEggItem> MEAT_SLIME_EGG = ITEMS.register("meat_slime_spawn_egg",
+    /** Volt and Med Slime (H8): spawn egg only, no natural or plane spawn (user, 2026-11-30). */
+    public static final DeferredHolder<EntityType<?>, EntityType<VoltSlime>> VOLT_SLIME = ENTITIES.register("volt_slime",
+            () -> EntityType.Builder.<VoltSlime>of(VoltSlime::new, MobCategory.MONSTER).sized(0.52F, 0.52F).eyeHeight(0.325F).spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10).build("volt_slime"));
+    public static final DeferredHolder<EntityType<?>, EntityType<MedSlime>> MED_SLIME = ENTITIES.register("med_slime",
+            () -> EntityType.Builder.<MedSlime>of(MedSlime::new, MobCategory.MONSTER).sized(0.52F, 0.52F).eyeHeight(0.325F).spawnDimensionsScale(4.0F)
+                    .clientTrackingRange(10).build("med_slime"));
+    public static final DeferredItem<DeferredSpawnEggItem> VOLT_SLIME_EGG = ITEMS.register("volt_slime_spawn_egg",
+            () -> new DeferredSpawnEggItem(VOLT_SLIME, 0xB9E43E, 0x23AEAC, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MED_SLIME_EGG = ITEMS.register("med_slime_spawn_egg",
+            () -> new DeferredSpawnEggItem(MED_SLIME, 0x6ACC81, 0xA83A2F, new Item.Properties()));
+    public static final DeferredItem<DeferredSpawnEggItem> MEAT_SLIME_EGG =ITEMS.register("meat_slime_spawn_egg",
             () -> new DeferredSpawnEggItem(MEAT_SLIME, 0xE2606F, 0x962A3C, new Item.Properties()));
     public static final DeferredItem<DeferredSpawnEggItem> MERCURIAL_SLIME_EGG = ITEMS.register("mercurial_slime_spawn_egg",
             () -> new DeferredSpawnEggItem(MERCURIAL_SLIME, 0xC8CEDA, 0x788096, new Item.Properties()));
@@ -148,6 +165,8 @@ public final class THPlanarBlocks {
     private static void attributes(EntityAttributeCreationEvent event) {
         event.put(MEAT_SLIME.get(), Monster.createMonsterAttributes().build());
         event.put(MERCURIAL_SLIME.get(), Monster.createMonsterAttributes().build());
+        event.put(VOLT_SLIME.get(), Monster.createMonsterAttributes().build());
+        event.put(MED_SLIME.get(), Monster.createMonsterAttributes().build());
     }
 
     private static void tab(BuildCreativeModeTabContentsEvent event) {
@@ -155,8 +174,11 @@ public final class THPlanarBlocks {
             BLOCK_ITEMS.values().forEach(i -> event.accept(i.get()));
             event.accept(UNIDENTIFIABLE_MEAT.get());
             event.accept(UNIDENTIFIABLE_COOKED_MEAT.get());
+            event.accept(MEAT_NUGGET.get());
             event.accept(MEAT_SLIME_EGG.get());
             event.accept(MERCURIAL_SLIME_EGG.get());
+            event.accept(VOLT_SLIME_EGG.get());
+            event.accept(MED_SLIME_EGG.get());
         }
     }
 }
