@@ -53,7 +53,7 @@ for n in ('eye_cluster', 'bone', 'lump_of_flesh', 'primordial_fossil'):
     cube(n)
 loot_count('eye_cluster', 'minecraft:spider_eye', 3, 5, True)       # original: 3 + rand(3) spider eyes (+ fortune)
 loot_count('bone', 'minecraft:bone', 3, 5)                          # original: 3 + rand(3) bone
-loot_count('lump_of_flesh', 'minecraft:rotten_flesh', 3, 5)         # original dropped bones (copy slip); drops flesh here
+loot_count('lump_of_flesh', 'minecraft:bone', 3, 5, True)            # original BlockFlesh: 3 + rand(3) bones (+ fortune); user 2026-12-01
 drop_self_loot('primordial_fossil')
 
 for d in DYES:

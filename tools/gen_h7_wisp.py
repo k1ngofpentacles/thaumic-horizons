@@ -41,5 +41,5 @@ def icon():
 write_png(os.path.join(A, 'textures', 'item/wisp_essence.png'), 16, 16, icon())
 w(f'assets/{NS}/models/item/wisp_essence.json', {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'{NS}:item/wisp_essence'}})
 w('data/c/tags/item/wisp_essences.json', {'replace': False, 'values': [f'{NS}:wisp_essence']})
-add_item_aspects('wisp_essence', [('auram', 2), ('volatus', 2), ('spiritus', 2)])
+add_item_aspects('wisp_essence', [('auram', 2)])
 print('H7-1b wisp essence data done')

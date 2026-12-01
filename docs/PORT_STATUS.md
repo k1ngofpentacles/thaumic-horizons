@@ -76,7 +76,7 @@ client, the lazy-generation hitch at radius 127, the rift walk-through feel, mul
 
 - Item `thaumichorizons:wisp_essence` (component `thaumichorizons:wisp_aspect`, tag `c:wisp_essences`, own art tinted by aspect, one creative-tab stack per aspect, name "Ethereal Essence (Aspect)" as TC4). Thaumaturge wisps drop one of their aspect instead of the host crystal (`planar/WispDrops`, LivingDropsEvent: the crystal is hardcoded in the entity). Planar Conduit takes the tag; Ethereal Shard takes only wisp essence and drops it back.
 - H7-1 deviations 3-5 reverted: the amplifier keeps the original +10 base and stock with no extra charge (the host's own refill draws chunk vis for the raised base); amplifiers are eaten by the rift cube at 50 ticks; the cube eats unbreakable blocks too.
-- Deviation kept: TC4 stored the aspect as a 2-point list; the component holds the aspect with amount 1. The 2-per-drop of TC4 is one item here.
+- ~~Deviation kept: TC4 stored the aspect as a 2-point list; the component holds the aspect with amount 1.~~ Reverted in 0.12.4 (user, 2026-12-01): the essence holds 2 of its aspect again (see 0.12.4).
 - Needs in-game testing: QA spec `horizons_h7_1` (checks `wisp_essence`, `amplifier`, `fourth_amplifier`).
 
 ## H7-3a: the plane's features, blocks, effects and slimes (0.7.0; 0.7.1: the slimes use the original textures)
@@ -250,3 +250,9 @@ Scope P3 of `../../docs/design/port-finish-decisions.md`; decisions `../../docs/
 ## 0.12.3 research text pass (2026-12-01)
 
 - Our own research text (the stage_1 notes below each original page) brought through the text-style lint (`tools/text-style/`): 19 FAIL to 0 (British spellings, hotbar/Curios, UI openers, spec lines), WARN 40 to 16. Carried-over original sentences untouched. Text checked against the code: the vis of the three spell parts comes from wands on the hotbar ("a wand you keep ready at hand"); wisp entry now says a slain wisp leaves Ethereal Essence; boat speeds in words (0.45/0.35 and 0.50/0.35). Facts: `../../docs/agents/retro/horizons-text-pass-facts.md`. No behaviour change.
+
+## 0.12.4 drops back to the original (2026-12-01, user)
+
+- Lump of Flesh drops 3-5 bones (+ fortune), as the original BlockFlesh (the rotten flesh was a copy slip). Test `block_drops_and_the_flesh_fix` now expects bones.
+- Wisp essence holds 2 of its aspect again: component amount 2, and the stack reads as its aspect 2 + auram 2 (auram 4 for an auram essence), as TC4 (container list + fixed auram tag). Done through the host capability `EssentiaCapabilities.CONTAINER` (`item/WispEssenceAspects`, read-only); base data map is auram 2 only (was auram, volatus, spiritus 2). Shard and conduit still count items, as the original. Facts: `../../docs/agents/retro/horizons-wisp-essence-facts.md`.
+- Deviation kept on purpose (user, 2026-12-01, "Keep B"): the lens wheel key is B, not V (V is the bracelet cast key in Thaumic Bases; the original left its key unbound and its text says V). The carried-over research page still says V; our note below it says B.

@@ -14,7 +14,7 @@ import net.minecraft.world.item.ItemStack;
 /**
  * Wisp essence (original Thaumcraft 4 {@code ItemWispEssence}, which Thaumaturge lacks): one item holding one aspect, dropped by wisps
  * of that aspect, tinted by the aspect's colour. Used by the Planar Conduit (any aspect) and the Ethereal Shard (the whole stack of one
- * aspect adds capacity). The original stored the aspect as a 2-point list; here the component holds the aspect with amount 1 and the stack
+ * aspect adds capacity). The original stored the aspect as a 2-point list; here the component keeps the same 2 points (see {@link WispEssenceAspects}, which adds the original auram 2 tag) and the stack
  * count is the quantity.
  */
 public final class WispEssenceItem extends Item {
@@ -25,7 +25,7 @@ public final class WispEssenceItem extends Item {
     /** A stack of {@code count} wisp essences of {@code aspect}. */
     public static ItemStack of(Holder<IAspect> aspect, int count) {
         ItemStack stack = new ItemStack(THPlanar.WISP_ESSENCE.get(), count);
-        stack.set(THDataComponents.WISP_ASPECT.get(), new AspectInstance(aspect, 1));
+        stack.set(THDataComponents.WISP_ASPECT.get(), new AspectInstance(aspect, 2));
         return stack;
     }
 

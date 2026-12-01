@@ -133,6 +133,9 @@ public final class THPlanar {
         BLOCK_ENTITIES.register(modBus);
         SOUNDS.register(modBus);
         modBus.addListener(THPlanar::tab);
+        modBus.addListener((net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent e) -> e.registerItem(
+                com.leclowndu93150.thaumaturge.api.essentia.EssentiaCapabilities.CONTAINER,
+                (stack, ctx) -> new dev.movingcastle.thaumichorizons.item.WispEssenceAspects(stack), WISP_ESSENCE.get()));
         THPlanarBlocks.register(modBus);
         THPlanarGate.register(modBus);
         dev.movingcastle.thaumichorizons.planar.plane.PlaneEffectsTicker.register();

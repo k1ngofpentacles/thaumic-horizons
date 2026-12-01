@@ -783,14 +783,6 @@
       {
         "aspect": "thaumaturge:auram",
         "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:volatus",
-        "amount": 2
-      },
-      {
-        "aspect": "thaumaturge:spiritus",
-        "amount": 2
       }
     ],
     "thaumichorizons:planar_keystone": [
