@@ -107,7 +107,7 @@ for name, (research, inp, out, egg, inst, asp_pairs, comps) in SPECIES.items():
 
 # ---------------------------------------------------------------- chocolate, eggs
 w(f'data/{NS}/recipe/chocolate_bar.json', {
-    'type': 'minecraft:crafting_shaped', 'category': 'food', 'pattern': ['M'], 'key': {'M': CHOC_BUCKET},
+    'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': ['M'], 'key': {'M': CHOC_BUCKET},
     'result': {'count': 1, 'id': f'{NS}:chocolate_bar'}})
 w(f'data/{NS}/recipe/chocolate_block.json', {
     'type': 'minecraft:crafting_shapeless', 'category': 'building', 'ingredients': [it(f'{NS}:chocolate_bar')] * 9,

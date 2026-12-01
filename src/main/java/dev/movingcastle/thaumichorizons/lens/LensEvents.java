@@ -13,6 +13,9 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 /**
  * The night-vision lenses (decision H5): a hidden server-side night vision refreshed once a second while worn, marked as ours in an
  * attachment so a real potion is never removed. Illumine works out of water, Echo only in water.
+ * <p>
+ * The effect is not ambient: Thaumaturge Tinkers' Awakened Helm removes every ambient night vision each entity tick while the
+ * helm is not active ({@code AwakenedHelm.update}), so an ambient one never lasted a tick in a pack with that mod.
  */
 @EventBusSubscriber(modid = ThaumicHorizons.MODID)
 public final class LensEvents {
@@ -38,14 +41,14 @@ public final class LensEvents {
         boolean want = lens != null && wanted(lens, player.isEyeInFluid(FluidTags.WATER));
         boolean ours = player.getData(THLens.NV_OURS);
         MobEffectInstance cur = player.getEffect(MobEffects.NIGHT_VISION);
-        boolean looksOurs = cur != null && cur.isAmbient() && !cur.isVisible() && cur.getDuration() <= DURATION;
+        boolean looksOurs = cur != null && !cur.isVisible() && !cur.showIcon() && cur.getDuration() <= DURATION;
         if (ours && !looksOurs) {
             ours = false;
             player.setData(THLens.NV_OURS, false);
         }
         if (want) {
             if (cur == null || ours) {
-                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, DURATION, 0, true, false, false));
+                player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, DURATION, 0, false, false, false));
                 player.setData(THLens.NV_OURS, true);
             }
         } else if (ours) {
