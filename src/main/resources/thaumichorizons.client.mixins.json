@@ -1,8 +1,0 @@
-{
-  "required": false,
-  "minVersion": "0.8",
-  "package": "dev.movingcastle.thaumichorizons.mixin.client",
-  "compatibilityLevel": "JAVA_21",
-  "client": ["HorizonsResearchBackgroundMixin"],
-  "injectors": { "defaultRequire": 0 }
-}

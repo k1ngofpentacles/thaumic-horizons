@@ -241,4 +241,8 @@ Scope P3 of `../../docs/design/port-finish-decisions.md`; decisions `../../docs/
 
 ## 0.12.1 research background
 
-- The Thaumonomicon Horizons tab background was quilted (host wraps the 512 texture past its edge). `mixin/client/HorizonsResearchBackgroundMixin` (config `thaumichorizons.client.mixins.json`, optional, client) draws one clamped copy; the math is `client/ResearchBackdrop` (pure, tested by `research_background_shows_one_copy` in `HorizonsHostAssetTests`). Needs an in-game look.
+- The Thaumonomicon Horizons tab background was quilted (host wraps the 512 texture past its edge). `mixin/client/HorizonsResearchBackgroundMixin` drew one clamped copy (replaced in 0.12.2, see below). Needs an in-game look.
+
+## 0.12.2 research background moved to Castle Lib
+
+- The background is now drawn by Castle Lib (`castlelib` [0.2.0,), required) from `assets/thaumichorizons/castlelib/research_backgrounds.json`. The module's own mixin, `ResearchBackdrop` and `thaumichorizons.client.mixins.json` are deleted; no behaviour change. Test: `research_background_registered_with_castlelib` in `HorizonsHostAssetTests`.
