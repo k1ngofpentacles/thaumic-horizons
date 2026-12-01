@@ -3,7 +3,6 @@ package dev.movingcastle.thaumichorizons.golem;
 import com.leclowndu93150.thaumaturge.content.golem.EntityThaumaturgeGolem;
 import com.leclowndu93150.thaumaturge.content.golem.GolemProperties;
 import com.leclowndu93150.thaumaturge.content.golem.ItemSealPlacer;
-import com.leclowndu93150.thaumaturge.content.golem.ai.GolemSpaceNavigation;
 import com.leclowndu93150.thaumaturge.registry.TTGolemParts;
 import com.leclowndu93150.thaumaturge.registry.TTItems;
 import com.leclowndu93150.thaumaturge.registry.TTSounds;
@@ -241,7 +240,7 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.mov
     }
 
     /**
-     * Lets paths lead through closed wooden doors. With Sable present the host wraps its navigation in {@link GolemSpaceNavigation}
+     * Lets paths lead through closed wooden doors. With Sable present the host wraps its navigation in {@code GolemSpaceNavigation}
      * (ship decks), which hands ordinary terrain to an inner navigation it keeps private: build the wrapper again around one that may
      * open doors. Powder golems are always walkers. Runs after each host rebuild.
      */
@@ -254,7 +253,8 @@ public class EntityPowderGolem extends EntityThaumaturgeGolem implements dev.mov
         GroundPathNavigation ground = new GroundPathNavigation(this, level());
         ground.setCanOpenDoors(true);
         ground.setCanFloat(floats);
-        this.navigation = new GolemSpaceNavigation(this, level(), ground, false);
+        // A host without the wrapper class (early 1.1.1 build): plain ground navigation, no ship decks.
+        this.navigation = SpaceNavigationGuard.available() ? SpaceNavigationLink.wrap(this, level(), ground) : ground;
         this.navigation.setCanFloat(floats);
     }
 

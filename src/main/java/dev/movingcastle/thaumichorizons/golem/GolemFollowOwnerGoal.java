@@ -1,6 +1,5 @@
 package dev.movingcastle.thaumichorizons.golem;
 
-import com.leclowndu93150.thaumaturge.content.golem.ai.GolemSpaceNavigation;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -92,7 +91,7 @@ final class GolemFollowOwnerGoal extends Goal {
     /** Whether the golem is on its way, or the host is still working out a route over a ship. */
     private boolean approach(LivingEntity target) {
         boolean moving = this.golem.getNavigation().moveTo(target, this.speed);
-        if (this.golem.getNavigation() instanceof GolemSpaceNavigation spaces && (spaces.hasPendingSearch() || spaces.hasReadySearch())) {
+        if (SpaceNavigationGuard.available() && SpaceNavigationLink.searching(this.golem.getNavigation())) {
             return true;
         }
         Path path = this.golem.getNavigation().getPath();
