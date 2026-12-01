@@ -15,8 +15,8 @@ BR = '<BR>'
 L[f'research.{NS}.pocket_plane.title'] = o('tc.research_name.pocketPlane')
 L[f'research.{NS}.pocket_plane.stage_0'] = o('pocketPlane1')
 L[f'research.{NS}.pocket_plane.stage_1'] = (o('pocketPlane2') + BR + o('pocketPlane3') + BR +
-    'Drop a primordial pearl into a rift held by six attenuators. The pearl is used up and the plane takes its shape from the rift: its radius, colour, '
-    'terrain, caves and ores from the rift\'s aspects. Walk into the rift to go in, and into the vortex at the centre of the plane to come out. '
+    'Drop a primordial pearl into a rift held by six attenuators. The pearl is used up and the plane takes its shape from the rift: its radius, color, '
+    'terrain, caves and ores from the rift\'s aspects. Walk into the rift to go in, and into the vortex at the center of the plane to come out. '
     'Planes are shared: anyone may walk in through the rift, and the vortex inside never closes, even if the rift is gone.')
 
 L[f'block.{NS}.planar_boundary'] = o('tile.ThaumicHorizons_void.name')

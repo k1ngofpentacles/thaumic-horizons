@@ -16,13 +16,13 @@ R = [
     ('self_infusion', 'selfInfusion', ['selfInfusion1'], ['selfInfusion2', 'selfInfusion3']),
     # humanInfusion2 (Thaumium Fists) is text for something the original never built: left out by decision
     ('human_infusion', 'humanInfusion', ['humanInfusion1'], ['humanInfusion3', 'humanInfusion4']),
-    ('morphic_fingers', 'morphicFingers', ['morphicFingers1'], 'Lay the ingredients on the pedestals round the vat as for any infusion. Press M to open the workbench.'),
+    ('morphic_fingers', 'morphicFingers', ['morphicFingers1'], 'The ingredients go on the pedestals round the vat, as for any other infusion. The M key then opens the workbench.'),
     ('silver_heart', 'silverHeart', ['silverHeart1'], ['silverHeart2']),
-    ('synth_skin', 'synthSkin', ['synthSkin1'], 'Lay the ingredients on the pedestals round the vat as for any infusion.'),
-    ('amphibious', 'amphibious', ['amphibious1'], 'Lay the ingredients on the pedestals round the vat as for any infusion.'),
-    ('warped_tumor', 'warpedTumor', ['warpedTumor1'], 'Lay the ingredients on the pedestals round the vat as for any infusion.'),
-    ('spider_climb', 'spiderClimb', ['spiderClimb1'], 'Lay the ingredients on the pedestals round the vat as for any infusion.'),
-    ('chameleon_skin', 'chameleonSkin', ['chameleonSkin1'], 'Lay the ingredients on the pedestals round the vat as for any infusion.'),
+    ('synth_skin', 'synthSkin', ['synthSkin1'], 'The ingredients go on the pedestals round the vat, as for any other infusion.'),
+    ('amphibious', 'amphibious', ['amphibious1'], 'The ingredients go on the pedestals round the vat, as for any other infusion.'),
+    ('warped_tumor', 'warpedTumor', ['warpedTumor1'], 'The ingredients go on the pedestals round the vat, as for any other infusion.'),
+    ('spider_climb', 'spiderClimb', ['spiderClimb1'], 'The ingredients go on the pedestals round the vat, as for any other infusion.'),
+    ('chameleon_skin', 'chameleonSkin', ['chameleonSkin1'], 'The ingredients go on the pedestals round the vat, as for any other infusion.'),
 ]
 for rid, orig, s0, s1 in R:
     L[f'research.{NS}.{rid}.title'] = o(f'tc.research_name.{orig}')

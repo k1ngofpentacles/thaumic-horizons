@@ -23,9 +23,9 @@ L[f'research.{NS}.planar_keystone.stage_0'] = o('planarKeystone1')
 text2 = o('planarKeystone2').replace('100 vis of each primal', '250 vis of each primal')
 assert '250 vis' in text2
 L[f'research.{NS}.planar_keystone.stage_1'] = (text2 + BR +
-    'Imprint a blank keystone by using it on the vortex at the centre of a plane. The wand that opens a gateway must hold 250 vis of every primal aspect '
-    '(a primal staff or a sceptre; the cap discount applies), and nothing is drawn if the frame is wrong or the plane already has four gateways. '
-    'Take the keystone out with an empty hand, or break the receptacle or any frame block, to close it.')
+    'A blank keystone is imprinted by using it on the vortex at the center of a plane. The wand that opens a gateway must hold 250 vis of every primal aspect, '
+    'which in practice means a primal staff or a sceptre, though the discount of its caps still applies. Nothing is drawn if the frame is wrong or the plane '
+    'already has four gateways. Taking the keystone out with an empty hand, or breaking the receptacle or any frame block, closes the gateway.')
 L['message.thaumichorizons.gateway_banned'] = 'A gateway cannot be opened here.'
 L['message.thaumichorizons.gateway_full'] = 'This plane already has four open gateways.'
 L['message.thaumichorizons.gateway_no_frame'] = 'The gateway frame is incomplete.'

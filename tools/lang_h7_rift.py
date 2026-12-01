@@ -18,7 +18,7 @@ R = [
     ('planar_theory', 'planarTheory', o('planarTheory1'),
      o('planarTheory2')),
     ('transduction_amplifier', 'transductionAmplifier', o('transductionAmplifier1'),
-     o('transductionAmplifier2') + BR + 'Fix it to a side of an energized node (a node under a Node Transducer) and give it a redstone signal. Amplifiers on the four sides of the node all count; a fourth one turns the node into a planar rift about two and a half seconds later.'),
+     o('transductionAmplifier2') + BR + 'The amplifier works only when fixed to a side of an energized node, one held under a Node Transducer, and given a redstone signal. Amplifiers on all four sides of the node count toward the total. A fourth turns the node into a planar rift about two and a half seconds later.'),
     ('vortex_stabilizer', 'vortexStabilizer', o('vortexStabilizer1'),
      'Place the attenuator with its muzzle facing the node, powered by redstone: the beam reaches ten blocks and stops at the first block in its way. A wand click on a face turns it to point away from that face. Several attenuators may hold one node; the node gets its hunger back when the last beam goes.'),
     ('planar_rift', 'planarRift', o('planarRift1') + BR + o('planarRift2'),

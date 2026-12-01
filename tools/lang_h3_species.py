@@ -16,7 +16,7 @@ def _o(k):
     return _old[k]
 
 
-_ritual = 'Lay the ingredients on the pedestals round the vat as for any infusion.'
+_ritual = 'The ingredients go on the pedestals round the vat, as for any other infusion.'
 
 LANG = {
     # research

@@ -246,3 +246,7 @@ Scope P3 of `../../docs/design/port-finish-decisions.md`; decisions `../../docs/
 ## 0.12.2 research background moved to Castle Lib
 
 - The background is now drawn by Castle Lib (`castlelib` [0.2.0,), required) from `assets/thaumichorizons/castlelib/research_backgrounds.json`. The module's own mixin, `ResearchBackdrop` and `thaumichorizons.client.mixins.json` are deleted; no behaviour change. Test: `research_background_registered_with_castlelib` in `HorizonsHostAssetTests`.
+
+## 0.12.3 research text pass (2026-12-01)
+
+- Our own research text (the stage_1 notes below each original page) brought through the text-style lint (`tools/text-style/`): 19 FAIL to 0 (British spellings, hotbar/Curios, UI openers, spec lines), WARN 40 to 16. Carried-over original sentences untouched. Text checked against the code: the vis of the three spell parts comes from wands on the hotbar ("a wand you keep ready at hand"); wisp entry now says a slain wisp leaves Ethereal Essence; boat speeds in words (0.45/0.35 and 0.50/0.35). Facts: `../../docs/agents/retro/horizons-text-pass-facts.md`. No behaviour change.

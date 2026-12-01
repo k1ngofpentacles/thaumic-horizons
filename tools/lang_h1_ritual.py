@@ -16,9 +16,9 @@ def _o(k):
     return _old[k]
 
 
-_build = ('Set a Modified Runic Matrix on the lid of a formed vat. Ring the vat with pedestals no more than eight blocks away and '
-          'lay the ingredients of one infusion on them, one item to a pedestal; pipe the essentia into the vat. Strike the matrix with '
-          'a wand to begin. Skulls and other stabilisers, set in matching pairs round the vat, steady it.')
+_build = ('An infusion vat is a formed vat with a Modified Runic Matrix set on its lid. Pedestals ringing the vat, no more than eight '
+          'blocks away, hold the ingredients of one infusion, one item to a pedestal, while the essentia is piped into the vat itself. '
+          'A wand struck against the matrix begins the work. Skulls and other stabilizers, set in matching pairs round the vat, steady it.')
 
 LANG = {
     f'block.{NS}.vat_matrix': _o('tile.ThaumicHorizons_modMatrix.name'),
@@ -58,10 +58,10 @@ LANG = {
     f'research.{NS}.instilled_loyalty.stage_1': _o('generalInfusion7b'),
     f'research.{NS}.runic_creature.title': _o('tc.research_name.runicCreature'),
     f'research.{NS}.runic_creature.stage_0': _o('generalInfusion8'),
-    f'research.{NS}.runic_creature.stage_1': 'Lay the ingredients on the pedestals round the vat as for any infusion.',
+    f'research.{NS}.runic_creature.stage_1': 'The ingredients go on the pedestals round the vat, as for any other infusion.',
     f'research.{NS}.eldritch_fangs.title': _o('tc.research_name.eldritchFangs'),
     f'research.{NS}.eldritch_fangs.stage_0': _o('generalInfusion9'),
-    f'research.{NS}.eldritch_fangs.stage_1': 'Lay the ingredients on the pedestals round the vat as for any infusion.',
+    f'research.{NS}.eldritch_fangs.stage_1': 'The ingredients go on the pedestals round the vat, as for any other infusion.',
     f'research.{NS}.portability.title': _o('tc.research_name.portability'),
     f'research.{NS}.portability.stage_0': _o('portability1'),
     f'research.{NS}.portability.stage_1': 'Strike the infused creature with a wand to jar it. The jar is the one the Containment focus makes.',

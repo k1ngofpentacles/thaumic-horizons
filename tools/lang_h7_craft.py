@@ -14,11 +14,11 @@ L = json.load(open(PATH, encoding='utf-8'))
 BR = '<BR>'
 R = [
     ('wisp_spawn', 'wispSpawn', o('wispSpawn1'),
-     'Drop salis mundus into a stabilized rift: each grain makes one to four wisps at the rift, each of an aspect the rift holds. Wisps hunt whatever is near, so stand clear.'),
+     'Salis mundus dropped into a stabilized rift calls up wisps, one to four for each grain, each of an aspect the rift holds. Wisps hunt whatever is near, so it is wise to stand clear. A slain wisp leaves Ethereal Essence of its own aspect.'),
     ('crystal_wand', 'crystalWand', o('crystalWand1'),
-     'Craft the inert wand at an arcane workbench and drop it into a stabilized rift. Click the rift with a wand to take the Crystalline Wand out. It holds 250 vis of every primal aspect and nothing will ever refill it: not nodes, not chargers.'),
+     'The inert wand is made at an arcane workbench and then dropped into a stabilized rift. Touching the rift with a wand draws the finished Crystalline Wand back out. It holds 250 vis of every primal aspect, and nothing will ever refill it, neither a node nor a charger.'),
     ('void_putty', 'voidPutty', o('voidPutty1'),
-     'Drop void metal ingots into a stabilized rift; each becomes a Void Putty, taken out with a wand click. Put one damaged tool, weapon or armour piece and at least one putty in the crafting grid, nothing else, and it comes out whole with its enchantments. All the putty in the grid is used up.'),
+     'Void metal ingots dropped into a stabilized rift become Void Putty, one for each ingot, and a wand touched to the rift draws it out. A single damaged tool, weapon or piece of armor can be crafted with at least one putty and nothing else. It comes out whole, with its enchantments intact. All the putty used in the crafting is consumed.'),
     ('void_golem', 'voidGolem', o('voidGolem1'),
      'Drop golem animation powder into a stabilized rift (throw it yourself: the voidling follows whoever threw it). A voidling takes no seals and never expires, but now and then it stirs; the third warning is the last.'),
 ]

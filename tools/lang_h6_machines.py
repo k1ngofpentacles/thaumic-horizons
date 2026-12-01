@@ -11,12 +11,12 @@ for line in open('tools/original/en_US.lang', encoding='utf-8'):
 def o(k): return old[k]
 L = json.load(open(PATH, encoding='utf-8'))
 
-RELAY = 'The dynamo hands its centivis to a Vis Relay linked to it: place one within eight blocks.'
+RELAY = 'The dynamo hands its centivis to a Vis Relay linked to it, which must stand within eight blocks.'
 # (id, original key, stage_0 key, stage_1)
 R = [
     ('vis_dynamo', 'visDynamo', 'visDynamo1',
-     'Hold the right mouse button on it with an unfocused wand (no focus socketed). Right-click it with an empty hand to choose the primals. ' + RELAY),
-    ('essentia_dynamo', 'essentiaDynamo', 'essentiaDynamo1', o('essentiaDynamo2') + '<BR>Pipe essentia into its underside. ' + RELAY),
+     'The wand that charges it must have no focus socketed. Used with an empty hand, the dynamo lets you choose which primals it draws. ' + RELAY),
+    ('essentia_dynamo', 'essentiaDynamo', 'essentiaDynamo1', o('essentiaDynamo2') + '<BR>Essentia is piped in through its underside. ' + RELAY),
     ('node_monitor', 'nodeMonitor', 'nodeMonitor1',
      'Place it against any block that holds a node. It checks the node every half second or so; an aspect that has been drained to nothing counts too.'),
     ('ethereal_shard', 'etherealShard', 'etherealShard1', o('etherealShard2') + '<BR>It draws its vis from a Vis Relay within eight blocks.'),

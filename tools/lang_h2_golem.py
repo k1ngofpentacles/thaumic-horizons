@@ -21,7 +21,7 @@ L[f'research.{NS}.golem_powder.stage_1'] = '<BR>'.join([
     "creator closely, attacking nearby hostile creatures. When a golem's time is up, it will return to the block from which it was created. "
     "You can also de-animate it prematurely with a golemancer's bell.",
     "Should you desire to have your household tasks performed by an animated cake, you can bind one of these temporary constructs with a "
-    "golem seal: use the seal on it, and it will henceforth behave like a conventional permanent golem, taking work from the seals around "
+    "golem seal. Once the seal is used on it, it will henceforth behave like a conventional permanent golem, taking work from the seals around "
     "it.<BR>You can pick a permanent golem up by sneaking and right-clicking it, and carry it as an Animated Golem. A temporary one simply "
     "returns to its block."])
 L[f'research.{NS}.focus_animation.title'] = o('tc.research_name.focusAnimation')

@@ -24,8 +24,8 @@ _p1 = (_o('healingVat1')
 _p2 = _o('healingVat2')
 _undead = ('Interestingly, your curative vat can also heal the undead. §5Mortuus§0 will restore health slowly, but '
            '§5Exanimis§0 is much more effective.')
-_form = ('Formed with a wand: strike a ring of Greatwood Planks, two rings of glass and a ring of Greatwood Planks, stacked 3x4x3 '
-         'around two blocks of water and two Alchemical Constructs. The four planks at the bottom edge centres take essentia '
+_form = ('The vat is formed by striking it with a wand: a ring of Greatwood Planks, two rings of glass and a ring of Greatwood Planks, stacked 3x4x3 '
+         'around two blocks of water and two Alchemical Constructs. The four planks at the centers of the bottom edges take essentia '
          'from pipes. Breaking any part of the vat reverts it to raw blocks.')
 
 LANG = {

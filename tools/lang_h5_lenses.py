@@ -12,14 +12,14 @@ def o(k): return old[k]
 L = json.load(open(PATH, encoding='utf-8'))
 
 ENTRIES = {
-    'lens_fire': ('lensFire', 'Lenses live in the goggles you wear (in the head slot or a Curios slot). Hold B for the lens wheel and move the mouse toward a lens, release to choose it; Shift + B takes the lens out. Loose lenses in your inventory and the lenses in a Lens Case, in your inventory or on your belt, are all on the wheel. The Illumine lens gives night vision out of water without showing the potion icon, and never removes a real night vision potion.'),
+    'lens_fire': ('lensFire', 'Lenses live in the goggles you wear, on your head or among your trinkets. Holding the B key brings up the lens wheel, and a lens is chosen by moving the mouse toward it and letting go.<BR>The lens comes out again when Shift and B are pressed together. Loose lenses in your inventory and the lenses in a Lens Case, in your inventory or on your belt, are all on the wheel. The Illumine lens gives night vision out of water without showing the potion icon, and never removes a real night vision potion.'),
     'lens_water': ('lensWater', 'The Echo lens gives night vision only while your eyes are under water, and clears the blue water tint from the screen. A real night vision potion is left alone.'),
     'lens_earth': ('lensEarth', 'Look at a block: the nine blocks around it on that face turn clear, so you can look one block deeper. Blocks with tile entities or light, and blocks that are not whole cubes, stay solid. The real blocks are not changed, and you can still mine the block you look at.'),
     'lens_air': ('lensAir', 'First person only. Living creatures within 24 blocks show as ripples, undead as a red vortex, even through walls.'),
     'lens_order_entropy': ('lensOrderEntropy', 'Look at something you have not scanned: a bar fills for four seconds and the scan completes by itself, as a thaumometer scan would. Things you already know show their name and aspects above the crosshair.'),
-    'lens_case': ('lensCase', 'Right-click the case to open it: six by three slots, one lens each. Worn on the belt (Curios) its lenses are on the lens wheel, but it cannot be opened there.'),
-    'greatwood_boat': ('greatwoodBoat', 'About 1.3 times as fast as an oak boat. Place it on water like any boat; dispensers place it too.'),
-    'thaumium_boat': ('thaumiumBoat', 'About 1.4 times as fast as an oak boat. It floats on lava as on water, cannot burn, puts out whoever rides it and keeps them fire resistant, and its drop cannot be destroyed by fire. The fire on your screen is hidden while you ride it.'),
+    'lens_case': ('lensCase', 'Used in hand, the case opens like a focus pouch and holds eighteen lenses, one to each of its six by three spaces. Worn on the belt, its lenses join the lens wheel, but there it cannot be opened.'),
+    'greatwood_boat': ('greatwoodBoat', 'It is nearly a third faster than an oak boat. It goes on the water like any other boat, and dispensers can place it too.'),
+    'thaumium_boat': ('thaumiumBoat', 'It is about two fifths faster than an oak boat. It floats on lava as on water, cannot burn, puts out whoever rides it and keeps them fire resistant, and its drop cannot be destroyed by fire. The fire on your screen is hidden while you ride it.'),
 }
 for rid, (orig, note) in ENTRIES.items():
     L[f'research.{NS}.{rid}.title'] = o(f'tc.research_name.{orig}').strip()
