@@ -107,6 +107,8 @@ w(f'data/{NS}/loot_table/blocks/brain.json', {
             {'function': 'minecraft:set_count', 'count': {'type': 'minecraft:uniform', 'min': 2.0, 'max': 3.0}}]}]}]})
 w('data/minecraft/tags/block/mineable/pickaxe.json', {'replace': False, 'values': [f'{NS}:infused_stone_{p}' for p in PRIMAL_CRYSTALS]})
 w('data/minecraft/tags/block/mineable/shovel.json', {'replace': False, 'values': [f'{NS}:dust']})
+# Dust's collision top is 14/16, so vanilla snow layers (laid by a cold plane's dressSurface) could not survive on it and popped in a cascade.
+w('data/minecraft/tags/block/snow_layer_can_survive_on.json', {'replace': False, 'values': [f'{NS}:dust']})
 w('data/minecraft/tags/block/mineable/hoe.json', {'replace': False, 'values': [f'{NS}:brain']})
 
 for item, aspects_ in (('planar_boundary', [('vacuos', 8), ('vinculum', 8)]), ('dust', [('perditio', 4)]), ('brain', [('cognitio', 8), (CORPUS, 8)])):
@@ -182,7 +184,22 @@ def boundary_frames(n=8):
         out.extend(px)
     return out
 
-save('block/dust.png', 16, 16, dust_texture())
+# Dust look: 'tan' = the 0.6.0 redraw (shipped); 'mid' = the grey-brown candidate in dust_look.py (Looks page, 2026-12-01; the user picks)
+# 'original_mid' = the original's pattern on the middle candidate's colours (user, 2026-12-01; shipped);
+# 'original_ours' = the same pattern on the old tan
+DUST_LOOK = 'original_mid'
+if DUST_LOOK == 'mid':
+    from dust_look import dust_mid
+    _dust = dust_mid()
+elif DUST_LOOK == 'original_ours':
+    from dust_look import dust_original_ours
+    _dust = dust_original_ours()
+elif DUST_LOOK == 'original_mid':
+    from dust_look import dust_original_mid
+    _dust = dust_original_mid()
+else:
+    _dust = dust_texture()
+save('block/dust.png', 16, 16, _dust)
 save('block/brain.png', 16, 16, brain_texture())
 save('block/planar_boundary.png', 16, 16 * 8, boundary_frames(8))
 w(f'assets/{NS}/textures/block/planar_boundary.png.mcmeta', {'animation': {'frametime': 2}})
