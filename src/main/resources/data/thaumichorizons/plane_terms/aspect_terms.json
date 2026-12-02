@@ -1,7 +1,7 @@
 {
   "aer": {
-    "air": 0.8,
-    "weather": 0.2
+    "air": 0.9,
+    "weather": 0.1
   },
   "terra": {
     "earth": 1.0
@@ -10,8 +10,8 @@
     "fire": 1.0
   },
   "aqua": {
-    "water": 0.8,
-    "slime": 0.2
+    "water": 0.9,
+    "slime": 0.1
   },
   "ordo": {
     "order": 1.0

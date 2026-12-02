@@ -147,7 +147,10 @@ public final class THPlanar {
         THCraft.register(modBus);
         CHUNK_GENERATORS.register(modBus);
         NeoForge.EVENT_BUS.addListener(dev.movingcastle.thaumichorizons.planar.plane.PlaneCommands::register);
-        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> e.addListener(new AspectTerms.Reloader()));
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.AddReloadListenerEvent e) -> {
+            e.addListener(new AspectTerms.Reloader());
+            e.addListener(new dev.movingcastle.thaumichorizons.planar.plane.TermGates.Reloader());
+        });
         NeoForge.EVENT_BUS.addListener((ServerStartingEvent e) -> PlaneData.get(e.getServer()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> PlaneData.clearCurrent());
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {

@@ -8,7 +8,8 @@ import java.util.TreeMap;
 /**
  * A plane's aspect profile: the rift's total vis {@code total} (the original's {@code visSize}) and the share of each term (the original's
  * {@code aspectFraction}). Derived once when the plane is created and saved with the record, so a later change to the weight table never
- * changes an existing plane.
+ * changes an existing plane's shares. The presence gate ({@link TermGates}) is read live at {@link #has}, so a gate or table change
+ * reaches chunks of an existing plane not yet generated (accepted pre-launch, user PW-2).
  */
 public record PlaneProfile(int total, Map<String, Double> fractions) {
     public static final PlaneProfile EMPTY = new PlaneProfile(1, Map.of());
@@ -21,9 +22,14 @@ public record PlaneProfile(int total, Map<String, Double> fractions) {
         return this.fractions.getOrDefault(term, 0.0);
     }
 
-    /** The original's {@code getAmount(term) > 0}. */
+    /**
+     * The original's {@code getAmount(term) > 0}, except for gated terms (a split's extra share, see {@link TermGates}), which count only
+     * from their threshold (user, PW-2). The epsilon lets a share exactly at the threshold count.
+     */
     public boolean has(String term) {
-        return this.f(term) > 0.0;
+        double f = this.f(term);
+        double gate = TermGates.threshold(term);
+        return gate > 0.0 ? f + 1e-9 >= gate : f > 0.0;
     }
 
     /** The term's amount in the original's units ({@code getAmount}). */

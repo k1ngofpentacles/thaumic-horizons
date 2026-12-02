@@ -256,3 +256,11 @@ Scope P3 of `../../docs/design/port-finish-decisions.md`; decisions `../../docs/
 - Lump of Flesh drops 3-5 bones (+ fortune), as the original BlockFlesh (the rotten flesh was a copy slip). Test `block_drops_and_the_flesh_fix` now expects bones.
 - Wisp essence holds 2 of its aspect again: component amount 2, and the stack reads as its aspect 2 + auram 2 (auram 4 for an auram essence), as TC4 (container list + fixed auram tag). Done through the host capability `EssentiaCapabilities.CONTAINER` (`item/WispEssenceAspects`, read-only); base data map is auram 2 only (was auram, volatus, spiritus 2). Shard and conduit still count items, as the original. Facts: `../../docs/agents/retro/horizons-wisp-essence-facts.md`.
 - Deviation kept on purpose (user, 2026-12-01, "Keep B"): the lens wheel key is B, not V (V is the bracelet cast key in Thaumic Bases; the original left its key unbound and its text says V). The carried-over research page still says V; our note below it says B.
+
+## 0.12.8 presence gate per term (2026-12-01, user PW-1..PW-4, q-96)
+
+- Deviation on the user's word: the original tested a term's presence by amount (> 0). Now a split's extra term (weather, slime, cloth, travel, heal, tree, crop, harvest, greed, mine; derived from the table: never weight 1, never an entry's largest) counts for binary features (strata, effects, biome keys, mobs) only from its threshold: 0.05 by default, cloth 0.02 (data: `data/thaumichorizons/plane_gates/term_gates.json`, `planar/plane/TermGates`). Main terms and 1:1 terms keep > 0. Continuous reads (colour, radius, noise, ore weights) use the raw share.
+- aer is air 0.9 + weather 0.1, aqua water 0.9 + slime 0.1 (were 0.8/0.2; PW-3). Aspects with no term still dilute (PW-4, original).
+- The pocket-plane notes page lists each aspect's terms and the gate (PW-1).
+- Saved planes keep their profile, but the gate is read at has(), so not-yet-generated chunks of an existing plane follow it (accepted pre-launch: no save migration).
+- Tests: `HorizonsPlaneGateTests` (`horizons_pw_gate`): fabrico 10 % gives wool (cloth 0.02), 3 % does not, 30 % does; motus 1 % gives Speed once (motion), 30 % twice; aqua-only slimes stay; taint at 0.01 still counts; a datapack gate override works.

@@ -4,8 +4,8 @@ the item aspects. Lang: lang_h7_plane.py. Run from the module root via gen_all.p
 
 The weight table maps each of the host's aspects to the original's Thaumcraft 4 terms (the plane formulas read the terms). Host aspects that
 carry two or more terms (the project table collapses eighteen terms onto nine aspects) are split by partial weights summing to 1, so the
-total is preserved: motus -> Motion 0.6 + Travel 0.4, victus -> Life 0.65 + Heal 0.35, aer -> Air 0.8 + Weather 0.2,
-aqua -> Water 0.8 + Slime 0.2, fabrico -> Craft 0.8 + Cloth 0.2, herba -> Plant 0.4 + Tree 0.3 + Crop 0.2 + Harvest 0.1, desiderium -> Hunger 0.5
+total is preserved: motus -> Motion 0.6 + Travel 0.4, victus -> Life 0.65 + Heal 0.35, aer -> Air 0.9 + Weather 0.1,
+aqua -> Water 0.9 + Slime 0.1, fabrico -> Craft 0.8 + Cloth 0.2, herba -> Plant 0.4 + Tree 0.3 + Crop 0.2 + Harvest 0.1, desiderium -> Hunger 0.5
 + Greed 0.5, instrumentum -> Tool 0.5 + Mine 0.5, mortuus -> Death 0.8 + Poison 0.2, alkimia -> Poison. Flesh is read straight from Forbidden
 Magic's Corpus (user, 2026-11-24: the earlier bestia/mortuus Flesh shares of 0.25 each were removed once Corpus existed, so Flesh is not counted
 twice). Tuning the table changes no code."""
@@ -15,10 +15,10 @@ from genlib import *
 
 # ---------------------------------------------------------------- the weight table (host aspect -> term weights)
 TABLE = {
-    'aer': {'air': 0.8, 'weather': 0.2},
+    'aer': {'air': 0.9, 'weather': 0.1},   # PW-3 (user, 2026-12-01)
     'terra': {'earth': 1.0},
     'ignis': {'fire': 1.0},
-    'aqua': {'water': 0.8, 'slime': 0.2},
+    'aqua': {'water': 0.9, 'slime': 0.1},  # PW-3
     'ordo': {'order': 1.0},
     'perditio': {'entropy': 1.0},
     'auram': {'aura': 1.0},
@@ -57,6 +57,10 @@ TABLE = {
 for k, v in TABLE.items():
     assert abs(sum(v.values()) - 1.0) < 1e-9, k
 w(f'data/{NS}/plane_terms/aspect_terms.json', TABLE)
+# The presence gate (PW-2, per term): a term that only ever appears as a split's extra share counts as present for binary features only
+# from this share of the total. The gated set is derived in Java (TermGates) from the table above. Not in plane_terms/ (that directory
+# is merged as aspect tables).
+w(f'data/{NS}/plane_gates/term_gates.json', {'default': 0.05, 'terms': {'cloth': 0.02}})
 
 # ---------------------------------------------------------------- dimension and type
 BIOMES = ['minecraft:the_void', 'minecraft:plains', 'minecraft:savanna', 'minecraft:jungle', 'minecraft:desert', 'minecraft:taiga',

@@ -60,7 +60,7 @@ public final class AspectTerms {
             if (!e.getValue().isJsonObject()) {
                 continue;
             }
-            Map<String, Double> weights = new TreeMap<>();
+            Map<String, Double> weights = new LinkedHashMap<>(); // file order: the first largest weight is the entry's main term (TermGates)
             for (Map.Entry<String, JsonElement> w : e.getValue().getAsJsonObject().entrySet()) {
                 weights.put(w.getKey(), w.getValue().getAsDouble());
             }
@@ -76,7 +76,8 @@ public final class AspectTerms {
 
     /**
      * The profile of a host aspect list ({@code hostAmounts}: aspect path to amount). Terms get {@code amount * weight}; the total is the
-     * whole list (aspects without table entries still count toward it, as an aspect the original did not know would).
+     * whole list (aspects without table entries still count toward it, as an aspect the original did not know would). Kept on purpose:
+     * aspects with no term still count in the total and dilute the rest, as in the original (user, PW-4).
      */
     public static PlaneProfile profile(Map<String, Integer> hostAmounts, Map<String, Map<String, Double>> weights) {
         Map<String, Double> amounts = new HashMap<>();

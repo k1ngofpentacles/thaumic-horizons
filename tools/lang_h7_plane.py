@@ -19,6 +19,17 @@ L[f'research.{NS}.pocket_plane.stage_1'] = (o('pocketPlane2') + BR + o('pocketPl
     'terrain, caves and ores from the rift\'s aspects. Walk into the rift to go in, and into the vortex at the center of the plane to come out. '
     'Planes are shared: anyone may walk in through the rift, and the vortex inside never closes, even if the rift is gone.')
 
+# PW-1 (user, 2026-12-01): the page listing each aspect's terms, built from the table the generator wrote (the table is data, so the page is too).
+_table = json.load(open(f'src/main/resources/data/{NS}/plane_terms/aspect_terms.json', encoding='utf-8'))
+_lines = []
+for _asp, _w in _table.items():
+    _terms = ', '.join(t.capitalize() for t in _w)
+    _lines.append(f'{_asp.split(":")[-1].capitalize()} gives {_terms}.')
+L[f'research.{NS}.pocket_plane.stage_1'] += (BR + 'The rift reads each aspect as one or more terms of its own. ' + ' '.join(_lines) + BR +
+    'A term that only comes as a small share of an aspect, such as Weather from aer or Cloth from fabrico, shapes the plane only when it makes up '
+    'at least one twentieth of the whole (Cloth: one fiftieth). Below that it only tints it. Every aspect you throw in dilutes the rest, '
+    'even one that gives no term.')
+
 L[f'block.{NS}.planar_boundary'] = o('tile.ThaumicHorizons_void.name')
 L[f'block.{NS}.dust'] = o('tile.ThaumicHorizons_dust.name')
 L[f'block.{NS}.brain'] = o('tile.ThaumicHorizons_brain.name')
