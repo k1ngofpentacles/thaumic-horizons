@@ -1,0 +1,42 @@
+{
+  "category": "thaumichorizons:horizons",
+  "name": "research.thaumichorizons.second_tenancy.title",
+  "parents": [
+    "thaumichorizons:self_infusion"
+  ],
+  "column": 21,
+  "row": 1,
+  "icons": [
+    "thaumichorizons:textures/item/human_infusion.png"
+  ],
+  "stages": [
+    {
+      "text": "research.thaumichorizons.second_tenancy.stage_0",
+      "required_knowledge": [
+        {
+          "type": "theory",
+          "category": "thaumichorizons:horizons",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "text": "research.thaumichorizons.second_tenancy.stage_1"
+    }
+  ],
+  "note_aspects": [
+    {
+      "aspect": "thaumaturge:humanus",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:praecantatio",
+      "amount": 2
+    },
+    {
+      "aspect": "thaumaturge:fabrico",
+      "amount": 2
+    }
+  ],
+  "complexity": 3
+}

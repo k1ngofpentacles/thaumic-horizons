@@ -13,6 +13,7 @@ public final class THNetwork {
     public static void register(RegisterPayloadHandlersEvent event) {
         PayloadRegistrar registrar = event.registrar(VERSION);
         registrar.playToClient(SelfSyncPayload.TYPE, SelfSyncPayload.STREAM_CODEC, SelfSyncPayload::handle);
+        registrar.playToClient(TenancySyncPayload.TYPE, TenancySyncPayload.STREAM_CODEC, TenancySyncPayload::handle);
         registrar.playToClient(PlaneNamesPayload.TYPE, PlaneNamesPayload.STREAM_CODEC, PlaneNamesPayload::handle);
         registrar.playToClient(CloudRainPayload.TYPE, CloudRainPayload.STREAM_CODEC, CloudRainPayload::handle);
         registrar.playToClient(CloudColumnsPayload.TYPE, CloudColumnsPayload.STREAM_CODEC, CloudColumnsPayload::handle);

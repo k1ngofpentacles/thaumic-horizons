@@ -283,6 +283,7 @@ public final class SelfInfusions {
         if (has(player, TUMOR)) {
             warpTumor(player);
         }
+        dev.movingcastle.thaumichorizons.tenancy.Tenancy.onRebirth(player, data(player).any());
     }
 
     /** An ordinary death: the tumor's warp returns, the infusions are lost (the attachment is not copied to the new body). */
