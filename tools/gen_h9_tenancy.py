@@ -22,6 +22,18 @@ entry('tenancy_keyholder', 22, 3, ICON, [f'{H}tenancy_tenant'], RANK_NOTES, [], 
 # hidden, granted only by code (Tenancy.meetCreedLine): one page, no stage 1
 entry('tenancy_creed', 21, 2, ICON, [f'{H}second_tenancy'], RANK_NOTES, [], meta=['hidden'], complexity=RANK_COMPLEXITY, stages=1)
 
+# ---------------------------------------------------------------- the seven hint entries (H9-2b), hidden, granted only by code
+# (Tenancy.teach / teachDeath). Column 23 is free (the ranks run down column 22), rows 1-7 in this order.
+HINTS = ['struck_mid_dodge', 'tainted_warded', 'staggered_by_boss', 'full_tumor', 'died_staggered', 'died_taint', 'died_eldritch']
+for row, hint in enumerate(HINTS, start=1):
+    entry(f'tenancy_hint_{hint}', 23, row, ICON, [f'{H}second_tenancy'], RANK_NOTES, [], meta=['hidden'], complexity=RANK_COMPLEXITY, stages=1)
+# Tenant (rank 2) reads any one of the four encounter hints; Keyholder (rank 3) reads the cause of the first qualifying death after
+# Tenant, which must be one of the four death hints (full tumor is on both lists). Tenancy.hintMet.
+SIGNING_HINTS = {
+    2: ['struck_mid_dodge', 'tainted_warded', 'staggered_by_boss', 'full_tumor'],
+    3: ['full_tumor', 'died_staggered', 'died_taint', 'died_eldritch'],
+}
+
 # ---------------------------------------------------------------- the Signing recipes (H9-1b), read only by the vat
 # rank: (research entry, components, aspects, conditioning min)
 # PROVISIONAL(h9-signing-cost): components and aspects are on the scale of the self-infusion recipes until the user sets the price
@@ -37,6 +49,13 @@ SIGNING = {
 for rank, (name, research, comps, asp_pairs, cmin) in SIGNING.items():
     w(f'data/{NS}/recipe/signing/{name}.json', {
         'type': f'{NS}:signing', 'rank': rank, 'components': comps, 'aspects': aspects(asp_pairs),
-        'research': f'{NS}:{research}', 'hints': [],   # H9-2 fills the hint entries
+        'research': f'{NS}:{research}', 'hints': [f'{NS}:tenancy_hint_{h}' for h in SIGNING_HINTS[rank]],
         'conditioning': {'mode': 'any', 'min': cmin}})
+
+# ---------------------------------------------------------------- the conditioning rules (H9-2a), read by a reload listener
+# PROVISIONAL(h9-conditioning-gain): gain per training action and the cap per branch per fight
+# PROVISIONAL(h9-conditioning-decay): grace, daily decay and the floor (design H6 is open); floor is half_peak | zero | none (none = no decay)
+w(f'data/{NS}/tenancy/conditioning.json', {
+    'gain': 0.01, 'fight_cap': 0.05,
+    'grace_days': 3, 'decay_per_day': 0.02, 'floor': 'half_peak'})
 print('horizons tenancy research done')

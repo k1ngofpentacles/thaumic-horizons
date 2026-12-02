@@ -40,7 +40,12 @@
     }
   ],
   "research": "thaumichorizons:tenancy_keyholder",
-  "hints": [],
+  "hints": [
+    "thaumichorizons:tenancy_hint_full_tumor",
+    "thaumichorizons:tenancy_hint_died_staggered",
+    "thaumichorizons:tenancy_hint_died_taint",
+    "thaumichorizons:tenancy_hint_died_eldritch"
+  ],
   "conditioning": {
     "mode": "any",
     "min": 0.66

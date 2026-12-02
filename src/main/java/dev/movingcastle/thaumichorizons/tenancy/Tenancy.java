@@ -13,6 +13,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import com.leclowndu93150.thaumaturge.registry.TTSounds;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -81,13 +83,103 @@ public final class Tenancy {
         if (!PlayerResearchAccess.of(player).hasCompleted(recipe.research())) {
             out.add("research");
         }
-        if (!recipe.hints().isEmpty() && recipe.hints().stream().noneMatch(d.hints()::contains)) {
+        if (!hintMet(d, recipe)) {
             out.add("hint");
         }
-        if (!recipe.conditioning().test(d.conditioning())) {
+        if (!recipe.conditioning().test(Conditioning.readAll(player))) {
             out.add("conditioning");
         }
         return out;
+    }
+
+    /**
+     * The hint requirement. Rank 2 (Tenant) reads the held hints, any one of the list. Rank 3 (Keyholder) reads only
+     * {@code keyholderDeath}, the first qualifying death after Tenant (USER, 2026-12-02, docs/design/horizons-h9-2-decisions.md "Answers"):
+     * its cause's hint must be on the recipe's list. A held hint does not count for rank 3.
+     */
+    static boolean hintMet(TenancyData d, SigningRecipe recipe) {
+        if (recipe.hints().isEmpty()) {
+            return true;
+        }
+        if (recipe.rank() >= 3) {
+            ResourceLocation h = HINT_OF_CAUSE.get(d.keyholderDeath());
+            return h != null && recipe.hints().contains(h);
+        }
+        return recipe.hints().stream().anyMatch(d.hints()::contains);
+    }
+
+    // ------------------------------------------------------------------ the hint entries (H9-2b)
+
+    public static final ResourceLocation HINT_STRUCK_MID_DODGE = ThaumicHorizons.id("tenancy_hint_struck_mid_dodge");
+    public static final ResourceLocation HINT_TAINTED_WARDED = ThaumicHorizons.id("tenancy_hint_tainted_warded");
+    public static final ResourceLocation HINT_STAGGERED_BY_BOSS = ThaumicHorizons.id("tenancy_hint_staggered_by_boss");
+    public static final ResourceLocation HINT_FULL_TUMOR = ThaumicHorizons.id("tenancy_hint_full_tumor");
+    public static final ResourceLocation HINT_DIED_STAGGERED = ThaumicHorizons.id("tenancy_hint_died_staggered");
+    public static final ResourceLocation HINT_DIED_TAINT = ThaumicHorizons.id("tenancy_hint_died_taint");
+    public static final ResourceLocation HINT_DIED_ELDRITCH = ThaumicHorizons.id("tenancy_hint_died_eldritch");
+
+    public static final String CAUSE_FULL_TUMOR = "full_tumor";
+    public static final String CAUSE_STAGGERED = "staggered";
+    public static final String CAUSE_TAINT = "taint";
+    public static final String CAUSE_ELDRITCH = "eldritch";
+
+    /** Death cause string to its hint entry. */
+    public static final java.util.Map<String, ResourceLocation> HINT_OF_CAUSE = java.util.Map.of(
+            CAUSE_FULL_TUMOR, HINT_FULL_TUMOR, CAUSE_STAGGERED, HINT_DIED_STAGGERED, CAUSE_TAINT, HINT_DIED_TAINT,
+            CAUSE_ELDRITCH, HINT_DIED_ELDRITCH);
+
+    /**
+     * An encounter hint: joined members only, once per hint. Adds it to the record, completes the entry of the same id and plays the
+     * heartbeat the first time (the pattern of Concilium's {@code CrimsonBulwark.teach}). False when nothing was taught.
+     */
+    public static boolean teach(ServerPlayer player, ResourceLocation hint) {
+        return record(player, hint, null);
+    }
+
+    /**
+     * A death hint: as {@link #teach}, plus the cause goes into {@code deathCauses}. At every qualifying death of a Tenant whose
+     * {@code keyholderDeath} is empty, that is set to the cause, even when the cause's entry is already open.
+     */
+    public static boolean teachDeath(ServerPlayer player, String cause) {
+        ResourceLocation hint = HINT_OF_CAUSE.get(cause);
+        return hint != null && record(player, hint, cause);
+    }
+
+    private static boolean record(ServerPlayer player, ResourceLocation hint, String cause) {
+        TenancyData d = get(player);
+        if (!d.joined()) {
+            return false;
+        }
+        boolean fresh = !d.hints().contains(hint);
+        Set<ResourceLocation> hints = d.hints();
+        Set<String> causes = d.deathCauses();
+        String kd = d.keyholderDeath();
+        if (fresh) {
+            hints = new java.util.LinkedHashSet<>(hints);
+            hints.add(hint);
+        }
+        if (cause != null) {
+            if (!causes.contains(cause)) {
+                causes = new java.util.LinkedHashSet<>(causes);
+                causes.add(cause);
+            }
+            if (d.rank() == 2 && kd.isEmpty()) {
+                kd = cause;
+            }
+        }
+        set(player, d.withHistory(hints, causes, kd));
+        if (fresh) {
+            ResearchManager.complete(player, hint);
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), TTSounds.HEARTBEAT.get(), SoundSource.PLAYERS,
+                    1.0F, 1.0F);
+        }
+        return fresh;
+    }
+
+    /** TEST ONLY: sets the cause the Keyholder Signing reads. */
+    public static void setKeyholderDeath(ServerPlayer player, String cause) {
+        TenancyData d = get(player);
+        set(player, d.withHistory(d.hints(), d.deathCauses(), cause));
     }
 
     /** Tells the player, in one system message, each requirement the Signing lacks. */

@@ -66,6 +66,11 @@ public final class SelfInfusions {
     private SelfInfusions() {
     }
 
+    /** Whether the effect is one of the Heart's taint effects (the toxins that are not vanilla poison or wither). */
+    public static boolean isTaintEffect(Holder<MobEffect> effect) {
+        return TOXINS.contains(effect) && !effect.equals(MobEffects.POISON) && !effect.equals(MobEffects.WITHER);
+    }
+
     // ------------------------------------------------------------------ access
 
     public static SelfData data(Player player) {
