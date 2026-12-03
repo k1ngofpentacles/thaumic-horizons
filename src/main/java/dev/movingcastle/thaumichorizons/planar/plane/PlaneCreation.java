@@ -43,6 +43,7 @@ public final class PlaneCreation implements VoidCraft.Handler {
         PlaneRecord rec = build(data.nextId(), nameOf(item), level.random.nextLong(), hostAmounts(rift), colourPairs(rift), PlaneConfig.radiusScale(),
                 level.dimension().location().toString(), rift.getBlockPos());
         data.put(rec);
+        PlaneRepair.planeCreated(level.getServer().getLevel(RiftBlockEntity.POCKET), rec);
         rift.setPlaneId(rec.id());
         rift.setCreatedDimension(true);
         item.discard();
@@ -62,7 +63,7 @@ public final class PlaneCreation implements VoidCraft.Handler {
         return owner != null ? owner.getName().getString() + "'s Pocket Plane" : "Pocket Plane";
     }
 
-    static Map<String, Integer> hostAmounts(RiftBlockEntity rift) {
+    public static Map<String, Integer> hostAmounts(RiftBlockEntity rift) {
         Map<String, Integer> out = new LinkedHashMap<>();
         for (AspectInstance e : rift.aspects().entries()) {
             e.aspect().unwrapKey().ifPresent(k -> out.merge(k.location().getPath(), e.amount(), Integer::sum));

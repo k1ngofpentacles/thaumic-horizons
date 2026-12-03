@@ -98,7 +98,12 @@ public final class PlaneChunkGenerator extends ChunkGenerator {
         if (rec == null) {
             return;
         }
-        PlanePlan plan = PlanePlan.of(rec);
+        spawnChunkCreatures(PlanePlan.of(rec), pos, region.getLevel(), region.getRandom(), region::addFreshEntity);
+    }
+
+    /** The plan's creature points that lie in this chunk, made and handed to {@code adder} (shared by the generator and the repair of a chunk painted late). */
+    public static void spawnChunkCreatures(PlanePlan plan, ChunkPos pos, net.minecraft.server.level.ServerLevel level,
+            net.minecraft.util.RandomSource random, java.util.function.Consumer<net.minecraft.world.entity.Entity> adder) {
         if (!plan.touches(pos)) {
             return;
         }
@@ -110,14 +115,14 @@ public final class PlaneChunkGenerator extends ChunkGenerator {
             if (type == null) {
                 continue;
             }
-            if (type.create(region.getLevel()) instanceof Mob mob) {
+            if (type.create(level) instanceof Mob mob) {
                 if (mob instanceof net.minecraft.world.entity.monster.Slime slime) {
                     // the original's slime constructor drew the size 1, 2 or 4; 1.21 only does that in finalizeSpawn
-                    slime.setSize(1 << region.getRandom().nextInt(3), true);
+                    slime.setSize(1 << random.nextInt(3), true);
                 }
                 mob.moveTo(s.x() + 0.5, s.y(), s.z() + 0.5, 0.0F, 0.0F);
                 mob.setPersistenceRequired();
-                region.addFreshEntity(mob);
+                adder.accept(mob);
             }
         }
     }

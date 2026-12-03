@@ -29,6 +29,10 @@ L[f'research.{NS}.pocket_plane.stage_1'] += (BR + 'The rift reads each aspect as
     'A term that only comes as a small share of an aspect, such as Weather from aer or Cloth from fabrico, shapes the plane only when it makes up '
     'at least one twentieth of the whole (Cloth: one fiftieth). Below that it only tints it. Every aspect you throw in dilutes the rest, '
     'even one that gives no term.')
+# lq-260 (user, 2026-12-03): what Spiritus does, so a soul-rich plane is no surprise.
+L[f'research.{NS}.pocket_plane.stage_1'] += (BR + 'Spiritus gives Soul. Soul lends a plane only a little life, half as much as Plant or Beast would, and animals walk a plane only '
+    'when it is alive enough, or when Beast is among its terms. A plane that is mostly Spiritus is therefore not a plane of beasts. Soul shows itself in the '
+    'ground: pockets of soul sand lie buried in the stone, never on the surface. Soul also calls faintly to the glyph clouds and strongly to the animus clouds.')
 
 L[f'block.{NS}.planar_boundary'] = o('tile.ThaumicHorizons_void.name')
 L[f'block.{NS}.dust'] = o('tile.ThaumicHorizons_dust.name')

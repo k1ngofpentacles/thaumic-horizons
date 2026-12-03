@@ -139,6 +139,7 @@ public final class THPlanar {
         THPlanarBlocks.register(modBus);
         THPlanarGate.register(modBus);
         dev.movingcastle.thaumichorizons.planar.plane.PlaneEffectsTicker.register();
+        dev.movingcastle.thaumichorizons.planar.plane.PlaneRepair.register();
         dev.movingcastle.thaumichorizons.planar.FossilPickup.register();
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> NodeHolds.clear());
         NeoForge.EVENT_BUS.addListener(dev.movingcastle.thaumichorizons.planar.WispDrops::onDrops);

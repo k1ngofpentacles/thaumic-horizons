@@ -391,6 +391,18 @@ public final class PlanePlan {
         return minX <= this.radius && minX + 15 >= -this.radius && minZ <= this.cz + this.radius && minZ + 15 >= this.cz - this.radius;
     }
 
+    /**
+     * True when the chunk's square comes within the plane's radius of its axis (x 0, z {@link #cz}): the horizontal distance from the nearest block of
+     * the chunk to the axis is at most the radius. Tighter than {@link #touches}: the corner chunks of the square paint nothing.
+     */
+    public boolean reaches(ChunkPos pos) {
+        int minX = pos.getMinBlockX();
+        int minZ = pos.getMinBlockZ();
+        long dx = Math.max(0, Math.max(minX, -(minX + 15)));
+        long dz = Math.max(0, Math.max(minZ - this.cz, this.cz - (minZ + 15)));
+        return dx * dx + dz * dz <= (long) this.radius * this.radius;
+    }
+
     /** Draws this plane's part of the chunk (a ProtoChunk during generation, any ChunkAccess in tests). */
     public void paint(ChunkAccess chunk) {
         ChunkPos cp = chunk.getPos();

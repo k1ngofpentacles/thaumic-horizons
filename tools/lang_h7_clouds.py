@@ -22,6 +22,14 @@ L[f'research.{NS}.planar_clouds.title'] = o('tc.research_name.planarClouds')
 L[f'research.{NS}.planar_clouds.stage_0'] = o('planarClouds1')
 L[f'research.{NS}.planar_clouds.stage_1'] = o('planarClouds2')
 L[f'research.{NS}.planar_clouds.stage_2'] = o('planarClouds3')
+# lq-260 (user, 2026-12-03): which aspects of the rift call which clouds forth into a plane.
+L[f'research.{NS}.planar_clouds.stage_2'] += ('<BR>Which clouds drift in a plane depends on the aspects the rift held. Mundane clouds answer to aer and aqua, and to the weather.'
+    'Thunderclouds answer to potentia and aer. Plasma clouds answer to ignis, potentia and lux. Acid clouds answer to alkimia and mortuus, to vitium and perditio, and faintly to aqua.'
+    'Alloy clouds answer to metallum, machina, desiderium and instrumentum. Tumorous clouds answer most of all to corpus, and to bestia, humanus and desiderium.'
+    'Vis clouds answer to auram, praecantatio and vitreus. Glyph clouds answer to cognitio and sensus, and faintly to spiritus. '
+    'Spore clouds answer to herba and victus. Animus clouds answer to spiritus, fabrico and motus. '
+    'The more of a plane is given to one kind, the likelier its clouds are of that kind, and a larger plane holds more of them. '
+    'A plane whose aspects call no cloud has none.')
 
 with open(PATH, 'w', encoding='utf-8') as f:
     json.dump(L, f, indent=2, ensure_ascii=False); f.write('\n')
