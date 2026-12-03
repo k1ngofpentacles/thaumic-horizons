@@ -1,7 +1,7 @@
 # Thaumic Horizons (Thaumaturge port)
 
 Thaumic Horizons 1.9.0 (Thaumcraft 4 addon, Forge 1.7.10) ported to NeoForge 1.21.1 on top of Thaumaturge, with a few
-additions of our own. Mod id `thaumichorizons`, version 0.12.11, Minecraft 1.21.1, NeoForge.
+additions of our own. Mod id `thaumichorizons`, version 0.13.1, Minecraft 1.21.1, NeoForge.
 **Beta**: the original is ported and passes the automated pack test, but most of it has not yet been played.
 What maps to what, and every deliberate deviation: `docs/PORT_STATUS.md`.
 
@@ -42,20 +42,28 @@ What maps to what, and every deliberate deviation: `docs/PORT_STATUS.md`.
 - **Thaumium rune glyph** on the boats and the creed lines of the research text.
 - Balanced Shard and Balanced Crystal Cluster as Thaumaturge-era substitutes for the original shard transmutation.
 
-## Experimental (moving to Interstice)
+## Moved to Interstice
 
-These additions are still in this jar but will move to the separate content mod Interstice, and may change or
-disappear from here:
+Since 0.13.0 these additions live in the separate content mod Interstice (install it to keep them). Interstice is not
+public yet; it ships in a later release. Without it, Horizons runs on its own.
 
-- Tenancy (soul record, ranks), Signing, Conditioning and the seven Hints that read Tenancy.
-- Volt Slime and Med Slime behaviour and entity aspects.
-- The lightning ring look on the Soulforge and Recombinator.
-- The `/thaumichorizons plane` command.
-- Silverwood Heart taint cancel.
-- Planned and not built: spawn ring, fittings, tuning, retainer and body modifiers.
+- The Second Tenancy (soul record, ranks), Signing, Conditioning, the Hints that read Tenancy, and the creed.
+- The plane command (now `/interstice plane`).
+
+The Volt and Med Slime behaviour, the Silverwood Heart taint cancel and the lightning rings stay here.
+
+## Looks still owed
+
+The mechanics work; these visual pieces are still being made:
+
+- Animation Powder's walking blocks, rebuilt on Thaumaturge's golem body and movement with the block's own texture.
+- Quieter soul particles on the Soul Workshop and Soul Sieve.
+- Beam casts (Liquefaction, Disintegration): a visible build-up while held and a moment when the block gives; the
+  Containment pull's catch.
 
 ## Download
 
+The current pre-release is [0.13.1](https://github.com/k1ngofpentacles/thaumic-horizons/releases/tag/v0.13.1).
 Take the newest build from this repository's [Releases](../../releases) page. Builds marked **pre-release** have
 passed the automated tests but not yet the in-game test sweep. The `main` branch is development and may be ahead of
 any release.
