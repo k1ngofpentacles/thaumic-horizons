@@ -70,20 +70,12 @@ public final class THInfusion {
     public static final Supplier<AttachmentType<SelfData>> SELF = ATTACHMENTS.register("self",
             () -> AttachmentType.builder(() -> SelfData.EMPTY).serialize(SelfData.CODEC, d -> !d.isEmpty()).build());
 
-    /** The Second Tenancy's soul record (H9-1): kept across death. */
-    public static final Supplier<AttachmentType<dev.movingcastle.thaumichorizons.tenancy.TenancyData>> TENANCY = ATTACHMENTS.register("tenancy",
-            () -> AttachmentType.builder(() -> dev.movingcastle.thaumichorizons.tenancy.TenancyData.EMPTY)
-                    .serialize(dev.movingcastle.thaumichorizons.tenancy.TenancyData.CODEC, d -> !d.isEmpty()).copyOnDeath().build());
 
     public static final DeferredHolder<RecipeSerializer<?>, SelfInfusionRecipe.Serializer> SELF_INFUSION =
             SERIALIZERS.register("self_infusion", SelfInfusionRecipe.Serializer::new);
     public static final DeferredHolder<RecipeType<?>, RecipeType<SelfInfusionRecipe>> SELF_INFUSION_TYPE =
             TYPES.register("self_infusion", () -> RecipeType.simple(ThaumicHorizons.id("self_infusion")));
 
-    public static final DeferredHolder<RecipeSerializer<?>, dev.movingcastle.thaumichorizons.tenancy.SigningRecipe.Serializer> SIGNING =
-            SERIALIZERS.register("signing", dev.movingcastle.thaumichorizons.tenancy.SigningRecipe.Serializer::new);
-    public static final DeferredHolder<RecipeType<?>, RecipeType<dev.movingcastle.thaumichorizons.tenancy.SigningRecipe>> SIGNING_TYPE =
-            TYPES.register("signing", () -> RecipeType.simple(ThaumicHorizons.id("signing")));
 
     public static final Supplier<AttachmentType<InfusionData>> INFUSION = ATTACHMENTS.register("infusion",
             () -> AttachmentType.builder(() -> InfusionData.EMPTY).serialize(InfusionData.CODEC, d -> !d.isEmpty()).build());

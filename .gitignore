@@ -4,7 +4,7 @@ run/
 out/
 .idea/
 *.iml
-libs/*.jar
+libs/**/*.jar
 CLAUDE.md
 .claude/
 __pycache__/

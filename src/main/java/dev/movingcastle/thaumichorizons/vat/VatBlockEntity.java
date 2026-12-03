@@ -31,8 +31,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import dev.movingcastle.thaumichorizons.tenancy.SigningRecipe;
-import dev.movingcastle.thaumichorizons.tenancy.Tenancy;
+import dev.movingcastle.thaumichorizons.api.vat.PlayerRitual;
+import dev.movingcastle.thaumichorizons.api.vat.PlayerRituals;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
@@ -909,7 +909,7 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
 
     /** Adds to the running ritual's instability, uncapped (original Gadomancy claw: {@code vat.instability += ceil(x * 0.5)}); nothing without a ritual. */
     public void addRitualInstability(int amount) {
-        if (ritual != null && !ritual.signing) {   // a Signing takes no instability
+        if (ritual != null && !ritual.playerRitual) {   // a player ritual takes no instability
             ritual.instability += amount;
             setChanged();
             sync();
@@ -956,7 +956,7 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
             }
         }
         if (found == null) {
-            return startSigning(level, player, starter, items);
+            return startPlayerRitual(level, player, starter, items);
         }
         VatRitual r = new VatRitual(foundId);
         r.self = true;
@@ -977,26 +977,26 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
     }
 
     /**
-     * The Signing (H9-1b): the pedestals hold the items of the Signing for the player's next rank. The subject is {@code player};
-     * if a requirement is lacking the ritual does not start and the player is told each one. No instability at all.
+     * A player ritual supplied by another mod (for example Interstice's Signing): each registered {@link PlayerRitual} is asked in
+     * turn; the first to answer {@code run} starts, one that answers {@code refused} stops the search (it has told the player why).
+     * The subject is {@code player}. No instability at all.
      */
-    private boolean startSigning(ServerLevel level, ServerPlayer player, UUID starter, List<ItemStack> items) {
-        int want = Tenancy.nextRank(player);
-        for (RecipeHolder<SigningRecipe> h : level.getRecipeManager().getAllRecipesFor(THInfusion.SIGNING_TYPE.get())) {
-            SigningRecipe found = h.value();
-            if (found.rank() != want || !found.matchesItems(items)) {
-                continue;
-            }
-            List<String> missing = Tenancy.missing(player, found);
-            if (!missing.isEmpty()) {
-                Tenancy.announceMissing(player, missing);
+    private boolean startPlayerRitual(ServerLevel level, ServerPlayer player, UUID starter, List<ItemStack> items) {
+        for (PlayerRitual pr : PlayerRituals.all()) {
+            PlayerRitual.Start start = pr.tryStart(level, player, items);
+            if (start instanceof PlayerRitual.Refused) {
                 return false;
             }
+            if (!(start instanceof PlayerRitual.Run run)) {
+                continue;
+            }
+            RecipeHolder<? extends RitualRecipe> h = run.holder();
+            RitualRecipe found = h.value();
             VatRitual r = new VatRitual(h.id());
             r.self = true;
-            r.signing = true;
-            r.signer = player;
-            r.signerId = player.getUUID();
+            r.playerRitual = true;
+            r.player = player;
+            r.playerId = player.getUUID();
             r.recipeInstability = 0;
             r.instability = 0;
             r.aspects.putAll(found.aspectMap());
@@ -1015,11 +1015,12 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         return false;
     }
 
-    private void finishSigning(ServerLevel level, VatRitual r, SigningRecipe recipe) {
-        ServerPlayer p = r.signer(level);
+    private void finishPlayerRitual(ServerLevel level, VatRitual r, RitualRecipe recipe) {
+        ServerPlayer p = r.player(level);
+        PlayerRitual owner = VatRitual.owner(recipe);
         endSelfRitual(level);
-        if (p != null) {
-            Tenancy.seal(p, recipe.rank());
+        if (p != null && owner != null) {
+            owner.finish(level, p, recipe);
         }
     }
 
@@ -1028,8 +1029,8 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         endSelfRitual(level);
     }
 
-    /** An interrupted Signing (USER card H4): no explosion, the husk and its infusions kept; drawn essentia and pulled items are spent. */
-    private void abortSigning() {
+    /** An interrupted player ritual (USER card H4): no explosion, the husk and its infusions kept; drawn essentia and pulled items are spent. */
+    private void abortPlayerRitual() {
         ritual = null;
         mode = MODE_STANDBY;
         tank.clear();
@@ -1055,9 +1056,10 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         boolean self = r != null && r.self;
         LivingEntity occ = self ? null : occupant(level);
         RitualRecipe recipe = r == null ? null : r.recipe(level);
-        // an interrupted Signing just ends: what it drew is spent, the husk is untouched (USER card H4, 2026-12-02)
-        if (r != null && r.signing && (recipe == null || !hasMatrix(level) || r.signer(level) == null)) {
-            abortSigning();
+        // an interrupted player ritual (for example Interstice's Signing) just ends: what it drew is spent, the husk is untouched
+        // (USER card H4, 2026-12-02); so does one whose owner is no longer registered (recipe null)
+        if (r != null && r.playerRitual && (recipe == null || !hasMatrix(level) || r.player(level) == null)) {
+            abortPlayerRitual();
             return;
         }
         if (r == null || recipe == null || (!self && occ == null) || !hasMatrix(level)) {
@@ -1100,7 +1102,7 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
         }
         if (demanded) {
             // 3. essentia: a cycle with nothing arriving may add instability
-            if (!r.signing && !r.arrived && rand.nextInt(Math.max(1, 100 - r.recipeInstability * 3)) == 0) {
+            if (!r.playerRitual && !r.arrived && rand.nextInt(Math.max(1, 100 - r.recipeInstability * 3)) == 0) {
                 r.instability = Math.min(VatRitual.MAX_INSTABILITY, r.instability + 1);
             }
             r.arrived = false;
@@ -1108,8 +1110,8 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
             pullItem(level, r, recipe, matrix, pedestals);
         }
         if (!demanded && r.remaining.isEmpty()) {
-            if (r.signing) {
-                finishSigning(level, r, (SigningRecipe) recipe);
+            if (r.playerRitual) {
+                finishPlayerRitual(level, r, recipe);
             } else if (self) {
                 finishSelfInfusion(level, (SelfInfusionRecipe) recipe);
             } else {
@@ -1191,8 +1193,8 @@ public class VatBlockEntity extends BlockEntity implements SoulPad {
 
     /** The matrix was taken away: a running infusion cannot be aborted and kills the subject (original {@code killMe}). */
     public void matrixRemoved(ServerLevel level) {
-        if (mode == MODE_INFUSION && ritual != null && ritual.signing) {
-            abortSigning();
+        if (mode == MODE_INFUSION && ritual != null && ritual.playerRitual) {
+            abortPlayerRitual();
         } else if (mode == MODE_INFUSION) {
             killSubject(level);
             sync();

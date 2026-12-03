@@ -1,7 +1,7 @@
 package dev.movingcastle.thaumichorizons.compat.gadomancy;
 
-import dev.movingcastle.gadomancy.api.ClawTarget;
-import dev.movingcastle.gadomancy.api.ClawTargets;
+import dev.movingcastle.castlelib.shared.claw.ClawTarget;
+import dev.movingcastle.castlelib.shared.claw.ClawTargets;
 import dev.movingcastle.thaumichorizons.registry.THInfusion;
 import dev.movingcastle.thaumichorizons.vat.VatBlockEntity;
 import java.util.UUID;

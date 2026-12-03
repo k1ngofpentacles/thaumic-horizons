@@ -12,7 +12,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
-import dev.movingcastle.thaumichorizons.tenancy.SigningRecipe;
+import dev.movingcastle.thaumichorizons.api.vat.PlayerRitual;
+import dev.movingcastle.thaumichorizons.api.vat.PlayerRituals;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -63,38 +64,50 @@ public final class VatRitual {
     /** True for a self-infusion of the standby effigy (H4): {@link #recipe} then names a {@code self_infusion} recipe. */
     public boolean self;
 
-    /** True for a Signing (H9-1b): also {@link #self} (no creature subject); {@link #recipe} then names a {@code signing} recipe. */
-    public boolean signing;
-    /** The player the Signing seals (saved by UUID; the object is found again after a reload). */
+    /** True for a player ritual (for example Interstice's Signing): also {@link #self} (no creature subject); {@link #recipe} then names a recipe a registered {@link PlayerRitual} owns. */
+    public boolean playerRitual;
+    /** The player the ritual is for (saved by UUID; the object is found again after a reload). */
     @Nullable
-    public UUID signerId;
+    public UUID playerId;
     @Nullable
-    public net.minecraft.server.level.ServerPlayer signer;
+    public net.minecraft.server.level.ServerPlayer player;
 
-    /** The Signing's player while present and alive; null once they left or died. */
+    /** The ritual's player while present and alive; null once they left or died. */
     @Nullable
-    public net.minecraft.server.level.ServerPlayer signer(ServerLevel level) {
-        net.minecraft.server.level.ServerPlayer p = signer;
+    public net.minecraft.server.level.ServerPlayer player(ServerLevel level) {
+        net.minecraft.server.level.ServerPlayer p = player;
         if (p == null || p.isRemoved() || p.hasDisconnected()) {
-            p = signerId == null || level.getServer() == null ? null : level.getServer().getPlayerList().getPlayer(signerId);
-            if (p == null && signer != null && signer instanceof net.neoforged.neoforge.common.util.FakePlayer && !signer.isRemoved()) {
-                p = signer;   // a fake player is never on the player list
+            p = playerId == null || level.getServer() == null ? null : level.getServer().getPlayerList().getPlayer(playerId);
+            if (p == null && player != null && player instanceof net.neoforged.neoforge.common.util.FakePlayer && !player.isRemoved()) {
+                p = player;   // a fake player is never on the player list
             }
-            signer = p;
+            player = p;
         }
         return p != null && p.isAlive() ? p : null;
     }
 
+    /** The saved recipe, when it is a {@link RitualRecipe} owned by a registered {@link PlayerRitual}; null otherwise (owner gone). */
     @Nullable
-    public SigningRecipe signingRecipe(ServerLevel level) {
+    public RitualRecipe playerRecipe(ServerLevel level) {
         var holder = level.getRecipeManager().byKey(recipe);
-        return holder.isPresent() && holder.get().value() instanceof SigningRecipe r ? r : null;
+        return holder.isPresent() && holder.get().value() instanceof RitualRecipe r && owner(r) != null ? r : null;
+    }
+
+    /** The registered player ritual that owns the recipe, or null. */
+    @Nullable
+    public static PlayerRitual owner(RitualRecipe recipe) {
+        for (PlayerRitual p : PlayerRituals.all()) {
+            if (p.owns(recipe)) {
+                return p;
+            }
+        }
+        return null;
     }
 
     @Nullable
     public RitualRecipe recipe(ServerLevel level) {
-        if (signing) {
-            return signingRecipe(level);
+        if (playerRitual) {
+            return playerRecipe(level);
         }
         if (self) {
             return selfRecipe(level);
@@ -193,9 +206,9 @@ public final class VatRitual {
         t.putInt("CraftCount", craftCount);
         t.putInt("ItemCount", itemCount);
         t.putBoolean("Self", self);
-        t.putBoolean("Signing", signing);
-        if (signerId != null) {
-            t.putUUID("Signer", signerId);
+        t.putBoolean("PlayerRitual", playerRitual);
+        if (playerId != null) {
+            t.putUUID("Player", playerId);
         }
         if (starter != null) {
             t.putUUID("Starter", starter);
@@ -227,8 +240,8 @@ public final class VatRitual {
         r.craftCount = t.getInt("CraftCount");
         r.itemCount = t.getInt("ItemCount");
         r.self = t.getBoolean("Self");
-        r.signing = t.getBoolean("Signing");
-        r.signerId = t.hasUUID("Signer") ? t.getUUID("Signer") : null;
+        r.playerRitual = t.getBoolean("PlayerRitual");
+        r.playerId = t.hasUUID("Player") ? t.getUUID("Player") : null;
         r.starter = t.hasUUID("Starter") ? t.getUUID("Starter") : null;
         return r;
     }
